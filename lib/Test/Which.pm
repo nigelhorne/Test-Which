@@ -855,7 +855,7 @@ This module is provided as-is without any warranty.
 
 =over 4
 
-=item * L<Test Dashboard|https://nigelhorne.github.io/CGI-Info/coverage/>
+=item * L<Test Dashboard|https://nigelhorne.github.io/Test-Which/coverage/>
 
 =item * L<Test::Needs> - Similar module for checking Perl module availability
 
