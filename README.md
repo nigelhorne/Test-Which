@@ -1,24 +1,26 @@
-# NAME
+## Name
 
 Test::Which - Skip tests if external programs are missing from PATH (with version checks)
 
-# VERSION
+## Version
 
-Version 0.06
+Version 0.07
 
-# SYNOPSIS
+## Synopsis
 
-    use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
+```perl
+use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
 
-    # At runtime in a subtest or test body
-    use Test::Which qw(which_ok);
+# At runtime in a subtest or test body
+use Test::Which qw(which_ok);
 
-    subtest 'needs ffmpeg' => sub {
-            which_ok 'ffmpeg' => '>=6.0' or return;
-            ... # tests that use ffmpeg
-    };
+subtest 'needs ffmpeg' => sub {
+        which_ok 'ffmpeg' => '>=6.0' or return;
+        ... # tests that use ffmpeg
+};
+```
 
-# DESCRIPTION
+## Description
 
 `Test::Which` mirrors [Test::Needs](https://metacpan.org/pod/Test%3A%3ANeeds) but checks for executables in PATH.
 It can also check version constraints using a built-in heuristic that tries
@@ -37,132 +39,150 @@ Key features:
 - Caching to avoid repeated program execution
 - Cross-platform support (Unix, Linux, macOS, Windows)
 
-# EXAMPLES
+## Examples
 
-## Basic Usage
+### Basic Usage
 
 Check for program availability without version constraints:
 
-    use Test::Which qw(which_ok);
+```perl
+use Test::Which qw(which_ok);
 
-    which_ok 'perl', 'ffmpeg', 'convert';
+which_ok 'perl', 'ffmpeg', 'convert';
+```
 
-## Version Constraints
+### Version Constraints
 
 Check programs with minimum version requirements:
 
-    # String constraints with comparison operators
-    which_ok 'perl' => '>=5.10';
-    which_ok 'ffmpeg' => '>=4.0', 'convert' => '>=7.1';
+```perl
+# String constraints with comparison operators
+which_ok 'perl' => '>=5.10';
+which_ok 'ffmpeg' => '>=4.0', 'convert' => '>=7.1';
 
-    # Exact version match
-    which_ok 'node' => '==18.0.0';
+# Exact version match
+which_ok 'node' => '==18.0.0';
 
-    # Version range
-    which_ok 'python' => '>=3.8', 'python' => '<4.0';
+# Version range
+which_ok 'python' => '>=3.8', 'python' => '<4.0';
+```
 
-## Hashref Syntax
+### Hashref Syntax
 
 Use hashrefs for more complex constraints:
 
-    # String version in hashref
-    which_ok 'perl', { version => '>=5.10' };
+```perl
+# String version in hashref
+which_ok 'perl', { version => '>=5.10' };
 
-    # Regex matching
-    which_ok 'perl', { version => qr/5\.\d+/ };
-    which_ok 'ffmpeg', { version => qr/^[4-6]\./ };
+# Regex matching
+which_ok 'perl', { version => qr/5\.\d+/ };
+which_ok 'ffmpeg', { version => qr/^[4-6]\./ };
+```
 
-## Custom Version Flags
+### Custom Version Flags
 
 Some programs use non-standard flags to display version information:
 
-    # Java uses -version (single dash)
-    which_ok 'java', {
-        version => '>=11',
-        version_flag => '-version'
-    };
+```perl
+# Java uses -version (single dash)
+which_ok 'java', {
+    version => '>=11',
+    version_flag => '-version'
+};
 
-    # Try multiple flags in order
-    which_ok 'myprogram', {
-        version => '>=2.0',
-        version_flag => ['--show-version', '-version', '--ver']
-    };
+# Try multiple flags in order
+which_ok 'myprogram', {
+    version => '>=2.0',
+    version_flag => ['--show-version', '-version', '--ver']
+};
 
-    # Program prints version without any flag
-    which_ok 'sometool', {
-        version => '>=1.0',
-        version_flag => '',
-        timeout => 10,    # seconds - the default is 5
-    };
+# Program prints version without any flag
+which_ok 'sometool', {
+    version => '>=1.0',
+    version_flag => '',
+    timeout => 10,    # seconds - the default is 5
+};
 
-    # Windows-specific flag
-    which_ok 'cmd', {
-        version => qr/\d+/,
-        version_flag => '/?'
-    } if $^O eq 'MSWin32';
+# Windows-specific flag
+which_ok 'cmd', {
+    version => qr/\d+/,
+    version_flag => '/?'
+} if $^O eq 'MSWin32';
+```
 
 If `version_flag` is not specified, the module tries these flags in order:
 `--version`, `-version`, `-v`, `-V` (and `/?`, `-?` on Windows)
 
-## Custom Version Extraction
+### Custom Version Extraction
 
 For programs with unusual version output formats:
 
-    which_ok 'myprogram', {
-        version => '>=1.0',
-        extractor => sub {
-            my $output = shift;
-            return $1 if $output =~ /Build (\d+\.\d+)/;
-            return undef;
-        }
-    };
+```perl
+which_ok 'myprogram', {
+    version => '>=1.0',
+    extractor => sub {
+        my $output = shift;
+        return $1 if $output =~ /Build (\d+\.\d+)/;
+        return undef;
+    }
+};
+```
 
 The extractor receives the program's output and should return the version
 string or undef if no version could be found.
 
-## Mixed Usage
+### Mixed Usage
 
 Combine different constraint types:
 
-    which_ok
-        'perl' => '>=5.10',           # String constraint
-        'ffmpeg',                      # No constraint
-        'convert', { version => qr/^7\./ };  # Regex constraint
+```perl
+which_ok
+    'perl' => '>=5.10',           # String constraint
+    'ffmpeg',                      # No constraint
+    'convert', { version => qr/^7\./ };  # Regex constraint
+```
 
-## Compile-Time Checking
+### Compile-Time Checking
 
 Skip entire test files if requirements aren't met:
 
-    use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
+```perl
+use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
 
-    # Test file is skipped if either program is missing or the version is too old
-    # No tests below this line will run if requirements aren't met
+# Test file is skipped if either program is missing or the version is too old
+# No tests below this line will run if requirements aren't met
+```
 
-## Runtime Checking in Subtests
+### Runtime Checking in Subtests
 
 Check requirements for individual subtests:
 
-    use Test::Which qw(which_ok);
+```perl
+use Test::Which qw(which_ok);
 
-    subtest 'video conversion' => sub {
-        which_ok 'ffmpeg' => '>=4.0' or return;
-        # ... tests using ffmpeg
-    };
+subtest 'video conversion' => sub {
+    which_ok 'ffmpeg' => '>=4.0' or return;
+    # ... tests using ffmpeg
+};
 
-    subtest 'image processing' => sub {
-        which_ok 'convert' => '>=7.0' or return;
-        # ... tests using ImageMagick
-    };
+subtest 'image processing' => sub {
+    which_ok 'convert' => '>=7.0' or return;
+    # ... tests using ImageMagick
+};
+```
 
-## Absolute Paths
+### Absolute Paths
 
 You can specify absolute paths instead of searching PATH:
 
-    which_ok '/usr/local/bin/myprogram' => '>=1.0';
+```perl
+which_ok '/usr/local/bin/myprogram' => '>=1.0';
+```
 
 The program must be executable.
 
-# VERSION DETECTION
+## Version Detection
 
 The module attempts to detect version numbers using these strategies in order:
 
@@ -186,7 +206,7 @@ The module attempts to detect version numbers using these strategies in order:
 
     Last resort - least reliable
 
-# VERSION COMPARISON
+## Version Comparison
 
 Version comparison uses Perl's [version](https://metacpan.org/pod/version) module. Versions are normalized
 to have the same number of components before comparison to avoid
@@ -199,7 +219,7 @@ For example:
 
 Supported operators: `>=`, `>`, `<=`, `<`, `=`, `!=`
 
-# CACHING
+## Caching
 
 Version detection results are cached to avoid repeated program execution.
 Each unique combination of program path and version flags creates a separate
@@ -212,26 +232,30 @@ Cache benefits:
 
 The cache persists for the lifetime of the Perl process.
 
-# VERBOSE OUTPUT
+## Verbose Output
 
 Set environment variables to see detected versions:
 
-    TEST_WHICH_VERBOSE=1 prove -v t/mytest.t
-    TEST_VERBOSE=1 perl t/mytest.t
-    prove -v t/mytest.t  # HARNESS_IS_VERBOSE is set automatically
+```
+TEST_WHICH_VERBOSE=1 prove -v t/mytest.t
+TEST_VERBOSE=1 perl t/mytest.t
+prove -v t/mytest.t  # HARNESS_IS_VERBOSE is set automatically
+```
 
 Output includes the detected version for each checked program:
 
-    # perl: version 5.38.0
-    # ffmpeg: version 6.1.1
+```
+# perl: version 5.38.0
+# ffmpeg: version 6.1.1
+```
 
-# PLATFORM SUPPORT
+## Platform Support
 
 - **Unix/Linux/macOS**: Full support for all features
 - **Windows**: Basic functionality supported. Complex shell features
 (STDERR redirection, empty flags) may have limitations.
 
-# DIAGNOSTICS
+## Diagnostics
 
 Common error messages:
 
@@ -261,9 +285,9 @@ Common error messages:
     The version constraint string couldn't be parsed. Use formats like
     `'`=1.2.3'>, `'`2.0'>, or `'1.5'`.
 
-# FUNCTIONS/METHODS
+## Functions/Methods
 
-## which\_ok @programs\_or\_pairs
+### Which\_Ok @Programs\_or\_Pairs
 
 Checks the named programs (with optional version constraints).
 If any requirement is not met, the current test or subtest is skipped
@@ -271,11 +295,11 @@ via [Test::Builder](https://metacpan.org/pod/Test%3A%3ABuilder).
 
 Returns true if all requirements are met, false otherwise.
 
-# SUPPORT
+## Support
 
 This module is provided as-is without any warranty.
 
-# SEE ALSO
+## See Also
 
 [Test::Needs](https://metacpan.org/pod/Test%3A%3ANeeds) - Similar module for checking Perl module availability
 
@@ -285,7 +309,7 @@ This module is provided as-is without any warranty.
 
 [Test::Builder](https://metacpan.org/pod/Test%3A%3ABuilder) - Used for test integration
 
-# LIMITATIONS
+## Limitations
 
 - Version detection is heuristic-based and may fail for programs with
 unusual output formats.
@@ -296,19 +320,14 @@ though even those may break.
 without restarting the test process.
 - Requires programs to be in PATH or specified with absolute paths.
 
-# AUTHOR
+## Author
 
 Nigel Horne, `<njh at nigelhorne.com>`
 
-# LICENCE AND COPYRIGHT
+## Licence and Copyright
 
-Copyright 2025 Nigel Horne.
+Copyright 2025-2026 Nigel Horne.
 
-Usage is subject to licence terms.
-
-The licence terms of this software are as follows:
-
-- Personal single user, single computer use: GPL2
-- All other users (including Commercial, Charity, Educational, Government)
-  must apply in writing for a licence for use from Nigel Horne at the
-  above e-mail.
+Usage is subject to the GPL2 licence terms.
+If you use it,
+please let me know.
