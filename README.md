@@ -301,13 +301,11 @@ This module is provided as-is without any warranty.
 
 ## See Also
 
-[Test::Needs](https://metacpan.org/pod/Test%3A%3ANeeds) - Similar module for checking Perl module availability
-
-[File::Which](https://metacpan.org/pod/File%3A%3AWhich) - Used internally to locate programs
-
-[version](https://metacpan.org/pod/version) - Used for version comparison
-
-[Test::Builder](https://metacpan.org/pod/Test%3A%3ABuilder) - Used for test integration
+- [Test Dashboard](https://nigelhorne.github.io/CGI-Info/coverage/)
+- [Test::Needs](https://metacpan.org/pod/Test%3A%3ANeeds) - Similar module for checking Perl module availability
+- [File::Which](https://metacpan.org/pod/File%3A%3AWhich) - Used internally to locate programs
+- [version](https://metacpan.org/pod/version) - Used for version comparison
+- [Test::Builder](https://metacpan.org/pod/Test%3A%3ABuilder) - Used for test integration
 
 ## Limitations
 

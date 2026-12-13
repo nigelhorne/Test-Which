@@ -853,13 +853,19 @@ This module is provided as-is without any warranty.
 
 =head1 SEE ALSO
 
-L<Test::Needs> - Similar module for checking Perl module availability
+=over 4
 
-L<File::Which> - Used internally to locate programs
+=item * L<Test Dashboard|https://nigelhorne.github.io/CGI-Info/coverage/>
 
-L<version> - Used for version comparison
+=item * L<Test::Needs> - Similar module for checking Perl module availability
 
-L<Test::Builder> - Used for test integration
+=item * L<File::Which> - Used internally to locate programs
+
+=item * L<version> - Used for version comparison
+
+=item * L<Test::Builder> - Used for test integration
+
+=back
 
 =head1 LIMITATIONS
 
@@ -886,7 +892,6 @@ Nigel Horne, C<< <njh at nigelhorne.com> >>
 =head1 LICENCE AND COPYRIGHT
 
 Copyright 2025-2026 Nigel Horne.
-
 
 Usage is subject to the GPL2 licence terms.
 If you use it,
