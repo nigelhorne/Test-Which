@@ -967,7 +967,8 @@ sub _check_requirements {
 			# Extract version_flag if present
 			$version_flag = $want->{version_flag} if exists $want->{version_flag};
 
-			if($version_flag) {
+			# The empty string is a valid flag, meaning "run with no flag"
+			if(defined $version_flag) {
 				$r->{version_flag} = $version_flag;
 			}
 
