@@ -3,6 +3,7 @@
 requires 'perl', '5.008';
 
 requires 'File::Which';
+requires 'parent';
 
 on 'test' => sub {
 	requires 'Test::DescribeMe';

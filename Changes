@@ -8,6 +8,9 @@ Revision history for Test-Which
 	Fixed verbose output ignoring an empty version_flag
 	Improved the documentation
 	Added CodeQL4Perl tests
+	Fixed t/version_flag.t failing to compile on Perl 5.8, as reported by CPAN Testers
+	Added the missing prerequisite "parent", which is not part of Perl before 5.10.1
+		Fixes https://www.cpantesters.org/cpan/report/cb4c19a0-3907-11f1-9e7c-cd4d6e8775ea
 
 0.07	Wed Apr 15 08:29:43 EDT 2026
 	Ensure messages aren't lost

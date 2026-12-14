@@ -76,7 +76,7 @@ subtest 'verify basic functionality first' => sub {
 	my $prog_name = $^O eq 'MSWin32' ? 'basicprog.bat' : 'basicprog';
 	my $path = which($prog_name);
 
-	ok($path, "basicprog located: " . ($path // 'undef'));
+	ok($path, "basicprog located: " . (defined $path ? $path : 'undef'));
 
 	SKIP: {
 		skip 'Program not found', 2 unless $path;
