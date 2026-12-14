@@ -180,33 +180,6 @@ the last argument, so the result of C<which_ok> is never tested.
 It records one passing test. Count it if you use
 C<use Test::More tests =E<gt> N>.
 
-=head2 A "v" before the version gives a wrong result
-
-B<Known problem:> when a program prints C<v18.0.0> and the word "version"
-is not directly before it, the first number is lost and C<0.0> is read.
-This happens with C<node>. Perl 5.40.0 is read as C<40.0>. Checks can then
-fail, or pass for the wrong reason, including the C<node> and C<perl>
-examples in this document. Use an C<extractor>:
-
-  which_ok 'node', {
-      version   => '>=18.0.0',
-      extractor => sub {
-          my $output = shift;
-          return unless defined $output;
-          return $output =~ /\bv(\d+\.\d+\.\d+)/ ? $1 : undef;
-      },
-  };
-
-Set C<TEST_WHICH_VERBOSE=1> to see what the built-in search reads.
-
-=head2 Write versions with three parts
-
-B<Known problem:> when both versions have exactly two parts, they are
-compared like decimal numbers. Version 1.10 is then treated as older than
-1.9, so C<'E<gt>=1.9'> rejects 1.10. This differs from the intent described
-in L</VERSION COMPARISON>.
-To avoid it, write three parts in your constraint: C<'E<gt>=1.9.0'>.
-
 =head2 Constraints must be written in an exact form
 
 A string is read as a constraint only if it starts with C<E<gt>=>, C<E<lt>=>,
@@ -331,8 +304,6 @@ Check programs with minimum version requirements:
 
   # Version range
   which_ok 'python' => '>=3.8', 'python' => '<4.0';
-
-See L</Write versions with three parts> before you copy a two-part version.
 
 =head2 Hashref Syntax
 
@@ -649,7 +620,7 @@ sub which_ok {
 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
 		for my $r (@{ $res->{checked} }) {
 			my $name = $r->{name};
-			my $out = _capture_version_output(which($name), $r->{'version_flag'});
+			my $out = _capture_version_output($r->{path}, $r->{'version_flag'});
 			my $version = _extract_version($out);
 
 			if (defined $version) {
@@ -813,12 +784,13 @@ sub _extract_version {
 
 	# Look at first line (common pattern)
 	my ($first_line) = split /\n/, $output;
-	if ($first_line =~ /\b(\d+\.\d+(?:\.\d+)*)\b/) {
+	# A leading "v" (as in "v18.0.0") is allowed, else the first number is lost
+	if ($first_line =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
 		return $1;
 	}
 
 	# Any dotted version number
-	if ($output =~ /\b(\d+\.\d+(?:\.\d+)*)\b/) {
+	if ($output =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
 		return $1;
 	}
 
@@ -828,7 +800,7 @@ sub _extract_version {
 	}
 
 	# Just a standalone number (least reliable)
-	if ($output =~ /\b(\d+)\b/) {
+	if ($output =~ /\b[vV]?(\d+)\b/) {
 		return $1;
 	}
 
@@ -845,8 +817,10 @@ sub _version_satisfies {
 	my @found_parts = split /\./, $found;
 	my @req_parts = split /\./, $required;
 
-	# Pad to same length
+	# Pad to same length, and to at least three parts: version.pm treats
+	# a two-part string as a decimal, so that 1.10 would be less than 1.9
 	my $max_len = @found_parts > @req_parts ? @found_parts : @req_parts;
+	$max_len = 3 if $max_len < 3;
 	push @found_parts, (0) x ($max_len - @found_parts);
 	push @req_parts, (0) x ($max_len - @req_parts);
 
@@ -979,7 +953,7 @@ sub _check_requirements {
 
 		# No version constraint - just check if it exists
 		if (!defined $want) {
-			push @checked, { name => $name, constraint => undef, version_flag => undef };
+			push @checked, { name => $name, path => $path, constraint => undef, version_flag => undef };
 			next;
 		}
 
@@ -1104,6 +1078,7 @@ sub _check_requirements {
 		}
 
 		# If we got here, the program passed all checks
+		$r->{path} = $path;
 		push @checked, $r;
 	}
 
@@ -1174,7 +1149,7 @@ sub import {
 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
 		for my $r (@{ $res->{checked} }) {
 			my $name = $r->{name};
-			my $out = _capture_version_output(which($name), $r->{'version_flag'});
+			my $out = _capture_version_output($r->{path}, $r->{'version_flag'});
 			my $version = _extract_version($out);
 
 			if (defined $version) {

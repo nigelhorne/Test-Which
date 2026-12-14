@@ -68,6 +68,14 @@ jobs:
     runs-on: ubuntu-latest
     name: Taint analysis
     timeout-minutes: 20
+    # This one repository is the exception.  Its test corpus is deliberately
+    # vulnerable: a whole-tree scan here reports 61 findings in t/fixtures*,
+    # every one of them asserted by the test suite, so accepting them in the
+    # baseline would bury the accepted findings in lib/ and need a refresh
+    # each time a fixture is added.  ci.yml analyses lib/ against that
+    # baseline instead.  A copy of this file carries no such exception: the
+    # repository name differs, so the job runs and scans the whole tree.
+    if: ${{ github.repository != 'nigelhorne/CodeQL4Perl' }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
