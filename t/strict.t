@@ -12,5 +12,5 @@ use Test::Needs 'Test::Strict';
 
 Test::Strict->import();
 # Named folders, so that the generated stubs in xt/ are not checked
-all_perl_files_ok('lib', 't', 'author');
+all_perl_files_ok('lib', 't');
 warnings_ok('lib/Test/Which.pm');

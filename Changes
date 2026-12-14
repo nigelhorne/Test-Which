@@ -1,6 +1,6 @@
 Revision history for Test-Which
 
-0.08
+0.08	Mon Dec 14 09:40:51 AM EST 2026
 	Upgrading: some version checks now give different, correct, results
 	Fixed versions with a leading "v" losing their first number, e.g. v18.0.0 was read as 0.0
 	Fixed two-part versions being compared as decimals, e.g. 1.10 was older than 1.9

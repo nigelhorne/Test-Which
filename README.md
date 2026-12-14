@@ -141,7 +141,7 @@ Only check programs that you trust.
 
 ## Common Pitfalls
 
-### which\_ok Does Not Stop Your Code
+### Which\_Ok Does Not Stop Your Code
 
 When a check fails, `which_ok` records one skip and returns false.
 The lines after it still run. Always test the result:
@@ -154,7 +154,7 @@ if (which_ok('ffmpeg')) { ... }    # anywhere
 Write `or return`, not `|| return`. Without parentheses, `||` binds to
 the last argument, so the result of `which_ok` is never tested.
 
-### A Successful which\_ok Counts as a Test
+### A Successful Which\_Ok Counts as a Test
 
 It records one passing test. Count it if you use
 `use Test::More tests => N`.
@@ -226,7 +226,7 @@ you do not ask for it.
 Put the `use Test::Which` line before any test plan or test. If a plan
 already exists when a check fails, Perl stops with an error.
 
-### Calling which\_ok With Nothing Passes
+### Calling Which\_Ok With Nothing Passes
 
 An empty list, such as an empty array, records a passing test.
 
@@ -562,7 +562,7 @@ Common error messages:
 
 ## Functions/Methods
 
-### which\_ok @programs\_or\_pairs
+### Which\_Ok @Programs\_or\_Pairs
 
 Checks the named programs (with optional version constraints).
 If any requirement is not met, the current test or subtest is skipped
@@ -719,7 +719,7 @@ check(n, c) = pass      ⇔ executable(n) ∧ (c = none ∨ satisfies(found(n, c
 check(n, c) = bad       otherwise
 ```
 
-### which\_ok
+### Which\_Ok
 
 ```
 WhichOk

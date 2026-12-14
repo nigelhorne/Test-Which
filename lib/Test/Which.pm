@@ -19,8 +19,6 @@ our $TIMEOUT = 5;	# Seconds
 # Characters that cmd.exe treats specially: a version_flag holding one is refused
 my $WINDOWS_UNSAFE = qr/[&|<>^%!"\r\n]/;
 
-=encoding utf8
-
 =head1 NAME
 
 Test::Which - Skip tests if external programs are missing from PATH (with version checks)
@@ -1296,6 +1294,8 @@ without restarting the test process.
 =head1 AUTHOR
 
 Nigel Horne, C<< <njh at nigelhorne.com> >>
+
+=encoding utf8
 
 =head1 FORMAL SPECIFICATION
 
