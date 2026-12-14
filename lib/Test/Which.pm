@@ -31,15 +31,58 @@ our $VERSION = '0.07';
 
 =head1 SYNOPSIS
 
-  use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
+Each pattern below is separate. Use the one that fits your test.
 
-  # At runtime in a subtest or test body
+Pattern 1: skip the whole test file.
+
+  use strict;
+  use warnings;
+  use Test::Which 'ffmpeg' => '>=6.0', 'convert' => '>=7.1';
+  use Test::More;
+
+  ok(1, 'this runs only if both programs are good enough');
+  done_testing();
+
+Pattern 2: skip one subtest only.
+
+  use Test::More;
   use Test::Which qw(which_ok);
 
   subtest 'needs ffmpeg' => sub {
-	  which_ok 'ffmpeg' => '>=6.0' or return;
-	  ... # tests that use ffmpeg
+      which_ok 'ffmpeg' => '>=6.0' or return;   # "or return" is important
+      ok(1, 'tests that use ffmpeg go here');
   };
+
+  done_testing();
+
+Pattern 3: choose what to run with C<if>.
+
+  if (which_ok('git', 'make')) {
+      # tests that use git and make
+  }
+
+Pattern 4: match the version with a regular expression.
+
+  which_ok 'bash', { version => qr/^5\./ };
+
+Pattern 5: the program uses an unusual option to print its version.
+
+  which_ok 'java', { version => '>=11.0.0', version_flag => '-version' };
+
+Pattern 6: find the version yourself.
+
+  which_ok 'myprogram', {
+      version   => '>=2.0.0',
+      extractor => sub {
+          my $output = shift;
+          return unless defined $output;   # the program printed nothing
+          return $output =~ /Build (\d+\.\d+\.\d+)/ ? $1 : undef;
+      },
+  };
+
+Pattern 7: give the full path of the program.
+
+  which_ok '/usr/local/bin/myprogram' => '>=1.0.0';
 
 =head1 DESCRIPTION
 
@@ -70,6 +113,201 @@ Key features:
 
 =back
 
+=head1 TERMS USED IN THIS DOCUMENT
+
+=over 4
+
+=item B<PATH>
+
+A list of folders, held in an environment variable. Your computer looks in
+these folders when you type the name of a program.
+
+=item B<Program>
+
+A file that your computer can run, such as C<ffmpeg> or C<git>.
+It is not a Perl module. To check for Perl modules, use L<Test::Needs>.
+
+=item B<Constraint>
+
+A rule about the version, such as C<'E<gt>=6.0'> ("6.0 or newer").
+
+=item B<Skip>
+
+A test that is reported as "not run". A skip is not a failure.
+
+=item B<Subtest>
+
+A named group of tests, made with C<subtest> from L<Test::More>.
+
+=item B<Version flag>
+
+The option that makes a program print its version, such as C<--version>.
+
+=item B<Extractor>
+
+Your own Perl function that reads the program's output and returns the
+version.
+
+=item B<Hashref>
+
+A set of C<name =E<gt> value> pairs inside C<{ }>.
+
+=back
+
+=head2 Before you start
+
+You need Perl 5.8 or newer and the module L<File::Which>.
+L<IPC::Run3> is optional. It is used if it is installed.
+
+B<The module runs the programs that it checks>, to read their versions.
+Only check programs that you trust.
+
+=head1 COMMON PITFALLS
+
+=head2 which_ok does not stop your code
+
+When a check fails, C<which_ok> records one skip and returns false.
+The lines after it still run. Always test the result:
+
+  which_ok 'ffmpeg' or return;       # inside a subtest
+  if (which_ok('ffmpeg')) { ... }    # anywhere
+
+Write C<or return>, not C<|| return>. Without parentheses, C<||> binds to
+the last argument, so the result of C<which_ok> is never tested.
+
+=head2 A successful which_ok counts as a test
+
+It records one passing test. Count it if you use
+C<use Test::More tests =E<gt> N>.
+
+=head2 A "v" before the version gives a wrong result
+
+B<Known problem:> when a program prints C<v18.0.0> and the word "version"
+is not directly before it, the first number is lost and C<0.0> is read.
+This happens with C<node>. Perl 5.40.0 is read as C<40.0>. Checks can then
+fail, or pass for the wrong reason, including the C<node> and C<perl>
+examples in this document. Use an C<extractor>:
+
+  which_ok 'node', {
+      version   => '>=18.0.0',
+      extractor => sub {
+          my $output = shift;
+          return unless defined $output;
+          return $output =~ /\bv(\d+\.\d+\.\d+)/ ? $1 : undef;
+      },
+  };
+
+Set C<TEST_WHICH_VERBOSE=1> to see what the built-in search reads.
+
+=head2 Write versions with three parts
+
+B<Known problem:> when both versions have exactly two parts, they are
+compared like decimal numbers. Version 1.10 is then treated as older than
+1.9, so C<'E<gt>=1.9'> rejects 1.10. This differs from the intent described
+in L</VERSION COMPARISON>.
+To avoid it, write three parts in your constraint: C<'E<gt>=1.9.0'>.
+
+=head2 Constraints must be written in an exact form
+
+A string is read as a constraint only if it starts with C<E<gt>=>, C<E<lt>=>,
+C<==>, C<!=>, C<E<gt>> or C<E<lt>>, or if it is only digits and dots.
+Any other string is read as the name of the next program. These are all
+reported as missing programs:
+
+  which_ok 'git' => ' >=2.0';   # space at the start
+  which_ok 'git' => 'v2.0';     # letter "v"
+  which_ok 'git' => '=2.0';     # single "="
+
+Versions with letters, such as C<'E<gt>=1.0-beta'>, cannot be compared.
+The check fails with a warning.
+
+=head2 undef is not "no constraint"
+
+C<which_ok 'git', undef> fails. C<undef> is read as a second program with
+no name. To mean "any version", write nothing after the name.
+C<{ version =E<gt> undef }> also fails, with a Perl warning.
+
+=head2 Hashref constraints are not merged
+
+A hashref must contain the C<version> key. C<{ version_flag =E<gt> '-v' }>
+alone fails, and so does C<{ extractor =E<gt> \&f }> alone.
+
+Perl keeps only the last of two equal keys, so this checks only C<E<lt>4.0.0>:
+
+  { version => '>=3.0.0', version => '<4.0.0' }      # wrong
+
+For a range, name the program twice. Each entry is checked separately, and
+all of them must pass:
+
+  which_ok 'python3' => '>=3.8.0', 'python3' => '<4.0.0';
+
+Options are not shared between the two entries. Unknown keys are ignored,
+so check the spelling of each key.
+
+=head2 The exit status of the program is ignored
+
+Any output is searched for a number, even an error message such as
+C<error 7: unknown option>. That number can then pass your check. If a
+program rejects the usual flags, set C<version_flag> or C<extractor>.
+
+=head2 A version check also runs programs with verbose output
+
+When verbose output is on (see L</VERBOSE OUTPUT>), programs are also run
+if they have no constraint. The version shown comes from the built-in search,
+not from your C<extractor>.
+
+=head2 timeout changes a global setting
+
+A C<timeout> in one hashref sets C<$Test::Which::TIMEOUT>. All later checks
+in the same process use the new value. The module also uses C<alarm>, so an
+C<alarm> that your own code started is cancelled.
+
+=head2 The import list contains programs
+
+In C<use Test::Which ...>, every item except C<which_ok> is treated as a
+program name or a constraint. Do not write C<use Test::Which ':all'>:
+it looks for a program called C<:all> and skips the whole file.
+C<which_ok> is exported even if you do not ask for it.
+
+Put the C<use Test::Which> line before any test plan or test. If a plan
+already exists when a check fails, Perl stops with an error.
+
+=head2 Calling which_ok with nothing passes
+
+An empty list, such as an empty array, records a passing test.
+
+=head1 ENCODING
+
+The safe choice is ASCII. The details are:
+
+=over 4
+
+=item * B<Program names and paths>
+
+Non-ASCII names, including UTF-8 names, work when you pass the same bytes
+that the file system uses. In a script saved as UTF-8, this is the normal
+result when you do B<not> write C<use utf8>. With C<use utf8> (or with
+decoded text), a name may or may not be found. Encode it first with
+C<Encode::encode('UTF-8', $name)>. Emoji are only safe as encoded bytes.
+Messages that contain decoded non-ASCII text can cause a
+C<Wide character> warning.
+
+=item * B<Constraint strings>
+
+ASCII only. Digits from other alphabets are rejected.
+
+=item * B<Program output>
+
+It is read as raw bytes and is not decoded. UTF-8 text and emoji around the
+version number do no harm. If your C<extractor> needs characters, call
+C<Encode::decode> yourself.
+
+=item * B<version_flag>
+
+Passed to the program without any conversion. Use ASCII, or encoded bytes.
+
+=back
+
 =head1 EXAMPLES
 
 =head2 Basic Usage
@@ -93,6 +331,8 @@ Check programs with minimum version requirements:
 
   # Version range
   which_ok 'python' => '>=3.8', 'python' => '<4.0';
+
+See L</Write versions with three parts> before you copy a two-part version.
 
 =head2 Hashref Syntax
 
@@ -145,6 +385,7 @@ For programs with unusual version output formats:
       version => '>=1.0',
       extractor => sub {
           my $output = shift;
+          return undef unless defined $output;
           return $1 if $output =~ /Build (\d+\.\d+)/;
           return undef;
       }
@@ -152,6 +393,8 @@ For programs with unusual version output formats:
 
 The extractor receives the program's output and should return the version
 string or undef if no version could be found.
+The output is undef if the program printed nothing.
+If the extractor dies, your test dies too.
 
 =head2 Mixed Usage
 
@@ -282,6 +525,13 @@ Common error messages:
 =item C<Missing required program 'foo'>
 
 The program 'foo' could not be found in PATH.
+If the name shown is a version or says C<Undefined program name>, check the
+argument list. See L</COMMON PITFALLS>.
+
+=item C<Version issue for /x/foo: found at /x/foo but not executable>
+
+You gave a full path, and there is no file that can be run at that path.
+The same message is used if the file does not exist.
 
 =item C<Version issue for foo: no version detected>
 
@@ -316,6 +566,65 @@ If any requirement is not met, the current test or subtest is skipped
 via L<Test::Builder>.
 
 Returns true if all requirements are met, false otherwise.
+
+"Skipped" means that one skip is recorded. Your code continues, so use
+C<or return> or C<if>.
+
+B<Arguments:> a list. Each program name may be followed by one constraint:
+
+=over 4
+
+=item * a string, such as C<'E<gt>=1.2.3'>, C<'E<lt>2.0.0'> or C<'1.5.0'> (exactly 1.5.0)
+
+=item * a hashref with these keys
+
+=over 4
+
+=item * C<version> (required): a constraint string, or a C<qr//> pattern
+
+=item * C<version_flag> (optional): a string, or an arrayref of strings tried in order
+
+=item * C<extractor> (optional): a code reference. If it is not a code
+reference, no version is found.
+
+=item * C<timeout> (optional): seconds to wait for the program
+
+=back
+
+=back
+
+B<Example:>
+
+  which_ok('git', 'perl' => '>=5.10.0') or return;
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+The arguments are a flat list. This schema describes one program and its
+optional constraint; the pair may be repeated. To validate a pair with
+L<Params::Validate::Strict>, pass it as the named values C<name> and
+C<constraint>.
+
+  {
+      name       => { type => 'string', min => 1 },
+      constraint => { type => ['string', 'hashref'], optional => 1 },
+  }
+
+The keys of a hashref constraint are:
+
+  {
+      version      => { type => ['string', 'regex'] },
+      version_flag => { type => ['string', 'arrayref'], optional => 1 },
+      extractor    => { type => 'coderef', optional => 1 },
+      timeout      => { type => 'integer', min => 0, optional => 1 },
+  }
+
+A bad argument does not make C<which_ok> die. It records a skip.
+
+=head4 Output
+
+  { type => 'boolean' }
 
 =cut
 
@@ -805,6 +1114,40 @@ sub _check_requirements {
 	};
 }
 
+=head2 import
+
+Perl calls this method for you when it reads C<use Test::Which ...>.
+You do not normally call it yourself.
+
+It does two things. First, it gives your file the C<which_ok> function.
+Second, if the line names any programs, it checks them at once, before the
+rest of your file is compiled. The arguments are the same as for C<which_ok>.
+
+If a check fails, the whole test file is skipped and the script stops.
+If all checks pass, nothing is counted as a test. It returns nothing useful.
+
+B<Example:>
+
+  use Test::Which 'git', 'perl' => '>=5.10.0';
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+  {
+      class    => { type => 'string', min => 1, position => 0 },
+      programs => { type => 'arrayref', optional => 1, position => 1 },
+  }
+
+C<programs> stands for the rest of the list, in the same form as for
+C<which_ok>.
+
+=head4 Output
+
+  { type => 'void' }
+
+=cut
+
 # import: allow compile-time checks like `use Test::Which 'prog' => '>=1.2';`
 sub import {
 	my $class = shift;
@@ -876,7 +1219,9 @@ unusual output formats.
 Use custom C<version_flag> or C<extractor> for such cases,
 though even those may break.
 
-=item * No built-in timeout for program execution. Hanging programs will hang tests.
+=item * Each program run has a time limit (5 seconds by default). The limit
+uses C<alarm>, which may not work on all systems, such as Windows. A program
+that is stopped this way may continue to run in the background.
 
 =item * Cache persists for process lifetime - updated programs won't be re-detected
 without restarting the test process.
@@ -888,6 +1233,107 @@ without restarting the test process.
 =head1 AUTHOR
 
 Nigel Horne, C<< <njh at nigelhorne.com> >>
+
+=encoding utf8
+
+=head1 FORMAL SPECIFICATION
+
+This section uses the Z notation. You do not need it to use the module.
+
+Shared definitions:
+
+  [NAME, VERSION, TEXT]
+
+  Result ::= pass | missing | bad
+
+  State
+    cache   : PATH × FLAGS ⇸ TEXT ∪ {none}
+    timeout : ℕ
+    log     : seq {ok, skip, skip_all}
+
+  Init
+    State
+    cache = ∅ ∧ timeout = 5 ∧ log = ⟨⟩
+
+  check : NAME × CONSTRAINT → Result
+  check(n, c) = missing   ⇔ n is relative ∧ n ∉ dom PATH
+  check(n, c) = pass      ⇔ executable(n) ∧ (c = none ∨ satisfies(found(n, c), c))
+  check(n, c) = bad       otherwise
+
+=head2 which_ok
+
+  WhichOk
+    ΔState
+    reqs? : seq (NAME × CONSTRAINT)
+    r!    : 𝔹
+
+    r! ⇔ (∀ q : ran reqs? • check(q) = pass)
+    r! ⇒ log' = log ⁀ ⟨ok⟩
+    ¬ r! ⇒ log' = log ⁀ ⟨skip⟩
+    cache ⊆ cache'
+
+=head2 import
+
+  Import
+    ΔState
+    reqs? : seq (NAME × CONSTRAINT)
+
+    reqs? = ⟨⟩ ⇒ θState' = θState
+    (∀ q : ran reqs? • check(q) = pass) ⇒ log' = log
+    (∃ q : ran reqs? • check(q) ≠ pass) ⇒ log' = log ⁀ ⟨skip_all⟩
+    cache ⊆ cache'
+
+=head1 STATE DIAGRAM
+
+The life of one test file:
+
+                  +---------------------+
+                  |       START         |
+                  | cache empty,        |
+                  | timeout = 5         |
+                  +---------------------+
+                             |
+                             | use Test::Which ...
+                             | (which_ok is exported)
+                             v
+                  +---------------------+  a check fails    +---------------+
+                  |  COMPILE CHECK      |------------------>| FILE SKIPPED  |
+                  | (only if programs   |  plan skip_all    | (script ends) |
+                  |  are named)         |                   +---------------+
+                  +---------------------+
+                             |
+                             | all pass, or no programs named
+                             v
+                  +---------------------+
+           +----->|       READY         |<-----+
+           |      +---------------------+      |
+           |                 |                 |
+           |                 | which_ok(...)   |
+           |                 v                 |
+           |      +---------------------+      |
+           |      |      CHECKING       |      |
+           |      | find, run, compare  |      |
+           |      +---------------------+      |
+           |          |            |           |
+           | all pass |            | any fail  |
+           | log ok,  |            | log skip, |
+           | return 1 |            | return 0  |
+           +----------+            +-----------+
+
+Side effects of CHECKING (and of COMPILE CHECK):
+
+=over 4
+
+=item * A program that has not been run with these flags is run, and its
+output (or "no output") is stored in the cache.
+
+=item * A C<timeout> key replaces the timeout for the rest of the process.
+
+=item * With verbose output on, versions are printed after all checks pass.
+
+=back
+
+The cache is never emptied while the process runs.
 
 =head1 LICENCE AND COPYRIGHT
 
