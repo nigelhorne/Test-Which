@@ -29,6 +29,11 @@
 # caller of it), so its baseline is source/.github/codeql4perl-baseline.sarif;
 # a repository without one gets its findings reported and offered as a baseline
 # artifact instead of a failed job.
+#
+# A second file is optional and belongs to the scanned repository:
+# source/.github/codeql4perl-exclude lists the paths to skip, as regular
+# expressions, one per line, with # starting a comment.  Each line is passed
+# to --exclude, and a repository without the file scans everything.
 name: CodeQL4Perl
 
 "on":
@@ -68,14 +73,6 @@ jobs:
     runs-on: ubuntu-latest
     name: Taint analysis
     timeout-minutes: 20
-    # This one repository is the exception.  Its test corpus is deliberately
-    # vulnerable: a whole-tree scan here reports 61 findings in t/fixtures*,
-    # every one of them asserted by the test suite, so accepting them in the
-    # baseline would bury the accepted findings in lib/ and need a refresh
-    # each time a fixture is added.  ci.yml analyses lib/ against that
-    # baseline instead.  A copy of this file carries no such exception: the
-    # repository name differs, so the job runs and scans the whole tree.
-    if: ${{ github.repository != 'nigelhorne/CodeQL4Perl' }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -98,12 +95,35 @@ jobs:
       - name: Install CodeQL4Perl
         run: cpanm -iqn --installdeps --notest ./codeql4perl
 
-      # t/ is scanned too, so test fixtures appear as findings; they are
-      # accepted in the baseline rather than skipped.
+      # t/ is scanned too, so test fixtures appear as findings unless the
+      # scanned repository asks for them to be skipped.  It asks with an
+      # optional .github/codeql4perl-exclude of its own: one regular
+      # expression per line, a trailing # comment and the spaces around the
+      # expression dropped.  Every expression becomes one --exclude, and with
+      # no file the whole tree is scanned.
       - name: Build database
+        shell: bash
         run: |
+          set -eu
+          exclude_file=source/.github/codeql4perl-exclude
+          exclude_args=()
+          exclude_patterns=()
+          if [ -f "$exclude_file" ]; then
+            while IFS= read -r line || [ -n "$line" ]; do
+              line=${line%%#*}
+              line=${line#"${line%%[![:space:]]*}"}
+              line=${line%"${line##*[![:space:]]}"}
+              if [ -n "$line" ]; then
+                exclude_patterns+=("$line")
+                exclude_args+=(--exclude "$line")
+              fi
+            done < "$exclude_file"
+            printf 'Skipping %s path(s) listed in %s:\n' \
+              "${#exclude_patterns[@]}" "$exclude_file"
+            printf '  %s\n' "${exclude_patterns[@]}"
+          fi
           perl codeql4perl/bin/codeql4perl database create perl-db \
-            --source-root source --quiet
+            --source-root source --quiet ${exclude_args[@]+"${exclude_args[@]}"}
 
       - name: Analyze
         run: |
