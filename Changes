@@ -2,6 +2,8 @@ Revision history for Test-Which
 
 0.08
 	Added Test Dashboard
+	Improved the documentation
+	Added CodeQL4Perl tests
 
 0.07	Wed Apr 15 08:29:43 EDT 2026
 	Ensure messages aren't lost
