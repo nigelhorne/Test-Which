@@ -1,0 +1,513 @@
+{
+   "runs" : [
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261610.44489,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1797261576.32894,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261576.44162,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "-e",
+         "start" : 1797261576.44151,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261576.64838,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/00-load.t",
+         "start" : 1797261576.64743,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261576.8924,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/basic.t",
+         "start" : 1797261576.89114,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261577.17011,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/custom.t",
+         "start" : 1797261577.15018,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261582.48001,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/edge_cases.t",
+         "start" : 1797261577.44594,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261582.73274,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/eof.t",
+         "start" : 1797261582.73245,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261582.91461,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/eol.t",
+         "start" : 1797261582.91432,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261590.36865,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/extended_tests.t",
+         "start" : 1797261583.14489,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261604.48568,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/function.t",
+         "start" : 1797261599.45592,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261606.04116,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/fuzz.t",
+         "start" : 1797261604.82878,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261605.9539,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/opt/hostedtoolcache/perl/5.40.5/x64/bin/fuzz-harness-generator",
+         "start" : 1797261605.03948,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261605.91327,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/opt/hostedtoolcache/perl/5.40.5/x64/bin/prove",
+         "start" : 1797261605.20351,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261605.44848,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/K2Yukfm_mi",
+         "start" : 1797261605.4441,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261606.82857,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/integration.t",
+         "start" : 1797261606.32779,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261606.49707,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/l88Vcn8S6h/script.pl",
+         "start" : 1797261606.49603,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261606.7394,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/l88Vcn8S6h/script.pl",
+         "start" : 1797261606.73831,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261607.0308,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/missing.t",
+         "start" : 1797261607.02933,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261607.26476,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/pod-cm.t",
+         "start" : 1797261607.26448,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261607.44855,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/pod.t",
+         "start" : 1797261607.4483,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261607.62985,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/strict.t",
+         "start" : 1797261607.62961,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261607.85898,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/unit.t",
+         "start" : 1797261607.8372,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261609.50935,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/verbose.t",
+         "start" : 1797261608.12253,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261608.29331,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/gZEKhq5AKs/script.pl",
+         "start" : 1797261608.29228,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261608.55154,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/gZEKhq5AKs/script.pl",
+         "start" : 1797261608.53881,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261608.80997,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/gZEKhq5AKs/script.pl",
+         "start" : 1797261608.79783,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261609.07023,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/gZEKhq5AKs/script.pl",
+         "start" : 1797261609.06929,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261609.32117,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "/tmp/gZEKhq5AKs/script.pl",
+         "start" : 1797261609.30887,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261609.72469,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/version.t",
+         "start" : 1797261609.71164,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261610.00788,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/version_compare.t",
+         "start" : 1797261609.98754,
+         "version" : "0.08"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Skip tests if external programs are missing from PATH (with version checks)",
+         "dir" : "/home/runner/work/Test-Which/Test-Which",
+         "finish" : 1797261610.33764,
+         "name" : "Test-Which",
+         "perl" : "5.40.5",
+         "run" : "t/version_flag.t",
+         "start" : 1797261610.28389,
+         "version" : "0.08"
+      }
+   ],
+   "summary" : {
+      "/opt/hostedtoolcache/perl/5.40.5/x64/bin/fuzz-harness-generator" : {
+         "branch" : {
+            "covered" : 14,
+            "error" : 76,
+            "percentage" : 15.5555555555556,
+            "total" : 90,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 5,
+            "error" : 30,
+            "percentage" : 14.2857142857143,
+            "total" : 35,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 66,
+            "error" : 136,
+            "percentage" : 32.6732673267327,
+            "total" : 202
+         },
+         "subroutine" : {
+            "covered" : 13,
+            "error" : 5,
+            "percentage" : 72.2222222222222,
+            "total" : 18
+         },
+         "total" : {
+            "covered" : 98,
+            "error" : 247,
+            "percentage" : 28.4057971014493,
+            "total" : 345,
+            "uncoverable" : 0
+         }
+      },
+      "/opt/hostedtoolcache/perl/5.40.5/x64/bin/prove" : {
+         "branch" : {
+            "covered" : 2,
+            "error" : 2,
+            "percentage" : 50,
+            "total" : 4,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 14,
+            "percentage" : 100,
+            "total" : 14
+         },
+         "subroutine" : {
+            "covered" : 4,
+            "percentage" : 100,
+            "total" : 4
+         },
+         "total" : {
+            "covered" : 20,
+            "error" : 2,
+            "percentage" : 90.9090909090909,
+            "total" : 22,
+            "uncoverable" : 0
+         }
+      },
+      "/tmp/K2Yukfm_mi" : {
+         "branch" : {
+            "covered" : 62,
+            "error" : 1064,
+            "percentage" : 5.50621669626999,
+            "total" : 1126,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 34,
+            "error" : 661,
+            "percentage" : 4.89208633093526,
+            "total" : 695,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 305,
+            "error" : 1361,
+            "percentage" : 18.3073229291717,
+            "total" : 1666
+         },
+         "subroutine" : {
+            "covered" : 37,
+            "error" : 74,
+            "percentage" : 33.3333333333333,
+            "total" : 111
+         },
+         "total" : {
+            "covered" : 438,
+            "error" : 3160,
+            "percentage" : 12.1734296831573,
+            "total" : 3598,
+            "uncoverable" : 0
+         }
+      },
+      "/tmp/gZEKhq5AKs/script.pl" : {},
+      "/tmp/l88Vcn8S6h/script.pl" : {},
+      "Total" : {
+         "branch" : {
+            "covered" : 253,
+            "error" : 1149,
+            "percentage" : 18.0456490727532,
+            "total" : 1402,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 95,
+            "error" : 698,
+            "percentage" : 11.9798234552333,
+            "total" : 793,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 687,
+            "error" : 1497,
+            "percentage" : 31.456043956044,
+            "total" : 2184
+         },
+         "subroutine" : {
+            "covered" : 71,
+            "error" : 79,
+            "percentage" : 47.3333333333333,
+            "total" : 150
+         },
+         "total" : {
+            "covered" : 1106,
+            "error" : 3423,
+            "percentage" : 24.4204018547141,
+            "total" : 4529,
+            "uncoverable" : 0
+         }
+      },
+      "blib/lib/Test/Which.pm" : {
+         "branch" : {
+            "covered" : 175,
+            "error" : 7,
+            "percentage" : 96.1538461538462,
+            "total" : 182,
+            "uncoverable" : 0
+         },
+         "condition" : {
+            "covered" : 56,
+            "error" : 7,
+            "percentage" : 88.8888888888889,
+            "total" : 63,
+            "uncoverable" : 0
+         },
+         "statement" : {
+            "covered" : 302,
+            "percentage" : 100,
+            "total" : 302
+         },
+         "subroutine" : {
+            "covered" : 17,
+            "percentage" : 100,
+            "total" : 17
+         },
+         "total" : {
+            "covered" : 550,
+            "error" : 14,
+            "percentage" : 97.5177304964539,
+            "total" : 564,
+            "uncoverable" : 0
+         }
+      }
+   }
+}
