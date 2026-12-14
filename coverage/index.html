@@ -158,9 +158,9 @@
 
 <tbody>
 
-<tr class="high"><td><a href="blib-lib-Test-Which-pm.html" title="View coverage line by line" target="_blank">lib/Test/Which.pm</a> <a href="https://github.com/nigelhorne/Test-Which/blob/e70a20b31a0e6fc54d98b90971270cb3ce6c2798/lib/Test/Which.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="62.6,62.6,70.6"></canvas></td><td>100.0</td><td>96.2</td><td>88.2</td><td>100.0</td><td><span class="coverage-badge badge-good" title="Excellent coverage">97.6%</span></td><td class="positive" title="Previous: 70.6%">&#9650; 27.0%</td></tr>
+<tr class="high"><td><a href="blib-lib-Test-Which-pm.html" title="View coverage line by line" target="_blank">lib/Test/Which.pm</a> <a href="https://github.com/nigelhorne/Test-Which/blob/7f4fd2552371eb12b75620b8290c42e8afdc86e2/lib/Test/Which.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="62.6,62.6,70.6,97.6"></canvas></td><td>100.0</td><td>96.2</td><td>88.9</td><td>100.0</td><td><span class="coverage-badge badge-good" title="Excellent coverage">97.5%</span></td><td class="negative" title="Previous: 97.6%">&#9660; 0.1%</td></tr>
 <tr class="summary-row nosort"><td colspan="2"><strong>Summary</strong></td><td colspan="2">1 files</td><td colspan="3">Avg: 97%, Low: 0</td></tr>
-<tr class="high nosort"><td><strong>Total</strong></td><td>100.0</td><td>96.2</td><td>88.2</td><td>100.0</td><td colspan="2"><strong>97.6</strong></td></tr>
+<tr class="high nosort"><td><strong>Total</strong></td><td>100.0</td><td>96.2</td><td>88.9</td><td>100.0</td><td colspan="2"><strong>97.5</strong></td></tr>
 </tbody></table>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em;">
 	<div>
@@ -209,8 +209,9 @@ function linearRegression(data) {
 
 const dataPoints = [ { x: "2026-12-13T17:43:39-05:00", y: 62.5954198473282, delta: 0, url: "https://github.com/nigelhorne/Test-Which/commit/8eaea8e0ab2fec5d62a0ba245b4921dc57c085b8", label: "2026-12-13T17:43:39-05:00", pointBackgroundColor: "gray", comment: "Fix dashboard link" },
 { x: "2026-12-14T07:41:40-05:00", y: 62.5954198473282, delta: 0.0, url: "https://github.com/nigelhorne/Test-Which/commit/8ac1b0b7b8151429f40af3537b027a8cb79466a2", label: "2026-12-14T07:41:40-05:00", pointBackgroundColor: "gray", comment: "Added CodeQL4Perl tests" },
-{ x: "2026-12-14T07:53:42-05:00", y: 35.3219696969697, delta: -27.3, url: "https://github.com/nigelhorne/Test-Which/commit/ca1ac117ea3a941d0707eff7eda735d98a14fd26", label: "2026-12-14T07:53:42-05:00", pointBackgroundColor: "red", comment: "Fix https://www.cpantesters.org/cpan/report/cb4c19a0-3907-11f1-9e7c-cd4d6e8775ea" },
-{ x: "2026-12-14T14:05:21+00:00", y: 97.6449275362319, delta: 62.3, url: "https://github.com/nigelhorne/Test-Which/commit/e70a20b31a0e6fc54d98b90971270cb3ce6c2798", label: "2026-12-14T14:05:21+00:00", pointBackgroundColor: "green", comment: "Latest CodeQL4Perl" } ];
+{ x: "2026-12-14T07:53:42-05:00", y: 70.6439393939394, delta: 8.0, url: "https://github.com/nigelhorne/Test-Which/commit/ca1ac117ea3a941d0707eff7eda735d98a14fd26", label: "2026-12-14T07:53:42-05:00", pointBackgroundColor: "green", comment: "Fix https://www.cpantesters.org/cpan/report/cb4c19a0-3907-11f1-9e7c-cd4d6e8775ea" },
+{ x: "2026-12-14T09:01:20-05:00", y: 48.822463768116, delta: -21.8, url: "https://github.com/nigelhorne/Test-Which/commit/e70a20b31a0e6fc54d98b90971270cb3ce6c2798", label: "2026-12-14T09:01:20-05:00", pointBackgroundColor: "red", comment: "Latest CodeQL4Perl" },
+{ x: "2026-12-14T14:53:01+00:00", y: 97.5177304964539, delta: 48.7, url: "https://github.com/nigelhorne/Test-Which/commit/7f4fd2552371eb12b75620b8290c42e8afdc86e2", label: "2026-12-14T14:53:01+00:00", pointBackgroundColor: "green", comment: "Prepare for release" } ];
 const regressionPoints = linearRegression(dataPoints);
 // Try to register the zoom plugin (handles different UMD builds)
 (function registerZoomPlugin(){
@@ -765,26 +766,26 @@ document.addEventListener("DOMContentLoaded", function () {
 </thead>
 <tbody>
 
-<tr class="cpan-fail"><td>2026-06-21T17:05:00Z</td><td>linux</td><td>5.8.8</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6b55e84e-6d93-11f1-a214-8b9fe31a4114" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-fail"><td>2026-04-15T20:15:00Z</td><td>freebsd</td><td>5.8.9</td><td>Slaven Rezi&#x107;</td><td></td>
 				<td><a href="https://www.cpantesters.org/cpan/report/cb4c19a0-3907-11f1-9e7c-cd4d6e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-06-21T17:05:00Z</td><td>linux</td><td>5.8.8</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6b55e84e-6d93-11f1-a214-8b9fe31a4114" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-fail"><td>2026-06-02T05:53:00Z</td><td>linux</td><td>5.8.9</td><td>Slaven Rezi&#x107;</td><td></td>
 				<td><a href="https://www.cpantesters.org/cpan/report/70a4f9c6-5e47-11f1-9d55-52266e8775ea" target="_blank">View</a></td><td></td></tr>
 </tbody></table>
 <h2>Mutation Report</h2>
 <h3>Mutation Summary</h3>
 <ul>
-<li><b>Score</b>: 56.88%</li>
-<li><b>Total</b>: 109</li>
+<li><b>Score</b>: 94.74%</li>
+<li><b>Total</b>: 114</li>
 <li><b>Killed</b>: 
-62
+108
 </li>
 <li><b>Survived</b>: 
-47
+6
 </li>
 <li><b>Skipped (compile)</b>: 
-0
+6
  <em>(mutants that did not compile; not run and not in the score)</em></li>
 <li><b>Duplication</b>: no duplicate code blocks detected</li>
 </ul>
@@ -807,22 +808,22 @@ document.addEventListener("DOMContentLoaded", function () {
 </thead>
 <tbody>
 
-<tr class="low"><td><a href="mutation_html/lib/Test/Which.pm.html" title="View mutation line by line" target="_blank">lib/Test/Which.pm</a> <a href="https://github.com/nigelhorne/Test-Which/blob/e70a20b31a0e6fc54d98b90971270cb3ce6c2798/lib/Test/Which.pm" class="icon-link" title="View source on GitHub">&#128269;</a></td><td>109</td><td>62</td><td>47</td><td>0</td><td><span class="coverage-badge badge-bad" title="Needs improvement">56.9%</span></td><td><span class="coverage-badge badge-bad" title="Needs improvement">113</span></td><td><span class="coverage-badge badge-good" title="Excellent">100.0%</span> / <span class="coverage-badge badge-good" title="Excellent">96.2%</span> / <span class="coverage-badge badge-good" title="Excellent">100.0%</span></td><td><span class="coverage-badge badge-good" title="Low duplication">0.0%</span></td></tr>
+<tr class="high"><td><a href="mutation_html/lib/Test/Which.pm.html" title="View mutation line by line" target="_blank">lib/Test/Which.pm</a> <a href="https://github.com/nigelhorne/Test-Which/blob/7f4fd2552371eb12b75620b8290c42e8afdc86e2/lib/Test/Which.pm" class="icon-link" title="View source on GitHub">&#128269;</a></td><td>114</td><td>108</td><td>6</td><td>0 <em class="compile-skipped" title="6 mutant(s) did not compile and were not run">(+6 not compiled)</em></td><td><span class="coverage-badge badge-good" title="Excellent">94.7%</span></td><td><span class="coverage-badge badge-bad" title="Needs improvement">115</span></td><td><span class="coverage-badge badge-good" title="Excellent">100.0%</span> / <span class="coverage-badge badge-good" title="Excellent">96.2%</span> / <span class="coverage-badge badge-good" title="Excellent">100.0%</span></td><td><span class="coverage-badge badge-good" title="Low duplication">0.0%</span></td></tr>
 </tbody></table>
 
 <h2>Structural Coverage (Approximate)</h2>
 <div class='summary'>
-Statement Coverage: 100.00% (301 / 301)<br>
-Branch Coverage: 96.20% (177 / 184)<br>
+Statement Coverage: 100.00% (302 / 302)<br>
+Branch Coverage: 96.15% (175 / 182)<br>
 <em>Approximate LCSAJ derived from branch and statement coverage.</em>
 </div>
 <h2>Executive Summary</h2>
 <div class='summary'>
-Tests execute 100.00% of the code but detect only 56.88% of injected faults - consider adding targeted tests to kill surviving mutants.
+Tests execute 100.00% of the code and detect 94.74% of injected faults.
 </div>
 <footer>
 	<p>Project: <a href="https://github.com/nigelhorne/Test-Which">Test-Which</a></p>
-	<p><em>Last updated: 2026-12-14 14:04:52 - <a href="https://github.com/nigelhorne/Test-Which/commit/e70a20b31a0e6fc54d98b90971270cb3ce6c2798">commit <code>e70a20b</code></a></em></p>
+	<p><em>Last updated: 2026-12-14 14:22:26 - <a href="https://github.com/nigelhorne/Test-Which/commit/7f4fd2552371eb12b75620b8290c42e8afdc86e2">commit <code>7f4fd25</code></a></em></p>
 	<p style="float: right; font-size: 0.85em; color: #999;">Powered by <a href="https://metacpan.org/dist/App-Test-Generator">App::Test::Generator 0.54</a></p>
 </footer>
 </body>
