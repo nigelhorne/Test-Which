@@ -4,7 +4,7 @@ Test::Which - Skip tests if external programs are missing from PATH (with versio
 
 ## Version
 
-Version 0.07
+Version 0.08
 
 ## Synopsis
 
@@ -141,7 +141,7 @@ Only check programs that you trust.
 
 ## Common Pitfalls
 
-### Which\_Ok Does Not Stop Your Code
+### which\_ok Does Not Stop Your Code
 
 When a check fails, `which_ok` records one skip and returns false.
 The lines after it still run. Always test the result:
@@ -154,7 +154,7 @@ if (which_ok('ffmpeg')) { ... }    # anywhere
 Write `or return`, not `|| return`. Without parentheses, `||` binds to
 the last argument, so the result of `which_ok` is never tested.
 
-### A Successful Which\_Ok Counts as a Test
+### A Successful which\_ok Counts as a Test
 
 It records one passing test. Count it if you use
 `use Test::More tests => N`.
@@ -226,7 +226,7 @@ you do not ask for it.
 Put the `use Test::Which` line before any test plan or test. If a plan
 already exists when a check fails, Perl stops with an error.
 
-### Calling Which\_Ok With Nothing Passes
+### Calling which\_ok With Nothing Passes
 
 An empty list, such as an empty array, records a passing test.
 
@@ -435,11 +435,12 @@ to have the same number of components before comparison to avoid
 `version.pm`'s parsing quirks.
 
 For example:
-  - `2020.10` becomes `2020.10.0`
-  - `2020.10.15` stays `2020.10.15`
-  - Then they're compared correctly
 
-Supported operators: `>=`, `>`, `<=`, `<`, `=`, `!=`
+- `2020.10` becomes `2020.10.0`
+- `2020.10.15` stays `2020.10.15`
+- Then they are compared correctly
+
+Supported operators: `>=`, `>`, `<=`, `<`, `==`, `=` (the same as `==`), `!=`
 
 ## Caching
 
@@ -450,9 +451,10 @@ cache entry.
 A run that is stopped by the time limit is not cached.
 
 Cache benefits:
-\- Faster repeated checks in test suites
-\- Reduced system load
-\- Works across multiple test files in the same process
+
+- Faster repeated checks in test suites
+- Reduced system load
+- Works across multiple test files in the same process
 
 The cache persists for the lifetime of the Perl process.
 
@@ -516,9 +518,51 @@ Common error messages:
     The version constraint string couldn't be parsed. Use formats like
     `'`=1.2.3'>, `'`2.0'>, or `'1.5'`.
 
+- `Missing required program 'Undefined program name at position N, skipping'`
+
+    An argument where a name was expected is `undef`.
+
+- `Missing required program 'Program name at position N cannot be a reference, skipping'`
+
+    A reference, such as an arrayref, was given where a name was expected.
+
+- `Version issue for foo: no version detected for hashref constraint`
+
+    As `no version detected`, for a hashref constraint. It is also given when
+    `extractor` returns `undef` or is not a code reference.
+
+- `Version issue for foo: invalid constraint in hashref 'x' (expected format: ...)`
+
+    The `version` string in a hashref could not be parsed.
+
+- `Version issue for foo: unsupported version spec type in hashref: ARRAY`
+
+    `version` must be a string or a `qr//` pattern.
+
+- `Version issue for foo: invalid timeout 'x' (expected a whole number of seconds)`
+
+    `timeout` must be 0 or a positive whole number.
+
+- `Test::Which requirements not met: ...`
+
+    A check on the `use` line failed, so the whole file is skipped.
+
+- `Failed to parse found version 'x'` and `Failed to parse required version 'x'`
+
+    Warnings. A version could not be compared, so the check fails.
+
+- `Invalid version_flag type: HASH`
+
+    A warning. `version_flag` must be a string or an arrayref.
+
+- `Unsafe version_flag ignored: x`
+
+    A warning, on Windows only. The flag holds a character that `cmd.exe` treats
+    specially, such as `&` or `|`, so it is not used.
+
 ## Functions/Methods
 
-### Which\_Ok @Programs\_or\_Pairs
+### which\_ok @programs\_or\_pairs
 
 Checks the named programs (with optional version constraints).
 If any requirement is not met, the current test or subtest is skipped
@@ -537,8 +581,9 @@ Returns true if all requirements are met, false otherwise.
     - `version_flag` (optional): a string, or an arrayref of strings tried in order
     - `extractor` (optional): a code reference. If it is not a code
     reference, no version is found.
-    - `timeout` (optional): seconds to wait for the program, for this
-    check only. The default is `$Test::Which::TIMEOUT`, which is 5.
+    - `timeout` (optional): whole seconds to wait for the program, for this
+    check only. `0` means no limit. The default is `$Test::Which::TIMEOUT`,
+    which is 5.
 
 **Example:**
 
@@ -674,7 +719,7 @@ check(n, c) = pass      ⇔ executable(n) ∧ (c = none ∨ satisfies(found(n, c
 check(n, c) = bad       otherwise
 ```
 
-### Which\_Ok
+### which\_ok
 
 ```
 WhichOk

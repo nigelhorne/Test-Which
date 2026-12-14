@@ -22,19 +22,23 @@ use File::Spec;
 use File::Temp qw(tempdir);
 use Readonly;
 use Test::Returns;
+use FindBin qw($Bin);
+use lib "$Bin/lib";
+use MockScripts qw(can_run_scripts);
 
 use Test::Which qw(which_ok);
 
-plan(skip_all => 'Shell script mock programs not compatible with Windows') if $^O eq 'MSWin32';
+plan(skip_all => 'This system cannot run shell script mock programs') unless can_run_scripts();
 
 Readonly my %config => (
 	version => '1.2.3',
 	older => '1.0.0',
 	newer => '2.0.0',
 	short_timeout => 1,	# seconds
-	slow_time => 2,	# seconds, between short_timeout and default_timeout
-	hang_time => 3,	# seconds, longer than short_timeout
-	max_wait => 10,	# seconds, generous for a slow test machine
+	slow_time => 4,	# seconds, between short_timeout and long_timeout
+	long_timeout => 30,	# seconds, generous for a slow test machine
+	hang_time => 15,	# seconds, longer than short_timeout
+	max_wait => 12,	# seconds, less than hang_time
 	default_timeout => 5,	# seconds, as given in the POD
 	windows => 'MSWin32',
 );
@@ -397,21 +401,11 @@ subtest 'import' => sub {
 	);
 
 	for my $var (@VERBOSE_VARS) {
-		# A real file, as IPC::Run3 cannot restore an in-memory STDERR
-		my $file = File::Spec->catfile($dir, 'stderr.log');
-		{
-			open(my $saved, '>&', \*STDERR) or die "Cannot save STDERR: $!";
-			open(STDERR, '>', $file) or die "Cannot redirect STDERR: $!";
-			run_logged(sub { Test::Which->import('impprog', 'impvague'); return 1 }, $var);
-			open(STDERR, '>&', $saved) or die "Cannot restore STDERR: $!";
-		}
-		open(my $fh, '<', $file) or die "Cannot read $file: $!";
-		my $text = do { local $/; <$fh> };
-		close $fh;
-		is(
-			$text,
-			"# impprog: version $config{version}\n# impvague: found but version unknown\n",
-			"$var: messages go to STDERR",
+		$log = run_logged(sub { Test::Which->import('impprog', 'impvague'); return 1 }, $var);
+		is_deeply(
+			$log->{diag},
+			["impprog: version $config{version}", 'impvague: found but version unknown'],
+			"$var: messages go to diag",
 		);
 	}
 };
@@ -542,17 +536,17 @@ subtest 'timeout is for one check only' => sub {
 	mock_program('slow', "sleep $config{slow_time}; echo 'version $config{version}'");
 	version_program('quick');
 
-	local $Test::Which::TIMEOUT = $config{default_timeout};
+	local $Test::Which::TIMEOUT = $config{long_timeout};
 
 	passes(['quick', { version => '>=1', timeout => $config{short_timeout} }], 'quick program');
-	is($Test::Which::TIMEOUT, $config{default_timeout}, 'global setting is unchanged');
+	is($Test::Which::TIMEOUT, $config{long_timeout}, 'global setting is unchanged');
 
 	fails_with(
 		['slow', { version => '>=1', version_flag => '-s', timeout => $config{short_timeout} }],
 		'Version issue for slow: no version detected for hashref constraint',
 		'short limit',
 	);
-	is($Test::Which::TIMEOUT, $config{default_timeout}, 'also unchanged after a failure');
+	is($Test::Which::TIMEOUT, $config{long_timeout}, 'also unchanged after a failure');
 
 	passes(['slow', { version => '>=1', version_flag => '-s' }], 'a stopped run is not cached');
 };
@@ -567,16 +561,8 @@ subtest 'verbose output uses the extractor' => sub {
 		is_deeply($log->{diag}, ["extloud: version $config{newer}"], "which_ok, $var");
 	}
 
-	my $file = File::Spec->catfile($dir, 'extractor.log');
-	{
-		open(my $saved, '>&', \*STDERR) or die "Cannot save STDERR: $!";
-		open(STDERR, '>', $file) or die "Cannot redirect STDERR: $!";
-		run_logged(sub { Test::Which->import('extloud', $want); return 1 }, $VERBOSE_VARS[0]);
-		open(STDERR, '>&', $saved) or die "Cannot restore STDERR: $!";
-	}
-	open(my $fh, '<', $file) or die "Cannot read $file: $!";
-	is(do { local $/; <$fh> }, "# extloud: version $config{newer}\n", 'import');
-	close $fh;
+	my $log = run_logged(sub { Test::Which->import('extloud', $want); return 1 }, $VERBOSE_VARS[0]);
+	is_deeply($log->{diag}, ["extloud: version $config{newer}"], 'import');
 };
 
 # ":all" is an export tag, not the name of a program
@@ -593,6 +579,20 @@ subtest 'the :all export tag' => sub {
 	version_program('tagged');
 	$log = run_logged(sub { Test::Which->import(':all', 'tagged' => '>=1'); return 1 });
 	is_deeply($log->{plan}, [], 'programs after the tag are still checked');
+};
+
+# On Windows a command can pass through cmd.exe, so some flags are refused
+subtest 'unsafe version_flag on Windows' => sub {
+	local $^O = $config{windows};
+	my $path = version_program('winflag');
+
+	for my $flag ('&x', 'a|b', '>out', '%VAR%', qq{"q}) {
+		my @warnings;
+		local $SIG{__WARN__} = sub { push @warnings, $_[0] };
+
+		is(Test::Which::_capture_version_output($path, $flag), undef, "$flag: not run");
+		is_deeply(\@warnings, ["Unsafe version_flag ignored: $flag\n"], "$flag: warns");
+	}
 };
 
 done_testing();

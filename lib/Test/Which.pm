@@ -4,7 +4,6 @@ use strict;
 use warnings;
 
 use parent 'Exporter';
-our @ISA = qw(Exporter);
 
 use File::Which qw(which);
 use version ();	# provide version->parse
@@ -17,17 +16,22 @@ my %VERSION_CACHE;
 my $TEST = Test::Builder->new();
 our $TIMEOUT = 5;	# Seconds
 
+# Characters that cmd.exe treats specially: a version_flag holding one is refused
+my $WINDOWS_UNSAFE = qr/[&|<>^%!"\r\n]/;
+
+=encoding utf8
+
 =head1 NAME
 
 Test::Which - Skip tests if external programs are missing from PATH (with version checks)
 
 =head1 VERSION
 
-Version 0.07
+Version 0.08
 
 =cut
 
-our $VERSION = '0.07';
+our $VERSION = '0.08';
 
 =head1 SYNOPSIS
 
@@ -440,11 +444,18 @@ to have the same number of components before comparison to avoid
 C<version.pm>'s parsing quirks.
 
 For example:
-  - C<2020.10> becomes C<2020.10.0>
-  - C<2020.10.15> stays C<2020.10.15>
-  - Then they're compared correctly
 
-Supported operators: C<< >= >>, C<< > >>, C<< <= >>, C<< < >>, C<=>, C<!=>
+=over 4
+
+=item * C<2020.10> becomes C<2020.10.0>
+
+=item * C<2020.10.15> stays C<2020.10.15>
+
+=item * Then they are compared correctly
+
+=back
+
+Supported operators: C<< >= >>, C<< > >>, C<< <= >>, C<< < >>, C<==>, C<=> (the same as C<==>), C<!=>
 
 =head1 CACHING
 
@@ -455,9 +466,16 @@ cache entry.
 A run that is stopped by the time limit is not cached.
 
 Cache benefits:
-- Faster repeated checks in test suites
-- Reduced system load
-- Works across multiple test files in the same process
+
+=over 4
+
+=item * Faster repeated checks in test suites
+
+=item * Reduced system load
+
+=item * Works across multiple test files in the same process
+
+=back
 
 The cache persists for the lifetime of the Perl process.
 
@@ -524,6 +542,48 @@ When using hashref syntax, you must include a C<version> key.
 The version constraint string couldn't be parsed. Use formats like
 C<'>=1.2.3'>, C<'>2.0'>, or C<'1.5'>.
 
+=item C<Missing required program 'Undefined program name at position N, skipping'>
+
+An argument where a name was expected is C<undef>.
+
+=item C<Missing required program 'Program name at position N cannot be a reference, skipping'>
+
+A reference, such as an arrayref, was given where a name was expected.
+
+=item C<Version issue for foo: no version detected for hashref constraint>
+
+As C<no version detected>, for a hashref constraint. It is also given when
+C<extractor> returns C<undef> or is not a code reference.
+
+=item C<Version issue for foo: invalid constraint in hashref 'x' (expected format: ...)>
+
+The C<version> string in a hashref could not be parsed.
+
+=item C<Version issue for foo: unsupported version spec type in hashref: ARRAY>
+
+C<version> must be a string or a C<qr//> pattern.
+
+=item C<Version issue for foo: invalid timeout 'x' (expected a whole number of seconds)>
+
+C<timeout> must be 0 or a positive whole number.
+
+=item C<Test::Which requirements not met: ...>
+
+A check on the C<use> line failed, so the whole file is skipped.
+
+=item C<Failed to parse found version 'x'> and C<Failed to parse required version 'x'>
+
+Warnings. A version could not be compared, so the check fails.
+
+=item C<Invalid version_flag type: HASH>
+
+A warning. C<version_flag> must be a string or an arrayref.
+
+=item C<Unsafe version_flag ignored: x>
+
+A warning, on Windows only. The flag holds a character that C<cmd.exe> treats
+specially, such as C<&> or C<|>, so it is not used.
+
 =back
 
 =head1 FUNCTIONS/METHODS
@@ -556,8 +616,9 @@ B<Arguments:> a list. Each program name may be followed by one constraint:
 =item * C<extractor> (optional): a code reference. If it is not a code
 reference, no version is found.
 
-=item * C<timeout> (optional): seconds to wait for the program, for this
-check only. The default is C<$Test::Which::TIMEOUT>, which is 5.
+=item * C<timeout> (optional): whole seconds to wait for the program, for this
+check only. C<0> means no limit. The default is C<$Test::Which::TIMEOUT>,
+which is 5.
 
 =back
 
@@ -615,22 +676,10 @@ sub which_ok {
 		return 0;
 	}
 
-	# Print versions if TEST_VERBOSE is set
-	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
-		for my $r (@{ $res->{checked} }) {
-			my $name = $r->{name};
-			my $version = _reported_version($r);
-
-			if (defined $version) {
-				$TEST->diag("$name: version $version");
-			} else {
-				$TEST->diag("$name: found but version unknown");
-			}
-		}
-	}
+	_report_versions($res->{checked});
 
 	# Actually run a passing test
-	$TEST->ok(1, 'Required programs available: ' . join(', ', map { $_->{name} } @{ $res->{checked} || [] }));
+	$TEST->ok(1, 'Required programs available: ' . join(', ', map { $_->{name} } @{ $res->{checked} }));
 	return 1;
 }
 
@@ -640,16 +689,12 @@ sub _capture_version_output {
 
 	return undef unless defined $path;
 
-	# Build cache key
-	my $cache_key = $path;
-	if (defined $custom_flags) {
-		if (ref $custom_flags eq 'ARRAY') {
-			$cache_key .= '|' . join(',', @$custom_flags);
-		} elsif (!ref $custom_flags) {
-			$cache_key .= '|' . $custom_flags;
-		}
+	# Refuse a bad type before the cache is used, so that it can neither read
+	# nor spoil the entry for the default flags
+	if (defined $custom_flags && ref($custom_flags) && ref($custom_flags) ne 'ARRAY') {
+		warn "Invalid version_flag type: ", ref($custom_flags);
+		return undef;
 	}
-	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
 
 	# Determine flags to try
 	my @flags;
@@ -660,14 +705,17 @@ sub _capture_version_output {
 	elsif (ref($custom_flags) eq 'ARRAY') {
 		@flags = @$custom_flags;
 	}
-	elsif (!ref($custom_flags)) {
+	else {
 		@flags = ($custom_flags);	# allow empty string ''
 	}
-	else {
-		warn "Invalid version_flag type: ", ref($custom_flags);
-		$VERSION_CACHE{$cache_key} = undef;
-		return undef;
+
+	# NUL cannot be part of an argument, so different lists of flags cannot
+	# share a key. 'custom' keeps an empty list apart from the default flags
+	my $cache_key = $path;
+	if (defined $custom_flags) {
+		$cache_key = join("\0", $path, 'custom', map { defined $_ ? $_ : '' } @flags);
 	}
+	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
 
 	# timeout (default to 5 seconds if not set)
 	my $timeout = defined $TIMEOUT ? $TIMEOUT : 5;
@@ -679,12 +727,18 @@ sub _capture_version_output {
 	FLAG:
 	for my $flag (@flags) {
 
+		# On Windows the command can pass through cmd.exe
+		if ($is_win && defined $flag && $flag =~ $WINDOWS_UNSAFE) {
+			warn "Unsafe version_flag ignored: $flag\n";
+			next FLAG;
+		}
+
 		# Build command / args
 		my @cmd;
 		if ($is_win && $is_bat) {
 			# For .bat/.cmd on Windows, call cmd.exe /c "prog [flag]"
 			# Build a single command string for cmd.exe /c; quote path if it contains spaces
-			my $path_part = ($path =~ /\s/) ? qq{"$path"} : $path;
+			my $path_part = ($path =~ /[\s&()^|<>]/) ? qq{"$path"} : $path;
 			my $cmdstr = $path_part;
 			$cmdstr .= " $flag" if defined $flag && length $flag;
 			@cmd = ('cmd.exe', '/c', $cmdstr);
@@ -716,14 +770,19 @@ sub _capture_version_output {
 				next FLAG;
 			}
 			$ok = ($stdout ne '' || $stderr ne '');
+
+			# Only Windows gets a second try through the shell. Elsewhere a
+			# program that printed nothing would just be run twice
+			next FLAG unless $ok || $is_win;
 		}
 
-		# Fallback to shell qx{} if IPC::Run3 not available or produced no output
+		# Fallback to shell qx{} if IPC::Run3 is not available, or on Windows
+		# if it gave no output
 		if (!$ok) {
 			my $shell_cmd;
 			if ($is_win && $is_bat) {
 				# Use cmd.exe /c "prog [flag]" and capture stderr
-				my $path_part = ($path =~ /\s/) ? qq{"$path"} : $path;
+				my $path_part = ($path =~ /[\s&()^|<>]/) ? qq{"$path"} : $path;
 				my $inner = $path_part;
 				$inner .= " $flag" if defined $flag && length $flag;
 				$shell_cmd = qq{cmd.exe /c "$inner" 2>&1};
@@ -786,6 +845,23 @@ sub _reported_version {
 
 	return $r->{version} if exists $r->{version};
 	return _extract_version(_capture_version_output($r->{path}, $r->{version_flag}));
+}
+
+# Show the versions that were found, if any verbose variable is set
+sub _report_versions {
+	my ($checked) = @_;
+
+	return unless $ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE};
+
+	for my $r (@{$checked}) {
+		my $version = _reported_version($r);
+
+		if (defined $version) {
+			$TEST->diag("$r->{name}: version $version");
+		} else {
+			$TEST->diag("$r->{name}: found but version unknown");
+		}
+	}
 }
 
 # Extract the first version-like token from output
@@ -866,8 +942,6 @@ sub _version_satisfies {
 	elsif ($op eq '<')  { $result = $vf <  $vr }
 	elsif ($op eq '==') { $result = $vf == $vr }
 	elsif ($op eq '!=') { $result = $vf != $vr }
-	# Unreachable: _parse_constraint only returns the six operators above
-	# else { $result = $vf == $vr }
 
 	return $result ? 1 : 0;
 }
@@ -991,9 +1065,18 @@ sub _check_requirements {
 				$r->{version_flag} = $version_flag;
 			}
 
+			my $limit = $want->{'timeout'};
+			if (defined $limit && $limit !~ /^[0-9]+\z/) {
+				push @bad_version, {
+					name => $name,
+					reason => "invalid timeout '$limit' (expected a whole number of seconds)"
+				};
+				next;
+			}
+
 			# A timeout applies to this check only: "local" restores the
 			# previous value when this block is left
-			local $TIMEOUT = exists($want->{'timeout'}) ? $want->{'timeout'} : $TIMEOUT;
+			local $TIMEOUT = defined $limit ? $limit : $TIMEOUT;
 
 			if (exists $want->{version}) {
 				my $version_spec = $want->{version};
@@ -1093,15 +1176,6 @@ sub _check_requirements {
 			}
 			$r->{version} = $found;
 		}
-		# Unreachable: a constraint is never any other kind of reference
-		# else {
-		# 	# Unsupported constraint type
-		# 	push @bad_version, {
-		# 		name => $name,
-		# 		reason => "unsupported constraint type: " . ref($want)
-		# 	};
-		# 	next;
-		# }
 
 		# If we got here, the program passed all checks
 		$r->{path} = $path;
@@ -1172,19 +1246,7 @@ sub import {
 		$TEST->plan(skip_all => "Test::Which requirements not met: $msg");
 	}
 
-	# Print versions if TEST_VERBOSE is set
-	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
-		for my $r (@{ $res->{checked} }) {
-			my $name = $r->{name};
-			my $version = _reported_version($r);
-
-			if (defined $version) {
-				print STDERR "# $name: version $version\n";
-			} else {
-				print STDERR "# $name: found but version unknown\n";
-			}
-		}
-	}
+	_report_versions($res->{checked});
 }
 
 1;
@@ -1234,8 +1296,6 @@ without restarting the test process.
 =head1 AUTHOR
 
 Nigel Horne, C<< <njh at nigelhorne.com> >>
-
-=encoding utf8
 
 =head1 FORMAL SPECIFICATION
 

@@ -30,6 +30,12 @@ jobs:
           - ubuntu-latest
           - windows-latest
         perl: ['5.42', '5.40', '5.38', '5.36', '5.34', '5.32', '5.30', '5.28', '5.22']
+        # The oldest Perls that are supported, on Linux only
+        include:
+          - os: ubuntu-latest
+            perl: '5.10'
+          - os: ubuntu-latest
+            perl: '5.8'
     name: Perl ${{ matrix.perl }} on ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -44,6 +50,13 @@ jobs:
         run: |
           cpanm -iqn ExtUtils::MakeMaker Test::Most
           cpanm -iqn --skip-satisfied --installdeps --notest .
+      # Without these some tests are skipped. They do not all install on old
+      # Perls, so a failure here is not an error
+      - name: Install Optional Test Dependencies
+        continue-on-error: true
+        env:
+          AUTOMATED_TESTING: 1
+        run: cpanm -iqn --skip-satisfied Readonly Test::Returns IPC::Run3
       - name: Make Module
         env:
           AUTOMATED_TESTING: 1

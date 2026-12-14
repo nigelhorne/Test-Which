@@ -8,8 +8,11 @@ use warnings;
 use File::Spec;
 use File::Temp qw(tempdir);
 use Test::Most;
+use FindBin qw($Bin);
+use lib "$Bin/lib";
+use MockScripts qw(can_run_scripts);
 
-plan(skip_all => 'Shell script mock programs not compatible with Windows') if $^O eq 'MSWin32';
+plan(skip_all => 'This system cannot run shell script mock programs') unless can_run_scripts();
 
 my $dir = tempdir(CLEANUP => 1);
 my $program = File::Spec->catfile($dir, 'equals');

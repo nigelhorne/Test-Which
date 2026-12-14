@@ -8,6 +8,9 @@ use warnings;
 use File::Spec;
 use File::Temp qw(tempdir);
 use Test::More;
+use FindBin qw($Bin);
+use lib "$Bin/lib";
+use MockScripts qw(can_run_scripts);
 
 use Test::Which qw(which_ok);
 
@@ -52,7 +55,7 @@ subtest 'versions are compared part by part' => sub {
 };
 
 subtest 'which_ok with real programs' => sub {
-	plan(skip_all => 'Shell script mock programs not compatible with Windows') if $^O eq 'MSWin32';
+	plan(skip_all => 'This system cannot run shell script mock programs') unless can_run_scripts();
 
 	my $tempdir = tempdir(CLEANUP => 1);
 	local $ENV{PATH} = "$tempdir:$ENV{PATH}";

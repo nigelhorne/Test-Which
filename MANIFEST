@@ -17,6 +17,7 @@ t/extended_tests.t
 t/function.t
 t/fuzz.t
 t/integration.t
+t/lib/MockScripts.pm
 t/missing.t
 t/pod-cm.t
 t/pod.t

@@ -5,8 +5,13 @@ requires 'perl', '5.008';
 requires 'File::Which';
 requires 'parent';
 
+recommends 'IPC::Run3';
+
+on 'configure' => sub {
+	requires 'ExtUtils::MakeMaker', '6.64';
+};
+
 on 'test' => sub {
-	requires 'Test::DescribeMe';
 	requires 'Test::Most';
 	requires 'Test::Needs';
 };

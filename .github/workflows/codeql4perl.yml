@@ -17,12 +17,12 @@
 #         contents: read
 #         security-events: write
 #       with:
-#         perl-version: "5.40"   # optional, the default is 5.42
+#         perl-version: "5.40"   # optional; empty uses the file below, else 5.42
 #
 # A caller owns the trigger and grants the permissions; a copy carries its own
-# trigger and grants its own.  The Perl version is an input both ways - from
-# the caller, or from the manual run's form - so a repository scans with the
-# Perl it tests with.
+# trigger and grants its own.  The Perl version is a value both ways - from
+# the caller, or from the manual run's form - or from the scanned
+# repository's own file, described below.
 #
 # The scanned repository is checked out into source/ (a plain
 # actions/checkout checks out the repository that holds this file, or the
@@ -30,10 +30,14 @@
 # a repository without one gets its findings reported and offered as a baseline
 # artifact instead of a failed job.
 #
-# A second file is optional and belongs to the scanned repository:
+# Two more files are optional and belong to the scanned repository.
 # source/.github/codeql4perl-exclude lists the paths to skip, as regular
 # expressions, one per line, with # starting a comment.  Each line is passed
 # to --exclude, and a repository without the file scans everything.
+# source/.github/codeql4perl-perl-version chooses the Perl to scan with: its
+# first line that is not blank or a comment.  A version given to the run - a
+# caller's with:, or the manual form's box - wins over the file, and 5.42 is
+# the last resort.
 name: CodeQL4Perl
 
 "on":
@@ -44,17 +48,15 @@ name: CodeQL4Perl
   workflow_dispatch:
     inputs:
       perl-version:
-        description: Perl to install and scan with
+        description: "Perl to install and scan with (empty: the repository's file, else 5.42)"
         required: false
         type: string
-        default: "5.42"
   workflow_call:
     inputs:
       perl-version:
-        description: Perl to install and scan with
+        description: "Perl to install and scan with (empty: the repository's file, else 5.42)"
         required: false
         type: string
-        default: "5.42"
 
 # A called workflow can only narrow the caller's token: both of these have to
 # be granted by the caller as well.  A copy grants its own; a pull request from
@@ -85,12 +87,45 @@ jobs:
           repository: nigelhorne/CodeQL4Perl
           path: codeql4perl
 
+      # The Perl to scan with, in the order that lets a copy choose without an
+      # edit: a value given to the run (a caller's with:, or the manual form's
+      # box), then the scanned repository's own
+      # source/.github/codeql4perl-perl-version, then 5.42.  The version is
+      # read in a step rather than an expression, so the file is read once and
+      # a version the setup action cannot install fails here with a message
+      # that names the file.
+      - name: Choose Perl version
+        id: perl
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.perl-version }}
+        run: |
+          set -eu
+          version=${REQUESTED:-}
+          version_file=source/.github/codeql4perl-perl-version
+          if [ -z "$version" ] && [ -f "$version_file" ]; then
+            while IFS= read -r line || [ -n "$line" ]; do
+              line=${line%%#*}
+              line=${line#"${line%%[![:space:]]*}"}
+              line=${line%"${line##*[![:space:]]}"}
+              if [ -n "$line" ]; then
+                version=$line
+                break
+              fi
+            done < "$version_file"
+          fi
+          version=${version:-5.42}
+          if ! printf '%s\n' "$version" | grep -Eq '^5\.[0-9]+(\.[0-9]+)?$'; then
+            echo "::error title=CodeQL4Perl::'$version' is not a Perl 5 version"
+            exit 1
+          fi
+          echo "Scanning with Perl $version"
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+
       - name: Setup Perl
         uses: shogo82148/actions-setup-perl@v1
         with:
-          # The input is empty when a push or pull request starts the file, so
-          # it carries the same default as the two input declarations above.
-          perl-version: ${{ inputs.perl-version || '5.42' }}
+          perl-version: ${{ steps.perl.outputs.version }}
 
       - name: Install CodeQL4Perl
         run: cpanm -iqn --installdeps --notest ./codeql4perl

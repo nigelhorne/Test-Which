@@ -38,4 +38,21 @@ subtest 'verbose output reports the extracted version' => sub {
 	is_deeply(\@diag, ["$^X: version 9.8.7"]);
 };
 
+subtest 'timeout must be a whole number of seconds' => sub {
+	for my $bad ('soon', -1, 1.5, "3\n") {
+		my @skips;
+		my $result;
+		{
+			no warnings 'redefine';
+			local *Test::Builder::skip = sub { push @skips, $_[1]; return 1 };
+			$result = which_ok($^X, { version => '>=5', timeout => $bad });
+		}
+		is($result, 0, 'rejected');
+		is_deeply(\@skips, ["Version issue for $^X: invalid timeout '$bad' (expected a whole number of seconds)"], 'reason');
+	}
+
+	ok(which_ok($^X, { version => '>=5', timeout => 0 }), '0 means no limit');
+	ok(which_ok($^X, { version => '>=5', timeout => undef }), 'undef means the default');
+};
+
 done_testing();
