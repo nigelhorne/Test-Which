@@ -293,10 +293,10 @@ a.intra-dot:hover { color: #7700bb; }
 <div class="nav"><a href="../../../index.html">Index</a>
 </div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
-TER1 (Statement): 77.82%<br>
-TER2 (Branch): 65.12%<br>
-TER3 (LCSAJ): 89.5% (17/19)<br>
-Approximate LCSAJ segments: 173<br>
+TER1 (Statement): 100.00%<br>
+TER2 (Branch): 96.20%<br>
+TER3 (LCSAJ): 100.0% (19/19)<br>
+Approximate LCSAJ segments: 185<br>
 </div>
 
     <div class="legend">
@@ -524,196 +524,196 @@ Approximate LCSAJ segments: 173<br>
 </span><span class="">  183: =head2 Constraints must be written in an exact form
 </span><span class="">  184: 
 </span><span class="">  185: A string is read as a constraint only if it starts with C&lt;E&lt;gt&gt;=&gt;, C&lt;E&lt;lt&gt;=&gt;,
-</span><span class="">  186: C&lt;==&gt;, C&lt;!=&gt;, C&lt;E&lt;gt&gt;&gt; or C&lt;E&lt;lt&gt;&gt;, or if it is only digits and dots.
+</span><span class="">  186: C&lt;==&gt;, C&lt;=&gt;, C&lt;!=&gt;, C&lt;E&lt;gt&gt;&gt; or C&lt;E&lt;lt&gt;&gt;, or if it is only digits and dots.
 </span><span class="">  187: Any other string is read as the name of the next program. These are all
 </span><span class="">  188: reported as missing programs:
 </span><span class="">  189: 
 </span><span class="">  190:   which_ok &#39;git&#39; =&gt; &#39; &gt;=2.0&#39;;   # space at the start
 </span><span class="">  191:   which_ok &#39;git&#39; =&gt; &#39;v2.0&#39;;     # letter &quot;v&quot;
-</span><span class="">  192:   which_ok &#39;git&#39; =&gt; &#39;=2.0&#39;;     # single &quot;=&quot;
-</span><span class="">  193: 
-</span><span class="">  194: Versions with letters, such as C&lt;&#39;E&lt;gt&gt;=1.0-beta&#39;&gt;, cannot be compared.
-</span><span class="">  195: The check fails with a warning.
-</span><span class="">  196: 
-</span><span class="">  197: =head2 undef is not &quot;no constraint&quot;
-</span><span class="">  198: 
-</span><span class="">  199: C&lt;which_ok &#39;git&#39;, undef&gt; fails. C&lt;undef&gt; is read as a second program with
-</span><span class="">  200: no name. To mean &quot;any version&quot;, write nothing after the name.
-</span><span class="">  201: C&lt;{ version =E&lt;gt&gt; undef }&gt; also fails, with a Perl warning.
-</span><span class="">  202: 
-</span><span class="">  203: =head2 Hashref constraints are not merged
-</span><span class="">  204: 
-</span><span class="">  205: A hashref must contain the C&lt;version&gt; key. C&lt;{ version_flag =E&lt;gt&gt; &#39;-v&#39; }&gt;
-</span><span class="">  206: alone fails, and so does C&lt;{ extractor =E&lt;gt&gt; \&amp;f }&gt; alone.
-</span><span class="">  207: 
-</span><span class="">  208: Perl keeps only the last of two equal keys, so this checks only C&lt;E&lt;lt&gt;4.0.0&gt;:
-</span><span class="">  209: 
-</span><span class="">  210:   { version =&gt; &#39;&gt;=3.0.0&#39;, version =&gt; &#39;&lt;4.0.0&#39; }      # wrong
-</span><span class="">  211: 
-</span><span class="">  212: For a range, name the program twice. Each entry is checked separately, and
-</span><span class="">  213: all of them must pass:
-</span><span class="">  214: 
-</span><span class="">  215:   which_ok &#39;python3&#39; =&gt; &#39;&gt;=3.8.0&#39;, &#39;python3&#39; =&gt; &#39;&lt;4.0.0&#39;;
-</span><span class="">  216: 
-</span><span class="">  217: Options are not shared between the two entries. Unknown keys are ignored,
-</span><span class="">  218: so check the spelling of each key.
-</span><span class="">  219: 
-</span><span class="">  220: =head2 The exit status of the program is ignored
-</span><span class="">  221: 
-</span><span class="">  222: Any output is searched for a number, even an error message such as
-</span><span class="">  223: C&lt;error 7: unknown option&gt;. That number can then pass your check. If a
-</span><span class="">  224: program rejects the usual flags, set C&lt;version_flag&gt; or C&lt;extractor&gt;.
-</span><span class="">  225: 
-</span><span class="">  226: =head2 A version check also runs programs with verbose output
-</span><span class="">  227: 
-</span><span class="">  228: When verbose output is on (see L&lt;/VERBOSE OUTPUT&gt;), programs are also run
-</span><span class="">  229: if they have no constraint. The version shown comes from the built-in search,
-</span><span class="">  230: not from your C&lt;extractor&gt;.
-</span><span class="">  231: 
-</span><span class="">  232: =head2 timeout changes a global setting
-</span><span class="">  233: 
-</span><span class="">  234: A C&lt;timeout&gt; in one hashref sets C&lt;$Test::Which::TIMEOUT&gt;. All later checks
-</span><span class="">  235: in the same process use the new value. The module also uses C&lt;alarm&gt;, so an
-</span><span class="">  236: C&lt;alarm&gt; that your own code started is cancelled.
-</span><span class="">  237: 
-</span><span class="">  238: =head2 The import list contains programs
-</span><span class="">  239: 
-</span><span class="">  240: In C&lt;use Test::Which ...&gt;, every item except C&lt;which_ok&gt; is treated as a
-</span><span class="">  241: program name or a constraint. Do not write C&lt;use Test::Which &#39;:all&#39;&gt;:
-</span><span class="">  242: it looks for a program called C&lt;:all&gt; and skips the whole file.
-</span><span class="">  243: C&lt;which_ok&gt; is exported even if you do not ask for it.
-</span><span class="">  244: 
-</span><span class="">  245: Put the C&lt;use Test::Which&gt; line before any test plan or test. If a plan
-</span><span class="">  246: already exists when a check fails, Perl stops with an error.
+</span><span class="">  192: 
+</span><span class="">  193: Versions with letters, such as C&lt;&#39;E&lt;gt&gt;=1.0-beta&#39;&gt;, cannot be compared.
+</span><span class="">  194: The check fails with a warning.
+</span><span class="">  195: 
+</span><span class="">  196: =head2 undef is not &quot;no constraint&quot;
+</span><span class="">  197: 
+</span><span class="">  198: C&lt;which_ok &#39;git&#39;, undef&gt; fails. C&lt;undef&gt; is read as a second program with
+</span><span class="">  199: no name. To mean &quot;any version&quot;, write nothing after the name.
+</span><span class="">  200: C&lt;{ version =E&lt;gt&gt; undef }&gt; also fails, with a Perl warning.
+</span><span class="">  201: 
+</span><span class="">  202: =head2 Hashref constraints are not merged
+</span><span class="">  203: 
+</span><span class="">  204: A hashref must contain the C&lt;version&gt; key. C&lt;{ version_flag =E&lt;gt&gt; &#39;-v&#39; }&gt;
+</span><span class="">  205: alone fails, and so does C&lt;{ extractor =E&lt;gt&gt; \&amp;f }&gt; alone.
+</span><span class="">  206: 
+</span><span class="">  207: Perl keeps only the last of two equal keys, so this checks only C&lt;E&lt;lt&gt;4.0.0&gt;:
+</span><span class="">  208: 
+</span><span class="">  209:   { version =&gt; &#39;&gt;=3.0.0&#39;, version =&gt; &#39;&lt;4.0.0&#39; }      # wrong
+</span><span class="">  210: 
+</span><span class="">  211: For a range, name the program twice. Each entry is checked separately, and
+</span><span class="">  212: all of them must pass:
+</span><span class="">  213: 
+</span><span class="">  214:   which_ok &#39;python3&#39; =&gt; &#39;&gt;=3.8.0&#39;, &#39;python3&#39; =&gt; &#39;&lt;4.0.0&#39;;
+</span><span class="">  215: 
+</span><span class="">  216: Options are not shared between the two entries. Unknown keys are ignored,
+</span><span class="">  217: so check the spelling of each key.
+</span><span class="">  218: 
+</span><span class="">  219: =head2 The exit status of the program is ignored
+</span><span class="">  220: 
+</span><span class="">  221: Any output is searched for a number, even an error message such as
+</span><span class="">  222: C&lt;error 7: unknown option&gt;. That number can then pass your check. If a
+</span><span class="">  223: program rejects the usual flags, set C&lt;version_flag&gt; or C&lt;extractor&gt;.
+</span><span class="">  224: 
+</span><span class="">  225: =head2 Verbose output also runs programs
+</span><span class="">  226: 
+</span><span class="">  227: When verbose output is on (see L&lt;/VERBOSE OUTPUT&gt;), programs are also run
+</span><span class="">  228: if they have no constraint. For the others, the version shown is the one
+</span><span class="">  229: that the check found, including one from your C&lt;extractor&gt;.
+</span><span class="">  230: 
+</span><span class="">  231: =head2 The time limit uses alarm
+</span><span class="">  232: 
+</span><span class="">  233: An C&lt;alarm&gt; that your own code started is cancelled.
+</span><span class="">  234: 
+</span><span class="">  235: =head2 The import list contains programs
+</span><span class="">  236: 
+</span><span class="">  237: In C&lt;use Test::Which ...&gt;, every item except C&lt;which_ok&gt; and C&lt;:all&gt; is
+</span><span class="">  238: treated as a program name or a constraint. C&lt;which_ok&gt; is exported even if
+</span><span class="">  239: you do not ask for it.
+</span><span class="">  240: 
+</span><span class="">  241: Put the C&lt;use Test::Which&gt; line before any test plan or test. If a plan
+</span><span class="">  242: already exists when a check fails, Perl stops with an error.
+</span><span class="">  243: 
+</span><span class="">  244: =head2 Calling which_ok with nothing passes
+</span><span class="">  245: 
+</span><span class="">  246: An empty list, such as an empty array, records a passing test.
 </span><span class="">  247: 
-</span><span class="">  248: =head2 Calling which_ok with nothing passes
+</span><span class="">  248: =head1 ENCODING
 </span><span class="">  249: 
-</span><span class="">  250: An empty list, such as an empty array, records a passing test.
+</span><span class="">  250: The safe choice is ASCII. The details are:
 </span><span class="">  251: 
-</span><span class="">  252: =head1 ENCODING
+</span><span class="">  252: =over 4
 </span><span class="">  253: 
-</span><span class="">  254: The safe choice is ASCII. The details are:
+</span><span class="">  254: =item * B&lt;Program names and paths&gt;
 </span><span class="">  255: 
-</span><span class="">  256: =over 4
-</span><span class="">  257: 
-</span><span class="">  258: =item * B&lt;Program names and paths&gt;
-</span><span class="">  259: 
-</span><span class="">  260: Non-ASCII names, including UTF-8 names, work when you pass the same bytes
-</span><span class="">  261: that the file system uses. In a script saved as UTF-8, this is the normal
-</span><span class="">  262: result when you do B&lt;not&gt; write C&lt;use utf8&gt;. With C&lt;use utf8&gt; (or with
-</span><span class="">  263: decoded text), a name may or may not be found. Encode it first with
-</span><span class="">  264: C&lt;Encode::encode(&#39;UTF-8&#39;, $name)&gt;. Emoji are only safe as encoded bytes.
-</span><span class="">  265: Messages that contain decoded non-ASCII text can cause a
-</span><span class="">  266: C&lt;Wide character&gt; warning.
+</span><span class="">  256: Non-ASCII names, including UTF-8 names, work when you pass the same bytes
+</span><span class="">  257: that the file system uses. In a script saved as UTF-8, this is the normal
+</span><span class="">  258: result when you do B&lt;not&gt; write C&lt;use utf8&gt;. With C&lt;use utf8&gt; (or with
+</span><span class="">  259: decoded text), a name may or may not be found. Encode it first with
+</span><span class="">  260: C&lt;Encode::encode(&#39;UTF-8&#39;, $name)&gt;. Emoji are only safe as encoded bytes.
+</span><span class="">  261: Messages that contain decoded non-ASCII text can cause a
+</span><span class="">  262: C&lt;Wide character&gt; warning.
+</span><span class="">  263: 
+</span><span class="">  264: =item * B&lt;Constraint strings&gt;
+</span><span class="">  265: 
+</span><span class="">  266: ASCII only. Digits from other alphabets are rejected.
 </span><span class="">  267: 
-</span><span class="">  268: =item * B&lt;Constraint strings&gt;
+</span><span class="">  268: =item * B&lt;Program output&gt;
 </span><span class="">  269: 
-</span><span class="">  270: ASCII only. Digits from other alphabets are rejected.
-</span><span class="">  271: 
-</span><span class="">  272: =item * B&lt;Program output&gt;
+</span><span class="">  270: It is read as raw bytes and is not decoded. UTF-8 text and emoji around the
+</span><span class="">  271: version number do no harm. If your C&lt;extractor&gt; needs characters, call
+</span><span class="">  272: C&lt;Encode::decode&gt; yourself.
 </span><span class="">  273: 
-</span><span class="">  274: It is read as raw bytes and is not decoded. UTF-8 text and emoji around the
-</span><span class="">  275: version number do no harm. If your C&lt;extractor&gt; needs characters, call
-</span><span class="">  276: C&lt;Encode::decode&gt; yourself.
+</span><span class="">  274: =item * B&lt;version_flag&gt;
+</span><span class="">  275: 
+</span><span class="">  276: Passed to the program without any conversion. Use ASCII, or encoded bytes.
 </span><span class="">  277: 
-</span><span class="">  278: =item * B&lt;version_flag&gt;
+</span><span class="">  278: =back
 </span><span class="">  279: 
-</span><span class="">  280: Passed to the program without any conversion. Use ASCII, or encoded bytes.
+</span><span class="">  280: =head1 EXAMPLES
 </span><span class="">  281: 
-</span><span class="">  282: =back
+</span><span class="">  282: =head2 Basic Usage
 </span><span class="">  283: 
-</span><span class="">  284: =head1 EXAMPLES
+</span><span class="">  284: Check for program availability without version constraints:
 </span><span class="">  285: 
-</span><span class="">  286: =head2 Basic Usage
+</span><span class="">  286:   use Test::Which qw(which_ok);
 </span><span class="">  287: 
-</span><span class="">  288: Check for program availability without version constraints:
+</span><span class="">  288:   which_ok &#39;perl&#39;, &#39;ffmpeg&#39;, &#39;convert&#39;;
 </span><span class="">  289: 
-</span><span class="">  290:   use Test::Which qw(which_ok);
+</span><span class="">  290: =head2 Version Constraints
 </span><span class="">  291: 
-</span><span class="">  292:   which_ok &#39;perl&#39;, &#39;ffmpeg&#39;, &#39;convert&#39;;
+</span><span class="">  292: Check programs with minimum version requirements:
 </span><span class="">  293: 
-</span><span class="">  294: =head2 Version Constraints
-</span><span class="">  295: 
-</span><span class="">  296: Check programs with minimum version requirements:
+</span><span class="">  294:   # String constraints with comparison operators
+</span><span class="">  295:   which_ok &#39;perl&#39; =&gt; &#39;&gt;=5.10&#39;;
+</span><span class="">  296:   which_ok &#39;ffmpeg&#39; =&gt; &#39;&gt;=4.0&#39;, &#39;convert&#39; =&gt; &#39;&gt;=7.1&#39;;
 </span><span class="">  297: 
-</span><span class="">  298:   # String constraints with comparison operators
-</span><span class="">  299:   which_ok &#39;perl&#39; =&gt; &#39;&gt;=5.10&#39;;
-</span><span class="">  300:   which_ok &#39;ffmpeg&#39; =&gt; &#39;&gt;=4.0&#39;, &#39;convert&#39; =&gt; &#39;&gt;=7.1&#39;;
-</span><span class="">  301: 
-</span><span class="">  302:   # Exact version match
-</span><span class="">  303:   which_ok &#39;node&#39; =&gt; &#39;==18.0.0&#39;;
-</span><span class="">  304: 
-</span><span class="">  305:   # Version range
-</span><span class="">  306:   which_ok &#39;python&#39; =&gt; &#39;&gt;=3.8&#39;, &#39;python&#39; =&gt; &#39;&lt;4.0&#39;;
+</span><span class="">  298:   # Exact version match
+</span><span class="">  299:   which_ok &#39;node&#39; =&gt; &#39;==18.0.0&#39;;
+</span><span class="">  300: 
+</span><span class="">  301:   # Version range
+</span><span class="">  302:   which_ok &#39;python&#39; =&gt; &#39;&gt;=3.8&#39;, &#39;python&#39; =&gt; &#39;&lt;4.0&#39;;
+</span><span class="">  303: 
+</span><span class="">  304: =head2 Hashref Syntax
+</span><span class="">  305: 
+</span><span class="">  306: Use hashrefs for more complex constraints:
 </span><span class="">  307: 
-</span><span class="">  308: =head2 Hashref Syntax
-</span><span class="">  309: 
-</span><span class="">  310: Use hashrefs for more complex constraints:
-</span><span class="">  311: 
-</span><span class="">  312:   # String version in hashref
-</span><span class="">  313:   which_ok &#39;perl&#39;, { version =&gt; &#39;&gt;=5.10&#39; };
+</span><span class="">  308:   # String version in hashref
+</span><span class="">  309:   which_ok &#39;perl&#39;, { version =&gt; &#39;&gt;=5.10&#39; };
+</span><span class="">  310: 
+</span><span class="">  311:   # Regex matching
+</span><span class="">  312:   which_ok &#39;perl&#39;, { version =&gt; qr/5\.\d+/ };
+</span><span class="">  313:   which_ok &#39;ffmpeg&#39;, { version =&gt; qr/^[4-6]\./ };
 </span><span class="">  314: 
-</span><span class="">  315:   # Regex matching
-</span><span class="">  316:   which_ok &#39;perl&#39;, { version =&gt; qr/5\.\d+/ };
-</span><span class="">  317:   which_ok &#39;ffmpeg&#39;, { version =&gt; qr/^[4-6]\./ };
+</span><span class="">  315: =head2 Custom Version Flags
+</span><span class="">  316: 
+</span><span class="">  317: Some programs use non-standard flags to display version information:
 </span><span class="">  318: 
-</span><span class="">  319: =head2 Custom Version Flags
-</span><span class="">  320: 
-</span><span class="">  321: Some programs use non-standard flags to display version information:
-</span><span class="">  322: 
-</span><span class="">  323:   # Java uses -version (single dash)
-</span><span class="">  324:   which_ok &#39;java&#39;, {
-</span><span class="">  325:       version =&gt; &#39;&gt;=11&#39;,
-</span><span class="">  326:       version_flag =&gt; &#39;-version&#39;
-</span><span class="">  327:   };
-</span><span class="">  328: 
-</span><span class="">  329:   # Try multiple flags in order
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  330:   which_ok &#39;myprogram&#39;, {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  331:       version =&gt; &#39;&gt;=2.0&#39;,
-</span><span class="">  332:       version_flag =&gt; [&#39;--show-version&#39;, &#39;-version&#39;, &#39;--ver&#39;]
-</span><span class="">  333:   };
-</span><span class="">  334: 
-</span><span class="">  335:   # Program prints version without any flag
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  336:   which_ok &#39;sometool&#39;, {
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  337:       version =&gt; &#39;&gt;=1.0&#39;,
-</span><span class="">  338:       version_flag =&gt; &#39;&#39;,
-</span><span class="">  339:       timeout =&gt; 10,	# seconds - the default is 5
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  340:   };
+</span><span class="">  319:   # Java uses -version (single dash)
+</span><span class="">  320:   which_ok &#39;java&#39;, {
+</span><span class="">  321:       version =&gt; &#39;&gt;=11&#39;,
+</span><span class="">  322:       version_flag =&gt; &#39;-version&#39;
+</span><span class="">  323:   };
+</span><span class="">  324: 
+</span><span class="">  325:   # Try multiple flags in order
+</span><span class="">  326:   which_ok &#39;myprogram&#39;, {
+</span><span class="">  327:       version =&gt; &#39;&gt;=2.0&#39;,
+</span><span class="">  328:       version_flag =&gt; [&#39;--show-version&#39;, &#39;-version&#39;, &#39;--ver&#39;]
+</span><span class="">  329:   };
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  330: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  331:   # Program prints version without any flag
+</span><span class="">  332:   which_ok &#39;sometool&#39;, {
+</span><span class="">  333:       version =&gt; &#39;&gt;=1.0&#39;,
+</span><span class="">  334:       version_flag =&gt; &#39;&#39;,
+</span><span class="">  335:       timeout =&gt; 10,	# seconds - the default is 5
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  336:   };
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  337: 
+</span><span class="">  338:   # Windows-specific flag
+</span><span class="">  339:   which_ok &#39;cmd&#39;, {
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  340:       version =&gt; qr/\d+/,
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_340_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  341: 
-</span><span class="">  342:   # Windows-specific flag
-</span><span class="">  343:   which_ok &#39;cmd&#39;, {
-</span><span class="">  344:       version =&gt; qr/\d+/,
-</span><span class="">  345:       version_flag =&gt; &#39;/?&#39;
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  346:   } if $^O eq &#39;MSWin32&#39;;
+<span class="">  341:       version_flag =&gt; &#39;/?&#39;
+</span><span class="">  342:   } if $^O eq &#39;MSWin32&#39;;
+</span><span class="">  343: 
+</span><span class="">  344: If C&lt;version_flag&gt; is not specified, the module tries these flags in order:
+</span><span class="">  345: C&lt;--version&gt;, C&lt;-version&gt;, C&lt;-v&gt;, C&lt;-V&gt; (and C&lt;/?&gt;, C&lt;-?&gt; on Windows)
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  346: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_346_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  347: 
-</span><span class="">  348: If C&lt;version_flag&gt; is not specified, the module tries these flags in order:
-</span><span class="">  349: C&lt;--version&gt;, C&lt;-version&gt;, C&lt;-v&gt;, C&lt;-V&gt; (and C&lt;/?&gt;, C&lt;-?&gt; on Windows)
+<span class="">  347: =head2 Custom Version Extraction
+</span><span class="">  348: 
+</span><span class="">  349: For programs with unusual version output formats:
 </span><span class="">  350: 
-</span><span class="">  351: =head2 Custom Version Extraction
-</span><span class="">  352: 
-</span><span class="">  353: For programs with unusual version output formats:
-</span><span class="">  354: 
-</span><span class="">  355:   which_ok &#39;myprogram&#39;, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  356:       version =&gt; &#39;&gt;=1.0&#39;,
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  357:       extractor =&gt; sub {
-</span><span class="">  358:           my $output = shift;
-</span><span class="">  359:           return undef unless defined $output;
-</span><span class="">  360:           return $1 if $output =~ /Build (\d+\.\d+)/;
-</span><span class="">  361:           return undef;
-</span><span class="">  362:       }
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  363:   };
+</span><span class="">  351:   which_ok &#39;myprogram&#39;, {
+</span><span class="">  352:       version =&gt; &#39;&gt;=1.0&#39;,
+</span><span class="">  353:       extractor =&gt; sub {
+</span><span class="">  354:           my $output = shift;
+</span><span class="">  355:           return undef unless defined $output;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  356:           return $1 if $output =~ /Build (\d+\.\d+)/;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  357:           return undef;
+</span><span class="">  358:       }
+</span><span class="">  359:   };
+</span><span class="">  360: 
+</span><span class="">  361: The extractor receives the program&#39;s output and should return the version
+</span><span class="">  362: string or undef if no version could be found.
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  363: The output is undef if the program printed nothing.
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -735,40 +735,40 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  364: 
-</span><span class="">  365: The extractor receives the program&#39;s output and should return the version
-</span><span class="">  366: string or undef if no version could be found.
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  367: The output is undef if the program printed nothing.
+<span class="">  364: If the extractor dies, your test dies too.
+</span><span class="">  365: 
+</span><span class="">  366: =head2 Mixed Usage
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  367: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_367_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  368: If the extractor dies, your test dies too.
+<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  368: Combine different constraint types:
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  369: 
-</span><span class="">  370: =head2 Mixed Usage
-</span><span class="">  371: 
-</span><span class="">  372: Combine different constraint types:
-</span><span class="">  373: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  374:   which_ok
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  375:       &#39;perl&#39; =&gt; &#39;&gt;=5.10&#39;,           # String constraint
-</span><span class="">  376:       &#39;ffmpeg&#39;,                      # No constraint
-</span><span class="">  377:       &#39;convert&#39;, { version =&gt; qr/^7\./ };  # Regex constraint
+</span><span class="">  370:   which_ok
+</span><span class="">  371:       &#39;perl&#39; =&gt; &#39;&gt;=5.10&#39;,           # String constraint
+</span><span class="">  372:       &#39;ffmpeg&#39;,                      # No constraint
+</span><span class="">  373:       &#39;convert&#39;, { version =&gt; qr/^7\./ };  # Regex constraint
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  374: 
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  375: =head2 Compile-Time Checking
+</span><span class="">  376: 
+</span><span class="">  377: Skip entire test files if requirements aren&#39;t met:
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  378: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  379: =head2 Compile-Time Checking
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  379:   use Test::Which &#39;ffmpeg&#39; =&gt; &#39;&gt;=6.0&#39;, &#39;convert&#39; =&gt; &#39;&gt;=7.1&#39;;
 </span><span class="">  380: 
-</span><span class="">  381: Skip entire test files if requirements aren&#39;t met:
-</span><span class="">  382: 
-</span><span class="">  383:   use Test::Which &#39;ffmpeg&#39; =&gt; &#39;&gt;=6.0&#39;, &#39;convert&#39; =&gt; &#39;&gt;=7.1&#39;;
-</span><span class="">  384: 
-</span><span class="">  385:   # Test file is skipped if either program is missing or the version is too old
-</span><span class="">  386:   # No tests below this line will run if requirements aren&#39;t met
+</span><span class="">  381:   # Test file is skipped if either program is missing or the version is too old
+</span><span class="">  382:   # No tests below this line will run if requirements aren&#39;t met
+</span><span class="">  383: 
+</span><span class="">  384: =head2 Runtime Checking in Subtests
+</span><span class="">  385: 
+</span><span class="">  386: Check requirements for individual subtests:
 </span><span class="">  387: 
-</span><span class="">  388: =head2 Runtime Checking in Subtests
+</span><span class="">  388:   use Test::Which qw(which_ok);
 </span><span class="">  389: 
-</span><span class="">  390: Check requirements for individual subtests:
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  391: 
+</span><span class="">  390:   subtest &#39;video conversion&#39; =&gt; sub {
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  391:       which_ok &#39;ffmpeg&#39; =&gt; &#39;&gt;=4.0&#39; or return;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -790,37 +790,37 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  392:   use Test::Which qw(which_ok);
-</span><span class="">  393: 
-</span><span class="">  394:   subtest &#39;video conversion&#39; =&gt; sub {
-</span><span class="">  395:       which_ok &#39;ffmpeg&#39; =&gt; &#39;&gt;=4.0&#39; or return;
-</span><span class="">  396:       # ... tests using ffmpeg
-</span><span class="">  397:   };
-</span><span class="">  398: 
-</span><span class="">  399:   subtest &#39;image processing&#39; =&gt; sub {
-</span><span class="">  400:       which_ok &#39;convert&#39; =&gt; &#39;&gt;=7.0&#39; or return;
-</span><span class="">  401:       # ... tests using ImageMagick
-</span><span class="">  402:   };
+<span class="">  392:       # ... tests using ffmpeg
+</span><span class="">  393:   };
+</span><span class="">  394: 
+</span><span class="">  395:   subtest &#39;image processing&#39; =&gt; sub {
+</span><span class="">  396:       which_ok &#39;convert&#39; =&gt; &#39;&gt;=7.0&#39; or return;
+</span><span class="">  397:       # ... tests using ImageMagick
+</span><span class="">  398:   };
+</span><span class="">  399: 
+</span><span class="">  400: =head2 Absolute Paths
+</span><span class="">  401: 
+</span><span class="">  402: You can specify absolute paths instead of searching PATH:
 </span><span class="">  403: 
-</span><span class="">  404: =head2 Absolute Paths
+</span><span class="">  404:   which_ok &#39;/usr/local/bin/myprogram&#39; =&gt; &#39;&gt;=1.0&#39;;
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  405: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  406: You can specify absolute paths instead of searching PATH:
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  406: The program must be executable.
 </span><span class="">  407: 
-</span><span class="">  408:   which_ok &#39;/usr/local/bin/myprogram&#39; =&gt; &#39;&gt;=1.0&#39;;
+</span><span class="">  408: =head1 VERSION DETECTION
 </span><span class="">  409: 
-</span><span class="">  410: The program must be executable.
+</span><span class="">  410: The module attempts to detect version numbers using these strategies in order:
 </span><span class="">  411: 
-</span><span class="">  412: =head1 VERSION DETECTION
+</span><span class="">  412: =over 4
 </span><span class="">  413: 
-</span><span class="">  414: The module attempts to detect version numbers using these strategies in order:
+</span><span class="">  414: =item 1. Look for version near the word &quot;version&quot; (case-insensitive)
 </span><span class="">  415: 
-</span><span class="">  416: =over 4
+</span><span class="">  416: Matches patterns like: C&lt;ffmpeg version 4.2.7&gt;, C&lt;Version: 2.1.0&gt;
 </span><span class="">  417: 
-</span><span class="">  418: =item 1. Look for version near the word &quot;version&quot; (case-insensitive)
+</span><span class="">  418: =item 2. Extract dotted version from first line of output
 </span><span class="">  419: 
-</span><span class="">  420: Matches patterns like: C&lt;ffmpeg version 4.2.7&gt;, C&lt;Version: 2.1.0&gt;
+</span><span class="">  420: Common for programs that print version info prominently
 </span><span class="">  421: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  422: =item 2. Extract dotted version from first line of output
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  422: =item 3. Find any dotted version number in output
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -828,19 +828,19 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 				<li><b>COND_INV_422_3: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
 <span class="">  423: 
-</span><span class="">  424: Common for programs that print version info prominently
+</span><span class="">  424: Fallback for less standard formats
 </span><span class="">  425: 
-</span><span class="">  426: =item 3. Find any dotted version number in output
+</span><span class="">  426: =item 4. Look for single number near &quot;version&quot;
 </span><span class="">  427: 
-</span><span class="">  428: Fallback for less standard formats
+</span><span class="">  428: For programs that use simple integer versioning
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  429: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  430: =item 4. Look for single number near &quot;version&quot;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  430: =item 5. Use any standalone number found
 </span><span class="">  431: 
-</span><span class="">  432: For programs that use simple integer versioning
+</span><span class="">  432: Last resort - least reliable
 </span><span class="">  433: 
-</span><span class="">  434: =item 5. Use any standalone number found
+</span><span class="">  434: =back
 </span><span class="">  435: 
-</span><span class="">  436: Last resort - least reliable
+</span><span class="">  436: =head1 VERSION COMPARISON
 </span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  437: 
 </span>
 					<details class="mutant-details">
@@ -848,93 +848,93 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 					<ul>
 				<li><b>COND_INV_437_3: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  438: =back
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  439: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  440: =head1 VERSION COMPARISON
+<span class="">  438: Version comparison uses Perl&#39;s L&lt;version&gt; module. Versions are normalized
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  439: to have the same number of components before comparison to avoid
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  440: C&lt;version.pm&gt;&#39;s parsing quirks.
 </span><span class="">  441: 
-</span><span class="">  442: Version comparison uses Perl&#39;s L&lt;version&gt; module. Versions are normalized
-</span><span class="">  443: to have the same number of components before comparison to avoid
-</span><span class="">  444: C&lt;version.pm&gt;&#39;s parsing quirks.
-</span><span class="">  445: 
-</span><span class="">  446: For example:
-</span><span class="">  447:   - C&lt;2020.10&gt; becomes C&lt;2020.10.0&gt;
-</span><span class="">  448:   - C&lt;2020.10.15&gt; stays C&lt;2020.10.15&gt;
-</span><span class="">  449:   - Then they&#39;re compared correctly
+</span><span class="">  442: For example:
+</span><span class="">  443:   - C&lt;2020.10&gt; becomes C&lt;2020.10.0&gt;
+</span><span class="">  444:   - C&lt;2020.10.15&gt; stays C&lt;2020.10.15&gt;
+</span><span class="">  445:   - Then they&#39;re compared correctly
+</span><span class="">  446: 
+</span><span class="">  447: Supported operators: C&lt;&lt; &gt;= &gt;&gt;, C&lt;&lt; &gt; &gt;&gt;, C&lt;&lt; &lt;= &gt;&gt;, C&lt;&lt; &lt; &gt;&gt;, C&lt;=&gt;, C&lt;!=&gt;
+</span><span class="">  448: 
+</span><span class="">  449: =head1 CACHING
 </span><span class="">  450: 
-</span><span class="">  451: Supported operators: C&lt;&lt; &gt;= &gt;&gt;, C&lt;&lt; &gt; &gt;&gt;, C&lt;&lt; &lt;= &gt;&gt;, C&lt;&lt; &lt; &gt;&gt;, C&lt;=&gt;, C&lt;!=&gt;
-</span><span class="">  452: 
-</span><span class="">  453: =head1 CACHING
+</span><span class="">  451: Version detection results are cached to avoid repeated program execution.
+</span><span class="">  452: Each unique combination of program path and version flags creates a separate
+</span><span class="">  453: cache entry.
 </span><span class="">  454: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  455: Version detection results are cached to avoid repeated program execution.
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  455: A run that is stopped by the time limit is not cached.
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_455_5: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  456: Each unique combination of program path and version flags creates a separate
-</span><span class="">  457: cache entry.
-</span><span class="">  458: 
-</span><span class="">  459: Cache benefits:
-</span><span class="">  460: - Faster repeated checks in test suites
-</span><span class="">  461: - Reduced system load
-</span><span class="">  462: - Works across multiple test files in the same process
+<span class="">  456: 
+</span><span class="">  457: Cache benefits:
+</span><span class="">  458: - Faster repeated checks in test suites
+</span><span class="">  459: - Reduced system load
+</span><span class="">  460: - Works across multiple test files in the same process
+</span><span class="">  461: 
+</span><span class="">  462: The cache persists for the lifetime of the Perl process.
 </span><span class="">  463: 
-</span><span class="">  464: The cache persists for the lifetime of the Perl process.
+</span><span class="">  464: =head1 VERBOSE OUTPUT
 </span><span class="">  465: 
-</span><span class="">  466: =head1 VERBOSE OUTPUT
+</span><span class="">  466: Set environment variables to see detected versions:
 </span><span class="">  467: 
-</span><span class="">  468: Set environment variables to see detected versions:
-</span><span class="">  469: 
-</span><span class="">  470:   TEST_WHICH_VERBOSE=1 prove -v t/mytest.t
-</span><span class="">  471:   TEST_VERBOSE=1 perl t/mytest.t
-</span><span class="">  472:   prove -v t/mytest.t  # HARNESS_IS_VERBOSE is set automatically
+</span><span class="">  468:   TEST_WHICH_VERBOSE=1 prove -v t/mytest.t
+</span><span class="">  469:   TEST_VERBOSE=1 perl t/mytest.t
+</span><span class="">  470:   prove -v t/mytest.t  # HARNESS_IS_VERBOSE is set automatically
+</span><span class="">  471: 
+</span><span class="">  472: Output includes the detected version for each checked program:
 </span><span class="">  473: 
-</span><span class="">  474: Output includes the detected version for each checked program:
-</span><span class="">  475: 
-</span><span class="">  476:   # perl: version 5.38.0
-</span><span class="">  477:   # ffmpeg: version 6.1.1
+</span><span class="">  474:   # perl: version 5.38.0
+</span><span class="">  475:   # ffmpeg: version 6.1.1
+</span><span class="">  476: 
+</span><span class="">  477: =head1 PLATFORM SUPPORT
 </span><span class="">  478: 
-</span><span class="">  479: =head1 PLATFORM SUPPORT
+</span><span class="">  479: =over 4
 </span><span class="">  480: 
-</span><span class="">  481: =over 4
+</span><span class="">  481: =item * B&lt;Unix/Linux/macOS&gt;: Full support for all features
 </span><span class="">  482: 
-</span><span class="">  483: =item * B&lt;Unix/Linux/macOS&gt;: Full support for all features
-</span><span class="">  484: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  485: =item * B&lt;Windows&gt;: Basic functionality supported. Complex shell features
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  486: (STDERR redirection, empty flags) may have limitations.
+</span><span class="">  483: =item * B&lt;Windows&gt;: Basic functionality supported. Complex shell features
+</span><span class="">  484: (STDERR redirection, empty flags) may have limitations.
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  485: 
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  486: =back
 </span><span class="">  487: 
-</span><span class="">  488: =back
+</span><span class="">  488: =head1 DIAGNOSTICS
 </span><span class="">  489: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  490: =head1 DIAGNOSTICS
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  490: Common error messages:
 </span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  491: 
-</span><span class="">  492: Common error messages:
+</span><span class="">  492: =over 4
 </span><span class="">  493: 
-</span><span class="">  494: =over 4
+</span><span class="">  494: =item C&lt;Missing required program &#39;foo&#39;&gt;
 </span><span class="">  495: 
-</span><span class="">  496: =item C&lt;Missing required program &#39;foo&#39;&gt;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  497: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  498: The program &#39;foo&#39; could not be found in PATH.
-</span><span class="">  499: If the name shown is a version or says C&lt;Undefined program name&gt;, check the
-</span><span class="">  500: argument list. See L&lt;/COMMON PITFALLS&gt;.
+</span><span class="">  496: The program &#39;foo&#39; could not be found in PATH.
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  497: If the name shown is a version or says C&lt;Undefined program name&gt;, check the
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  498: argument list. See L&lt;/COMMON PITFALLS&gt;.
+</span><span class="">  499: 
+</span><span class="">  500: =item C&lt;Version issue for /x/foo: found at /x/foo but not executable&gt;
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  501: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  502: =item C&lt;Version issue for /x/foo: found at /x/foo but not executable&gt;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  503: 
-</span><span class="">  504: You gave a full path, and there is no file that can be run at that path.
-</span><span class="">  505: The same message is used if the file does not exist.
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  502: You gave a full path, and there is no file that can be run at that path.
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  503: The same message is used if the file does not exist.
+</span><span class="">  504: 
+</span><span class="">  505: =item C&lt;Version issue for foo: no version detected&gt;
 </span><span class="">  506: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  507: =item C&lt;Version issue for foo: no version detected&gt;
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  507: The program exists but the module couldn&#39;t extract a version number from
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_507_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  508: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  509: The program exists but the module couldn&#39;t extract a version number from
-</span><span class="">  510: its output. Try specifying a custom C&lt;version_flag&gt; or C&lt;extractor&gt;.
+<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  508: its output. Try specifying a custom C&lt;version_flag&gt; or C&lt;extractor&gt;.
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  509: 
+</span><span class="">  510: =item C&lt;Version issue for foo: found 1.0 but need &gt;=2.0&gt;
 </span><span class="">  511: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  512: =item C&lt;Version issue for foo: found 1.0 but need &gt;=2.0&gt;
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  512: The program&#39;s version doesn&#39;t meet the constraint.
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -963,9 +963,9 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  514: The program&#39;s version doesn&#39;t meet the constraint.
+<span class="">  514: =item C&lt;Version issue for foo: found version 1.0 but doesn&#39;t match pattern&gt;
 </span><span class="">  515: 
-</span><span class="">  516: =item C&lt;Version issue for foo: found version 1.0 but doesn&#39;t match pattern&gt;
+</span><span class="">  516: For regex constraints, the detected version didn&#39;t match the pattern.
 </span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  517: 
 </span>
 					<details class="mutant-details">
@@ -973,7 +973,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 					<ul>
 				<li><b>COND_INV_517_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  518: For regex constraints, the detected version didn&#39;t match the pattern.
+<span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  518: =item C&lt;hashref constraint must contain &#39;version&#39; key&gt;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -996,9 +996,9 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 								</div>
 							</li></ul></details>
 <span class="">  519: 
-</span><span class="">  520: =item C&lt;hashref constraint must contain &#39;version&#39; key&gt;
+</span><span class="">  520: When using hashref syntax, you must include a C&lt;version&gt; key.
 </span><span class="">  521: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  522: When using hashref syntax, you must include a C&lt;version&gt; key.
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  522: =item C&lt;invalid constraint &#39;foo&#39;&gt;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -1027,9 +1027,9 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  524: =item C&lt;invalid constraint &#39;foo&#39;&gt;
-</span><span class="">  525: 
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  526: The version constraint string couldn&#39;t be parsed. Use formats like
+<span class="">  524: The version constraint string couldn&#39;t be parsed. Use formats like
+</span><span class="">  525: C&lt;&#39;&gt;=1.2.3&#39;&gt;, C&lt;&#39;&gt;2.0&#39;&gt;, or C&lt;&#39;1.5&#39;&gt;.
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  526: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1051,13 +1051,13 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  527: C&lt;&#39;&gt;=1.2.3&#39;&gt;, C&lt;&#39;&gt;2.0&#39;&gt;, or C&lt;&#39;1.5&#39;&gt;.
+<span class="">  527: =back
 </span><span class="">  528: 
-</span><span class="">  529: =back
+</span><span class="">  529: =head1 FUNCTIONS/METHODS
 </span><span class="">  530: 
-</span><span class="">  531: =head1 FUNCTIONS/METHODS
+</span><span class="">  531: =head2 which_ok @programs_or_pairs
 </span><span class="">  532: 
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  533: =head2 which_ok @programs_or_pairs
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  533: Checks the named programs (with optional version constraints).
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1079,24 +1079,24 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  534: 
-</span><span class="">  535: Checks the named programs (with optional version constraints).
-</span><span class="">  536: If any requirement is not met, the current test or subtest is skipped
-</span><span class="">  537: via L&lt;Test::Builder&gt;.
+<span class="">  534: If any requirement is not met, the current test or subtest is skipped
+</span><span class="">  535: via L&lt;Test::Builder&gt;.
+</span><span class="">  536: 
+</span><span class="">  537: Returns true if all requirements are met, false otherwise.
 </span><span class="">  538: 
-</span><span class="">  539: Returns true if all requirements are met, false otherwise.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  540: 
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  541: &quot;Skipped&quot; means that one skip is recorded. Your code continues, so use
-</span><span class="">  542: C&lt;or return&gt; or C&lt;if&gt;.
+</span><span class="">  539: &quot;Skipped&quot; means that one skip is recorded. Your code continues, so use
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  540: C&lt;or return&gt; or C&lt;if&gt;.
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  541: 
+</span><span class="">  542: B&lt;Arguments:&gt; a list. Each program name may be followed by one constraint:
 </span><span class="">  543: 
-</span><span class="">  544: B&lt;Arguments:&gt; a list. Each program name may be followed by one constraint:
+</span><span class="">  544: =over 4
 </span><span class="">  545: 
-</span><span class="">  546: =over 4
+</span><span class="">  546: =item * a string, such as C&lt;&#39;E&lt;gt&gt;=1.2.3&#39;&gt;, C&lt;&#39;E&lt;lt&gt;2.0.0&#39;&gt; or C&lt;&#39;1.5.0&#39;&gt; (exactly 1.5.0)
 </span><span class="">  547: 
-</span><span class="">  548: =item * a string, such as C&lt;&#39;E&lt;gt&gt;=1.2.3&#39;&gt;, C&lt;&#39;E&lt;lt&gt;2.0.0&#39;&gt; or C&lt;&#39;1.5.0&#39;&gt; (exactly 1.5.0)
+</span><span class="">  548: =item * a hashref with these keys
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  549: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  550: =item * a hashref with these keys
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  551: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  550: =over 4
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  551: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1118,12 +1118,12 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  552: =over 4
+<span class="">  552: =item * C&lt;version&gt; (required): a constraint string, or a C&lt;qr//&gt; pattern
 </span><span class="">  553: 
-</span><span class="">  554: =item * C&lt;version&gt; (required): a constraint string, or a C&lt;qr//&gt; pattern
+</span><span class="">  554: =item * C&lt;version_flag&gt; (optional): a string, or an arrayref of strings tried in order
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  555: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  556: =item * C&lt;version_flag&gt; (optional): a string, or an arrayref of strings tried in order
-</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  557: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  556: =item * C&lt;extractor&gt; (optional): a code reference. If it is not a code
+</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  557: reference, no version is found.
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
@@ -1145,12 +1145,12 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  558: =item * C&lt;extractor&gt; (optional): a code reference. If it is not a code
-</span><span class="">  559: reference, no version is found.
-</span><span class="">  560: 
-</span><span class="">  561: =item * C&lt;timeout&gt; (optional): seconds to wait for the program
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  562: 
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  563: =back
+<span class="">  558: 
+</span><span class="">  559: =item * C&lt;timeout&gt; (optional): seconds to wait for the program, for this
+</span><span class="">  560: check only. The default is C&lt;$Test::Which::TIMEOUT&gt;, which is 5.
+</span><span class="">  561: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  562: =back
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  563: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 3, Killed: 0, Survived: 3)</summary>
@@ -1180,7 +1180,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  564: 
+<span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  564: =back
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 3, Killed: 0, Survived: 3)</summary>
@@ -1210,7 +1210,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  565: =back
+<span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  565: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 3, Killed: 0, Survived: 3)</summary>
@@ -1240,7 +1240,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  566: 
+<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  566: B&lt;Example:&gt;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -1254,7 +1254,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  567: B&lt;Example:&gt;
+<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  567: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -1268,7 +1268,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  568: 
+<span class="survived-1 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  568:   which_ok(&#39;git&#39;, &#39;perl&#39; =&gt; &#39;&gt;=5.10.0&#39;) or return;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
@@ -1282,802 +1282,830 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  569:   which_ok(&#39;git&#39;, &#39;perl&#39; =&gt; &#39;&gt;=5.10.0&#39;) or return;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  570: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  571: =head3 API SPECIFICATION
-</span><span class="">  572: 
-</span><span class="">  573: =head4 Input
-</span><span class="">  574: 
-</span><span class="">  575: The arguments are a flat list. This schema describes one program and its
-</span><span class="">  576: optional constraint; the pair may be repeated. To validate a pair with
-</span><span class="">  577: L&lt;Params::Validate::Strict&gt;, pass it as the named values C&lt;name&gt; and
-</span><span class="">  578: C&lt;constraint&gt;.
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  579: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  580:   {
-</span><span class="">  581:       name       =&gt; { type =&gt; &#39;string&#39;, min =&gt; 1 },
-</span><span class="">  582:       constraint =&gt; { type =&gt; [&#39;string&#39;, &#39;hashref&#39;], optional =&gt; 1 },
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  583:   }
+<span class="">  569: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  570: =head3 API SPECIFICATION
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  571: 
+</span><span class="">  572: =head4 Input
+</span><span class="">  573: 
+</span><span class="">  574: The arguments are a flat list. This schema describes one program and its
+</span><span class="">  575: optional constraint; the pair may be repeated. To validate a pair with
+</span><span class="">  576: L&lt;Params::Validate::Strict&gt;, pass it as the named values C&lt;name&gt; and
+</span><span class="">  577: C&lt;constraint&gt;.
+</span><span class="">  578: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  579:   {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  580:       name       =&gt; { type =&gt; &#39;string&#39;, min =&gt; 1 },
+</span><span class="">  581:       constraint =&gt; { type =&gt; [&#39;string&#39;, &#39;hashref&#39;], optional =&gt; 1 },
+</span><span class="">  582:   }
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  583: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_583_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  584: 
-</span><span class="">  585: The keys of a hashref constraint are:
-</span><span class="">  586: 
-</span><span class="">  587:   {
-</span><span class="">  588:       version      =&gt; { type =&gt; [&#39;string&#39;, &#39;regex&#39;] },
-</span><span class="">  589:       version_flag =&gt; { type =&gt; [&#39;string&#39;, &#39;arrayref&#39;], optional =&gt; 1 },
-</span><span class="">  590:       extractor    =&gt; { type =&gt; &#39;coderef&#39;, optional =&gt; 1 },
-</span><span class="">  591:       timeout      =&gt; { type =&gt; &#39;integer&#39;, min =&gt; 0, optional =&gt; 1 },
-</span><span class="">  592:   }
-</span><span class="">  593: 
-</span><span class="">  594: A bad argument does not make C&lt;which_ok&gt; die. It records a skip.
-</span><span class="">  595: 
-</span><span class="">  596: =head4 Output
-</span><span class="">  597: 
-</span><span class="">  598:   { type =&gt; &#39;boolean&#39; }
-</span><span class="">  599: 
-</span><span class="">  600: =cut
-</span><span class="">  601: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  602: # runtime function, returns true if all present &amp; satisfy versions, otherwise calls skip
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  603: sub which_ok {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">604 → 610 → 620</span></span>  604: 	my (@args) = @_;
-</span><span class="">  605: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  606: 	my $res = _check_requirements(@args);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  607: 	my @missing = @{ $res-&gt;{missing} };
-</span><span class="">  608: 	my @bad = @{ $res-&gt;{bad_version} };
-</span><span class="">  609: 
-</span><span class="">  610: 	if (@missing || @bad) {
-</span><span class="">  611: 		my @msgs;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  612: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  613: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
-</span><span class="">  614: 		my $msg = join(&#39;; &#39;, @msgs);
-</span><span class="">  615: 		$TEST-&gt;skip($msg);
-</span><span class="">  616: 		return 0;
-</span><span class="">  617: 	}
-</span><span class="">  618: 
-</span><span class="">  619: 	# Print versions if TEST_VERBOSE is set
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">620 → 620 → 635</span></span>  620: 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
-</span><span class="">  621: 		for my $r (@{ $res-&gt;{checked} }) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  622: 			my $name = $r-&gt;{name};
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  623: 			my $out = _capture_version_output($r-&gt;{path}, $r-&gt;{&#39;version_flag&#39;});
-</span><span class="">  624: 			my $version = _extract_version($out);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  625: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  626: 			if (defined $version) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  627: 				$TEST-&gt;diag(&quot;$name: version $version&quot;);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  628: 			} else {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  629: 				$TEST-&gt;diag(&quot;$name: found but version unknown&quot;);
-</span><span class="">  630: 			}
-</span><span class="">  631: 		}
-</span><span class="">  632: 	}
-</span><span class="">  633: 
-</span><span class="">  634: 	# Actually run a passing test
-</span><span class="">  635: 	$TEST-&gt;ok(1, &#39;Required programs available: &#39; . join(&#39;, &#39;, map { $_-&gt;{name} } @{ $res-&gt;{checked} || [] }));
-</span><span class="">  636: 	return 1;
-</span><span class="">  637: }
-</span><span class="">  638: 
-</span><span class="">  639: # Helper: run a program with one of the version flags and capture output
-</span><span class="">  640: sub _capture_version_output {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">641 → 647 → 654</span></span>  641: 	my ($path, $custom_flags) = @_;
+<span class="">  584: The keys of a hashref constraint are:
+</span><span class="">  585: 
+</span><span class="">  586:   {
+</span><span class="">  587:       version      =&gt; { type =&gt; [&#39;string&#39;, &#39;regex&#39;] },
+</span><span class="">  588:       version_flag =&gt; { type =&gt; [&#39;string&#39;, &#39;arrayref&#39;], optional =&gt; 1 },
+</span><span class="">  589:       extractor    =&gt; { type =&gt; &#39;coderef&#39;, optional =&gt; 1 },
+</span><span class="">  590:       timeout      =&gt; { type =&gt; &#39;integer&#39;, min =&gt; 0, optional =&gt; 1 },
+</span><span class="">  591:   }
+</span><span class="">  592: 
+</span><span class="">  593: A bad argument does not make C&lt;which_ok&gt; die. It records a skip.
+</span><span class="">  594: 
+</span><span class="">  595: =head4 Output
+</span><span class="">  596: 
+</span><span class="">  597:   { type =&gt; &#39;boolean&#39; }
+</span><span class="">  598: 
+</span><span class="">  599: =cut
+</span><span class="">  600: 
+</span><span class="">  601: # runtime function, returns true if all present &amp; satisfy versions, otherwise calls skip
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  602: sub which_ok {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">603 → 609 → 619</span></span>  603: 	my (@args) = @_;
+</span><span class="">  604: 
+</span><span class="">  605: 	my $res = _check_requirements(@args);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  606: 	my @missing = @{ $res-&gt;{missing} };
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  607: 	my @bad = @{ $res-&gt;{bad_version} };
+</span><span class="">  608: 
+</span><span class="">  609: 	if (@missing || @bad) {
+</span><span class="">  610: 		my @msgs;
+</span><span class="">  611: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  612: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  613: 		my $msg = join(&#39;; &#39;, @msgs);
+</span><span class="">  614: 		$TEST-&gt;skip($msg);
+</span><span class="">  615: 		return 0;
+</span><span class="">  616: 	}
+</span><span class="">  617: 
+</span><span class="">  618: 	# Print versions if TEST_VERBOSE is set
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">619 → 619 → 633</span></span>  619: 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
+</span><span class="">  620: 		for my $r (@{ $res-&gt;{checked} }) {
+</span><span class="">  621: 			my $name = $r-&gt;{name};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  622: 			my $version = _reported_version($r);
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  623: 
+</span><span class="">  624: 			if (defined $version) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  625: 				$TEST-&gt;diag(&quot;$name: version $version&quot;);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  626: 			} else {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  627: 				$TEST-&gt;diag(&quot;$name: found but version unknown&quot;);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  628: 			}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  629: 		}
+</span><span class="">  630: 	}
+</span><span class="">  631: 
+</span><span class="">  632: 	# Actually run a passing test
+</span><span class="">  633: 	$TEST-&gt;ok(1, &#39;Required programs available: &#39; . join(&#39;, &#39;, map { $_-&gt;{name} } @{ $res-&gt;{checked} || [] }));
+</span><span class="">  634: 	return 1;
+</span><span class="">  635: }
+</span><span class="">  636: 
+</span><span class="">  637: # Helper: run a program with one of the version flags and capture output
+</span><span class="">  638: sub _capture_version_output {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">639 → 645 → 652</span></span>  639: 	my ($path, $custom_flags) = @_;
+</span><span class="">  640: 
+</span><span class="">  641: 	return undef unless defined $path;
 </span><span class="">  642: 
-</span><span class="">  643: 	return undef unless defined $path;
-</span><span class="">  644: 
-</span><span class="">  645: 	# Build cache key
-</span><span class="">  646: 	my $cache_key = $path;
-</span><span class="">  647: 	if (defined $custom_flags) {
-</span><span class="">  648: 		if (ref $custom_flags eq &#39;ARRAY&#39;) {
-</span><span class="">  649: 			$cache_key .= &#39;|&#39; . join(&#39;,&#39;, @$custom_flags);
-</span><span class="">  650: 		} elsif (!ref $custom_flags) {
-</span><span class="">  651: 			$cache_key .= &#39;|&#39; . $custom_flags;
-</span><span class="">  652: 		}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  653: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">654 → 658 → 675</span></span>  654: 	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
-</span><span class="">  655: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  656: 	# Determine flags to try
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  657: 	my @flags;
-</span><span class="">  658: 	if (!defined $custom_flags) {
-</span><span class="">  659: 		@flags = qw(--version -version -v -V);
-</span><span class="">  660: 		push @flags, qw(/? -?) if $^O eq &#39;MSWin32&#39;;
-</span><span class="">  661: 	}
-</span><span class="">  662: 	elsif (ref($custom_flags) eq &#39;ARRAY&#39;) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  663: 		@flags = @$custom_flags;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  664: 	}
-</span><span class="">  665: 	elsif (!ref($custom_flags)) {
-</span><span class="">  666: 		@flags = ($custom_flags);	# allow empty string &#39;&#39;
-</span><span class="">  667: 	}
-</span><span class="">  668: 	else {
-</span><span class="">  669: 		warn &quot;Invalid version_flag type: &quot;, ref($custom_flags);
-</span><span class="">  670: 		$VERSION_CACHE{$cache_key} = undef;
-</span><span class="">  671: 		return undef;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  672: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  673: 
-</span><span class="">  674: 	# timeout (default to 5 seconds if not set)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">675 → 680 → 769</span></span>  675: 	my $timeout = defined $TIMEOUT ? $TIMEOUT : 5;
-</span><span class="">  676: 
-</span><span class="">  677: 	my $is_win = ($^O eq &#39;MSWin32&#39;) ? 1 : 0;
-</span><span class="">  678: 	my $is_bat = ($path =~ /\.(bat|cmd)$/i) ? 1 : 0;
-</span><span class="">  679: 
-</span><span class="">  680: 	FLAG:
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  681: 	for my $flag (@flags) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  682: 
-</span><span class="">  683: 		# Build command / args
-</span><span class="">  684: 		my @cmd;
-</span><span class="">  685: 		if ($is_win &amp;&amp; $is_bat) {
-</span><span class="">  686: 			# For .bat/.cmd on Windows, call cmd.exe /c &quot;prog [flag]&quot;
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  687: 			# Build a single command string for cmd.exe /c; quote path if it contains spaces
+</span><span class="">  643: 	# Build cache key
+</span><span class="">  644: 	my $cache_key = $path;
+</span><span class="">  645: 	if (defined $custom_flags) {
+</span><span class="">  646: 		if (ref $custom_flags eq &#39;ARRAY&#39;) {
+</span><span class="">  647: 			$cache_key .= &#39;|&#39; . join(&#39;,&#39;, @$custom_flags);
+</span><span class="">  648: 		} elsif (!ref $custom_flags) {
+</span><span class="">  649: 			$cache_key .= &#39;|&#39; . $custom_flags;
+</span><span class="">  650: 		}
+</span><span class="">  651: 	}
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">652 → 656 → 673</span></span>  652: 	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  653: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  654: 	# Determine flags to try
+</span><span class="">  655: 	my @flags;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  656: 	if (!defined $custom_flags) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  657: 		@flags = qw(--version -version -v -V);
+</span><span class="">  658: 		push @flags, qw(/? -?) if $^O eq &#39;MSWin32&#39;;
+</span><span class="">  659: 	}
+</span><span class="">  660: 	elsif (ref($custom_flags) eq &#39;ARRAY&#39;) {
+</span><span class="">  661: 		@flags = @$custom_flags;
+</span><span class="">  662: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  663: 	elsif (!ref($custom_flags)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  664: 		@flags = ($custom_flags);	# allow empty string &#39;&#39;
+</span><span class="">  665: 	}
+</span><span class="">  666: 	else {
+</span><span class="">  667: 		warn &quot;Invalid version_flag type: &quot;, ref($custom_flags);
+</span><span class="">  668: 		$VERSION_CACHE{$cache_key} = undef;
+</span><span class="">  669: 		return undef;
+</span><span class="">  670: 	}
+</span><span class="">  671: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  672: 	# timeout (default to 5 seconds if not set)
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">673 → 679 → 778</span></span>  673: 	my $timeout = defined $TIMEOUT ? $TIMEOUT : 5;
+</span><span class="">  674: 
+</span><span class="">  675: 	my $is_win = ($^O eq &#39;MSWin32&#39;) ? 1 : 0;
+</span><span class="">  676: 	my $is_bat = ($path =~ /\.(bat|cmd)$/i) ? 1 : 0;
+</span><span class="">  677: 	my $timed_out = 0;
+</span><span class="">  678: 
+</span><span class="">  679: 	FLAG:
+</span><span class="">  680: 	for my $flag (@flags) {
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  681: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  682: 		# Build command / args
+</span><span class="">  683: 		my @cmd;
+</span><span class="">  684: 		if ($is_win &amp;&amp; $is_bat) {
+</span><span class="">  685: 			# For .bat/.cmd on Windows, call cmd.exe /c &quot;prog [flag]&quot;
+</span><span class="">  686: 			# Build a single command string for cmd.exe /c; quote path if it contains spaces
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  687: 			my $path_part = ($path =~ /\s/) ? qq{&quot;$path&quot;} : $path;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_687_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  688: 			my $path_part = ($path =~ /\s/) ? qq{&quot;$path&quot;} : $path;
-</span><span class="">  689: 			my $cmdstr = $path_part;
-</span><span class="">  690: 			$cmdstr .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  691: 			@cmd = (&#39;cmd.exe&#39;, &#39;/c&#39;, $cmdstr);
+<span class="">  688: 			my $cmdstr = $path_part;
+</span><span class="">  689: 			$cmdstr .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
+</span><span class="">  690: 			@cmd = (&#39;cmd.exe&#39;, &#39;/c&#39;, $cmdstr);
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  691: 		} else {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_691_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  692: 		} else {
-</span><span class="">  693: 			# Normal argv-style call for binaries / scripts
-</span><span class="">  694: 			@cmd = ($path);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  695: 			push @cmd, $flag if defined $flag &amp;&amp; length $flag;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  696: 		}
-</span><span class="">  697: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  698: 		my ($stdout, $stderr) = (&#39;&#39;, &#39;&#39;);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  699: 		my $ok = 0;
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  700: 
+<span class="">  692: 			# Normal argv-style call for binaries / scripts
+</span><span class="">  693: 			@cmd = ($path);
+</span><span class="">  694: 			push @cmd, $flag if defined $flag &amp;&amp; length $flag;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  695: 		}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  696: 
+</span><span class="">  697: 		my ($stdout, $stderr) = (&#39;&#39;, &#39;&#39;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  698: 		my $ok = 0;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  699: 
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  700: 		# Try IPC::Run3 (preferred) in argv-mode
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_700_6: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  701: 		# Try IPC::Run3 (preferred) in argv-mode
-</span><span class="">  702: 		if (eval { require IPC::Run3; 1 }) {
-</span><span class="">  703: 			eval {
-</span><span class="">  704: 				local $SIG{ALRM} = sub { die &#39;TIMEOUT&#39; };
-</span><span class="">  705: 				alarm $timeout;
-</span><span class="">  706: 				IPC::Run3::run3(\@cmd, \undef, \$stdout, \$stderr);
-</span><span class="">  707: 				alarm 0;
-</span><span class="">  708: 			};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  709: 			if ($@) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  710: 				next FLAG if $@ =~ /TIMEOUT/;
-</span><span class="">  711: 				next FLAG;
-</span><span class="">  712: 			}
-</span><span class="">  713: 			$ok = ($stdout ne &#39;&#39; || $stderr ne &#39;&#39;);
-</span><span class="">  714: 		}
-</span><span class="">  715: 
-</span><span class="">  716: 		# Fallback to shell qx{} if IPC::Run3 not available or produced no output
-</span><span class="">  717: 		if (!$ok) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  718: 			my $shell_cmd;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  719: 			if ($is_win &amp;&amp; $is_bat) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  720: 				# Use cmd.exe /c &quot;prog [flag]&quot; and capture stderr
-</span><span class="">  721: 				my $path_part = ($path =~ /\s/) ? qq{&quot;$path&quot;} : $path;
-</span><span class="">  722: 				my $inner = $path_part;
-</span><span class="">  723: 				$inner .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
-</span><span class="">  724: 				$shell_cmd = qq{cmd.exe /c &quot;$inner&quot; 2&gt;&amp;1};
-</span><span class="">  725: 			}
-</span><span class="">  726: 			elsif ($is_win) {
-</span><span class="">  727: 				# Non-bat on Windows &acirc;&#128;&#148; quote path and append flag
-</span><span class="">  728: 				my $flagpart = defined $flag &amp;&amp; length $flag ? &quot; $flag&quot; : &#39;&#39;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 				$shell_cmd = qq{&quot;$path&quot;$flagpart 2&gt;&amp;1};
+<span class="">  701: 		if (eval { require IPC::Run3; 1 }) {
+</span><span class="">  702: 			# Each run has its own anonymous temporary files. A program that was
+</span><span class="">  703: 			# stopped by the time limit may still be running, and would write into
+</span><span class="">  704: 			# files that IPC::Run3 reused for the next run
+</span><span class="">  705: 			eval {
+</span><span class="">  706: 				open(my $out_fh, &#39;+&gt;&#39;, undef) or die &quot;Cannot create a temporary file: $!&quot;;
+</span><span class="">  707: 				open(my $err_fh, &#39;+&gt;&#39;, undef) or die &quot;Cannot create a temporary file: $!&quot;;
+</span><span class="">  708: 				local $SIG{ALRM} = sub { die &#39;TIMEOUT&#39; };
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  709: 				alarm $timeout;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  710: 				IPC::Run3::run3(\@cmd, \undef, $out_fh, $err_fh);
+</span><span class="">  711: 				alarm 0;
+</span><span class="">  712: 				($stdout, $stderr) = map { seek($_, 0, 0); local $/; scalar &lt;$_&gt; } $out_fh, $err_fh;
+</span><span class="">  713: 			};
+</span><span class="">  714: 			if ($@) {
+</span><span class="">  715: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
+</span><span class="">  716: 				next FLAG;
+</span><span class="">  717: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  718: 			$ok = ($stdout ne &#39;&#39; || $stderr ne &#39;&#39;);
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  719: 		}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  720: 
+</span><span class="">  721: 		# Fallback to shell qx{} if IPC::Run3 not available or produced no output
+</span><span class="">  722: 		if (!$ok) {
+</span><span class="">  723: 			my $shell_cmd;
+</span><span class="">  724: 			if ($is_win &amp;&amp; $is_bat) {
+</span><span class="">  725: 				# Use cmd.exe /c &quot;prog [flag]&quot; and capture stderr
+</span><span class="">  726: 				my $path_part = ($path =~ /\s/) ? qq{&quot;$path&quot;} : $path;
+</span><span class="">  727: 				my $inner = $path_part;
+</span><span class="">  728: 				$inner .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 				$shell_cmd = qq{cmd.exe /c &quot;$inner&quot; 2&gt;&amp;1};
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  730: 			}
-</span><span class="">  731: 			else {
-</span><span class="">  732: 				# Unix: single-quote the path; if flag present pass it unquoted (shell will split)
-</span><span class="">  733: 				my $escaped = $path;
-</span><span class="">  734: 				$escaped =~ s/&#39;/&#39;\\&#39;&#39;/g;
-</span><span class="">  735: 				if (defined $flag &amp;&amp; length $flag) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  736: 					# If flag contains spaces, shell will treat it as one word if quoted; use simple approach
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  737: 					my $f = $flag;
-</span><span class="">  738: 					$f =~ s/&#39;/&#39;\\&#39;&#39;/g;
-</span><span class="">  739: 					$shell_cmd = qq{&#39;$escaped&#39; &#39;$f&#39; 2&gt;&amp;1};
-</span><span class="">  740: 				} else {
-</span><span class="">  741: 					$shell_cmd = qq{&#39;$escaped&#39; 2&gt;&amp;1};
-</span><span class="">  742: 				}
-</span><span class="">  743: 			}
-</span><span class="">  744: 
-</span><span class="">  745: 			eval {
-</span><span class="">  746: 				local $SIG{ALRM} = sub { die &#39;TIMEOUT&#39; };
-</span><span class="">  747: 				alarm $timeout;
-</span><span class="">  748: 				$stdout = qx{$shell_cmd};
-</span><span class="">  749: 				alarm 0;
-</span><span class="">  750: 			};
-</span><span class="">  751: 			next FLAG if $@;
-</span><span class="">  752: 			$ok = ($stdout ne &#39;&#39;);
-</span><span class="">  753: 		}
-</span><span class="">  754: 
-</span><span class="">  755: 		next FLAG unless $ok;
-</span><span class="">  756: 
-</span><span class="">  757: 		# Merge outputs (IPC::Run3 already gave us stderr separately)
-</span><span class="">  758: 		my $output = $stdout . $stderr;
-</span><span class="">  759: 
-</span><span class="">  760: 		# Normalize newlines on Windows
-</span><span class="">  761: 		$output =~ s/\r\n/\n/g if $is_win;
+</span><span class="">  731: 			elsif ($is_win) {
+</span><span class="">  732: 				# Non-bat on Windows &acirc;&#128;&#148; quote path and append flag
+</span><span class="">  733: 				my $flagpart = defined $flag &amp;&amp; length $flag ? &quot; $flag&quot; : &#39;&#39;;
+</span><span class="">  734: 				$shell_cmd = qq{&quot;$path&quot;$flagpart 2&gt;&amp;1};
+</span><span class="">  735: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  736: 			else {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  737: 				# Unix: single-quote the path; if flag present pass it unquoted (shell will split)
+</span><span class="">  738: 				my $escaped = $path;
+</span><span class="">  739: 				$escaped =~ s/&#39;/&#39;\\&#39;&#39;/g;
+</span><span class="">  740: 				if (defined $flag &amp;&amp; length $flag) {
+</span><span class="">  741: 					# If flag contains spaces, shell will treat it as one word if quoted; use simple approach
+</span><span class="">  742: 					my $f = $flag;
+</span><span class="">  743: 					$f =~ s/&#39;/&#39;\\&#39;&#39;/g;
+</span><span class="">  744: 					$shell_cmd = qq{&#39;$escaped&#39; &#39;$f&#39; 2&gt;&amp;1};
+</span><span class="">  745: 				} else {
+</span><span class="">  746: 					$shell_cmd = qq{&#39;$escaped&#39; 2&gt;&amp;1};
+</span><span class="">  747: 				}
+</span><span class="">  748: 			}
+</span><span class="">  749: 
+</span><span class="">  750: 			eval {
+</span><span class="">  751: 				local $SIG{ALRM} = sub { die &#39;TIMEOUT&#39; };
+</span><span class="">  752: 				alarm $timeout;
+</span><span class="">  753: 				$stdout = qx{$shell_cmd};
+</span><span class="">  754: 				alarm 0;
+</span><span class="">  755: 			};
+</span><span class="">  756: 			if ($@) {
+</span><span class="">  757: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
+</span><span class="">  758: 				next FLAG;
+</span><span class="">  759: 			}
+</span><span class="">  760: 			$ok = ($stdout ne &#39;&#39;);
+</span><span class="">  761: 		}
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  762: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  763: 		# Cache and return
-</span><span class="">  764: 		$VERSION_CACHE{$cache_key} = $output;
-</span><span class="">  765: 		return $output;
-</span><span class="">  766: 	}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  763: 		next FLAG unless $ok;
+</span><span class="">  764: 
+</span><span class="">  765: 		# Merge outputs (IPC::Run3 already gave us stderr separately)
+</span><span class="">  766: 		my $output = $stdout . $stderr;
 </span><span class="">  767: 
-</span><span class="">  768: 	# Nothing worked &acirc;&#128;&#148; cache failure
-</span><span class="">  769: 	$VERSION_CACHE{$cache_key} = undef;
-</span><span class="">  770: 	return undef;
-</span><span class="">  771: }
-</span><span class="">  772: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  773: # Extract the first version-like token from output
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  774: sub _extract_version {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">775 → 781 → 786</span></span>  775: 	my $output = $_[0];
-</span><span class="">  776: 
-</span><span class="">  777: 	return undef unless defined $output;
-</span><span class="">  778: 
-</span><span class="">  779: 	# Look for version near the word &quot;version&quot;
-</span><span class="">  780: 	# Handles: &quot;ffmpeg version 4.2.7&quot;, &quot;Version: 2.1.0&quot;, &quot;ImageMagick 7.1.0-4&quot;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  781: 	if ($output =~ /version[:\s]+v?(\d+(?:\.\d+)+)/i) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  782: 		return $1;
-</span><span class="">  783: 	}
-</span><span class="">  784: 
-</span><span class="">  785: 	# Look at first line (common pattern)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">786 → 788 → 793</span></span>  786: 	my ($first_line) = split /\n/, $output;
-</span><span class="">  787: 	# A leading &quot;v&quot; (as in &quot;v18.0.0&quot;) is allowed, else the first number is lost
-</span><span class="">  788: 	if ($first_line =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
-</span><span class="">  789: 		return $1;
-</span><span class="">  790: 	}
-</span><span class="">  791: 
-</span><span class="">  792: 	# Any dotted version number
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">793 → 793 → 798</span></span>  793: 	if ($output =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
-</span><span class="">  794: 		return $1;
-</span><span class="">  795: 	}
+</span><span class="">  768: 		# Normalize newlines on Windows
+</span><span class="">  769: 		$output =~ s/\r\n/\n/g if $is_win;
+</span><span class="">  770: 
+</span><span class="">  771: 		# Cache and return
+</span><span class="">  772: 		$VERSION_CACHE{$cache_key} = $output;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  773: 		return $output;
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  774: 	}
+</span><span class="">  775: 
+</span><span class="">  776: 	# Nothing worked &acirc;&#128;&#148; cache failure. A run that was stopped by the time limit
+</span><span class="">  777: 	# is not cached, as a later check may allow it longer
+</span><span class="">  778: 	$VERSION_CACHE{$cache_key} = undef unless $timed_out;
+</span><span class="">  779: 	return undef;
+</span><span class="">  780: }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  781: 
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  782: # The version to show in verbose output: the one that the check found, which
+</span><span class="">  783: # may come from an extractor. A program with no constraint has not been run yet
+</span><span class="">  784: sub _reported_version {
+</span><span class="">  785: 	my ($r) = @_;
+</span><span class="">  786: 
+</span><span class="">  787: 	return $r-&gt;{version} if exists $r-&gt;{version};
+</span><span class="">  788: 	return _extract_version(_capture_version_output($r-&gt;{path}, $r-&gt;{version_flag}));
+</span><span class="">  789: }
+</span><span class="">  790: 
+</span><span class="">  791: # Extract the first version-like token from output
+</span><span class="">  792: sub _extract_version {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">793 → 799 → 804</span></span>  793: 	my $output = $_[0];
+</span><span class="">  794: 
+</span><span class="">  795: 	return undef unless defined $output;
 </span><span class="">  796: 
-</span><span class="">  797: 	# Single number near &quot;version&quot;
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">798 → 798 → 803</span></span>  798: 	if ($output =~ /version[:\s]+v?(\d+)\b/i) {
-</span><span class="">  799: 		return $1;
-</span><span class="">  800: 	}
-</span><span class="">  801: 
-</span><span class="">  802: 	# Just a standalone number (least reliable)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">803 → 803 → 807</span></span>  803: 	if ($output =~ /\b[vV]?(\d+)\b/) {
-</span><span class="">  804: 		return $1;
-</span><span class="">  805: 	}
-</span><span class="">  806: 
-</span><span class="">  807: 	return undef;
-</span><span class="">  808: }
+</span><span class="">  797: 	# Look for version near the word &quot;version&quot;
+</span><span class="">  798: 	# Handles: &quot;ffmpeg version 4.2.7&quot;, &quot;Version: 2.1.0&quot;, &quot;ImageMagick 7.1.0-4&quot;
+</span><span class="">  799: 	if ($output =~ /version[:\s]+v?(\d+(?:\.\d+)+)/i) {
+</span><span class="">  800: 		return $1;
+</span><span class="">  801: 	}
+</span><span class="">  802: 
+</span><span class="">  803: 	# Look at first line (common pattern)
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">804 → 806 → 811</span></span>  804: 	my ($first_line) = split /\n/, $output;
+</span><span class="">  805: 	# A leading &quot;v&quot; (as in &quot;v18.0.0&quot;) is allowed, else the first number is lost
+</span><span class="">  806: 	if ($first_line =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
+</span><span class="">  807: 		return $1;
+</span><span class="">  808: 	}
 </span><span class="">  809: 
-</span><span class="">  810: # Compare two versions given an operator
-</span><span class="">  811: sub _version_satisfies {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">812 → 832 → 837</span></span>  812: 	my ($found, $op, $required) = @_;
-</span><span class="">  813: 
-</span><span class="">  814: 	return 0 unless defined $found;
-</span><span class="">  815: 
-</span><span class="">  816: 	# Normalize version strings to have same number of components
-</span><span class="">  817: 	my @found_parts = split /\./, $found;
-</span><span class="">  818: 	my @req_parts = split /\./, $required;
+</span><span class="">  810: 	# Any dotted version number
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">811 → 811 → 816</span></span>  811: 	if ($output =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
+</span><span class="">  812: 		return $1;
+</span><span class="">  813: 	}
+</span><span class="">  814: 
+</span><span class="">  815: 	# Single number near &quot;version&quot;
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">816 → 816 → 821</span></span>  816: 	if ($output =~ /version[:\s]+v?(\d+)\b/i) {
+</span><span class="">  817: 		return $1;
+</span><span class="">  818: 	}
 </span><span class="">  819: 
-</span><span class="">  820: 	# Pad to same length, and to at least three parts: version.pm treats
-</span><span class="">  821: 	# a two-part string as a decimal, so that 1.10 would be less than 1.9
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  822: 	my $max_len = @found_parts &gt; @req_parts ? @found_parts : @req_parts;
+</span><span class="">  820: 	# Just a standalone number (least reliable)
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">821 → 821 → 825</span></span>  821: 	if ($output =~ /\b[vV]?(\d+)\b/) {
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  822: 		return $1;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_822_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  823: 	$max_len = 3 if $max_len &lt; 3;
-</span><span class="">  824: 	push @found_parts, (0) x ($max_len - @found_parts);
-</span><span class="">  825: 	push @req_parts, (0) x ($max_len - @req_parts);
-</span><span class="">  826: 
-</span><span class="">  827: 	my $found_normalized = join(&#39;.&#39;, @found_parts);
-</span><span class="">  828: 	my $req_normalized = join(&#39;.&#39;, @req_parts);
-</span><span class="">  829: 
-</span><span class="">  830: 	# Parse with version.pm
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  831: 	my $vf = eval { version-&gt;parse($found_normalized) };
+<span class="">  823: 	}
+</span><span class="">  824: 
+</span><span class="">  825: 	return undef;
+</span><span class="">  826: }
+</span><span class="">  827: 
+</span><span class="">  828: # Compare two versions given an operator
+</span><span class="">  829: sub _version_satisfies {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">830 → 850 → 855</span></span>  830: 	my ($found, $op, $required) = @_;
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  831: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_831_2: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  832: 	if ($@) {
-</span><span class="">  833: 		warn &quot;Failed to parse found version &#39;$found&#39;: $@&quot;;
-</span><span class="">  834: 		return 0;
-</span><span class="">  835: 	}
-</span><span class="">  836: 
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">837 → 838 → 844</span></span>  837: 	my $vr = eval { version-&gt;parse($req_normalized) };
+<span class="">  832: 	return 0 unless defined $found;
+</span><span class="">  833: 
+</span><span class="">  834: 	# Normalize version strings to have same number of components
+</span><span class="">  835: 	my @found_parts = split /\./, $found;
+</span><span class="">  836: 	my @req_parts = split /\./, $required;
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch.">  837: 
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
 				<li><b>COND_INV_837_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class="">  838: 	if ($@) {
-</span><span class="">  839: 		warn &quot;Failed to parse required version &#39;$required&#39;: $@&quot;;
-</span><span class="">  840: 		return 0;
-</span><span class="">  841: 	}
-</span><span class="">  842: 
-</span><span class="">  843: 	# Return explicit 1 or 0
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">844 → 845 → 853</span></span>  844: 	my $result;
-</span><span class="">  845: 	if ($op eq &#39;&gt;=&#39;) { $result = $vf &gt;= $vr }
-</span><span class="">  846: 	elsif ($op eq &#39;&gt;&#39;)  { $result = $vf &gt;  $vr }
-</span><span class="">  847: 	elsif ($op eq &#39;&lt;=&#39;) { $result = $vf &lt;= $vr }
-</span><span class="">  848: 	elsif ($op eq &#39;&lt;&#39;)  { $result = $vf &lt;  $vr }
-</span><span class="">  849: 	elsif ($op eq &#39;==&#39;) { $result = $vf == $vr }
-</span><span class="">  850: 	elsif ($op eq &#39;!=&#39;) { $result = $vf != $vr }
-</span><span class="">  851: 	else { $result = $vf == $vr }
-</span><span class="">  852: 
-</span><span class="">  853: 	return $result ? 1 : 0;
-</span><span class="">  854: }
-</span><span class="">  855: 
-</span><span class="">  856: # Parse a constraint like &quot;&gt;=1.2.3&quot; into (op, ver)
-</span><span class="">  857: sub _parse_constraint {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">858 → 862 → 866</span></span>  858: 	my $spec = $_[0];
-</span><span class="">  859: 
-</span><span class="">  860: 	return unless defined $spec;
-</span><span class="">  861: 
-</span><span class="">  862: 	if ($spec =~ /^\s*(&gt;=|&lt;=|==|!=|&gt;|&lt;)\s*([0-9][\w\.\-]*)\s*$/) {
-</span><span class="">  863: 		return ($1, $2);
-</span><span class="">  864: 	}
-</span><span class="">  865: 	# allow bare version (implies ==)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot-uncovered">●</span><span class="lcsaj-tip-text">[NOT COVERED] 866 → 866 → 872</span></span>  866: 	if ($spec =~ /^\s*(\d+(?:\.\d+)*)\s*$/) {
-</span><span class="">  867: 		return (&#39;==&#39;, $1);
-</span><span class="">  868: 	}
-</span><span class="">  869: 
-</span><span class="">  870: 	# If we get here, it&#39;s invalid
-</span><span class="">  871: 	# Return empty list, but caller should provide an helpful error
-</span><span class="">  872: 	return;
+<span class="">  838: 	# Pad to same length, and to at least three parts: version.pm treats
+</span><span class="">  839: 	# a two-part string as a decimal, so that 1.10 would be less than 1.9
+</span><span class="">  840: 	my $max_len = @found_parts &gt; @req_parts ? @found_parts : @req_parts;
+</span><span class="">  841: 	$max_len = 3 if $max_len &lt; 3;
+</span><span class="">  842: 	push @found_parts, (0) x ($max_len - @found_parts);
+</span><span class="">  843: 	push @req_parts, (0) x ($max_len - @req_parts);
+</span><span class="">  844: 
+</span><span class="">  845: 	my $found_normalized = join(&#39;.&#39;, @found_parts);
+</span><span class="">  846: 	my $req_normalized = join(&#39;.&#39;, @req_parts);
+</span><span class="">  847: 
+</span><span class="">  848: 	# Parse with version.pm
+</span><span class="">  849: 	my $vf = eval { version-&gt;parse($found_normalized) };
+</span><span class="">  850: 	if ($@) {
+</span><span class="">  851: 		warn &quot;Failed to parse found version &#39;$found&#39;: $@&quot;;
+</span><span class="">  852: 		return 0;
+</span><span class="">  853: 	}
+</span><span class="">  854: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">855 → 856 → 862</span></span>  855: 	my $vr = eval { version-&gt;parse($req_normalized) };
+</span><span class="">  856: 	if ($@) {
+</span><span class="">  857: 		warn &quot;Failed to parse required version &#39;$required&#39;: $@&quot;;
+</span><span class="">  858: 		return 0;
+</span><span class="">  859: 	}
+</span><span class="">  860: 
+</span><span class="">  861: 	# Return explicit 1 or 0
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">862 → 863 → 872</span></span>  862: 	my $result;
+</span><span class="">  863: 	if ($op eq &#39;&gt;=&#39;) { $result = $vf &gt;= $vr }
+</span><span class="">  864: 	elsif ($op eq &#39;&gt;&#39;)  { $result = $vf &gt;  $vr }
+</span><span class="">  865: 	elsif ($op eq &#39;&lt;=&#39;) { $result = $vf &lt;= $vr }
+</span><span class="">  866: 	elsif ($op eq &#39;&lt;&#39;)  { $result = $vf &lt;  $vr }
+</span><span class="">  867: 	elsif ($op eq &#39;==&#39;) { $result = $vf == $vr }
+</span><span class="">  868: 	elsif ($op eq &#39;!=&#39;) { $result = $vf != $vr }
+</span><span class="">  869: 	# Unreachable: _parse_constraint only returns the six operators above
+</span><span class="">  870: 	# else { $result = $vf == $vr }
+</span><span class="">  871: 
+</span><span class="">  872: 	return $result ? 1 : 0;
 </span><span class="">  873: }
 </span><span class="">  874: 
-</span><span class="">  875: # Core check routine. Accepts a list of program =&gt; maybe_constraint pairs,
-</span><span class="">  876: # or simple program names in the list form.
-</span><span class="">  877: sub _check_requirements {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">878 → 885 → 928</span></span>  878: 	my (@args) = @_;
-</span><span class="">  879: 
-</span><span class="">  880: 	# Normalize into array of hashrefs: { name =&gt; ..., constraint =&gt; undef or &#39;&gt;=1&#39; or {version =&gt; ...} }
-</span><span class="">  881: 	my @reqs;
-</span><span class="">  882: 	my $i = 0;
-</span><span class="">  883: 
-</span><span class="">  884: 	my @missing;
-</span><span class="">  885: 	while ($i &lt; @args) {
-</span><span class="">  886: 		my $name = $args[$i];
-</span><span class="">  887: 
-</span><span class="">  888: 		# Validate program name
-</span><span class="">  889: 		unless (defined $name) {
-</span><span class="">  890: 			push @missing, &quot;Undefined program name at position $i, skipping&quot;;
-</span><span class="">  891: 			$i++;
-</span><span class="">  892: 			next;
-</span><span class="">  893: 		}
-</span><span class="">  894: 
-</span><span class="">  895: 		if (ref $name) {
-</span><span class="">  896: 			push @missing, &quot;Program name at position $i cannot be a reference, skipping&quot;;
-</span><span class="">  897: 			$i++;
-</span><span class="">  898: 			next;
-</span><span class="">  899: 		}
-</span><span class="">  900: 
-</span><span class="">  901: 		$i++;
+</span><span class="">  875: # Parse a constraint like &quot;&gt;=1.2.3&quot; into (op, ver)
+</span><span class="">  876: sub _parse_constraint {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">877 → 881 → 885</span></span>  877: 	my $spec = $_[0];
+</span><span class="">  878: 
+</span><span class="">  879: 	return unless defined $spec;
+</span><span class="">  880: 
+</span><span class="">  881: 	if ($spec =~ /^\s*(&gt;=|&lt;=|==|!=|=|&gt;|&lt;)\s*([0-9][\w\.\-]*)\s*$/) {
+</span><span class="">  882: 		return ($1 eq &#39;=&#39; ? &#39;==&#39; : $1, $2);
+</span><span class="">  883: 	}
+</span><span class="">  884: 	# allow bare version (implies ==)
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">885 → 885 → 891</span></span>  885: 	if ($spec =~ /^\s*(\d+(?:\.\d+)*)\s*$/) {
+</span><span class="">  886: 		return (&#39;==&#39;, $1);
+</span><span class="">  887: 	}
+</span><span class="">  888: 
+</span><span class="">  889: 	# If we get here, it&#39;s invalid
+</span><span class="">  890: 	# Return empty list, but caller should provide an helpful error
+</span><span class="">  891: 	return;
+</span><span class="">  892: }
+</span><span class="">  893: 
+</span><span class="">  894: # Core check routine. Accepts a list of program =&gt; maybe_constraint pairs,
+</span><span class="">  895: # or simple program names in the list form.
+</span><span class="">  896: sub _check_requirements {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">897 → 904 → 947</span></span>  897: 	my (@args) = @_;
+</span><span class="">  898: 
+</span><span class="">  899: 	# Normalize into array of hashrefs: { name =&gt; ..., constraint =&gt; undef or &#39;&gt;=1&#39; or {version =&gt; ...} }
+</span><span class="">  900: 	my @reqs;
+</span><span class="">  901: 	my $i = 0;
 </span><span class="">  902: 
-</span><span class="">  903: 		# Check if next argument is a constraint
-</span><span class="">  904: 		my $constraint = undef;
-</span><span class="">  905: 		if ($i &lt; @args) {
-</span><span class="">  906: 			my $next = $args[$i];
-</span><span class="">  907: 
-</span><span class="">  908: 			if (defined $next) {
-</span><span class="">  909: 				# String constraint: &gt;=1.2.3, &gt;1.0, or bare version 1.2.3
-</span><span class="">  910: 				if (!ref($next)) {
-</span><span class="">  911: 					if ($next =~ /^(?:&gt;=|&lt;=|==|!=|&gt;|&lt;)/ || $next =~ /^\d+(?:\.\d+)*$/) {
-</span><span class="">  912: 						$constraint = $next;
-</span><span class="">  913: 						$i++;
-</span><span class="">  914: 					}
-</span><span class="">  915: 					# Otherwise it&#39;s probably the next program name, don&#39;t consume it
-</span><span class="">  916: 				} elsif (ref($next) eq &#39;HASH&#39;) {
-</span><span class="">  917: 					# Hashref constraint: { version =&gt; qr/.../ } or similar
-</span><span class="">  918: 					$constraint = $next;
-</span><span class="">  919: 					$i++;
-</span><span class="">  920: 				}
-</span><span class="">  921: 				# Other refs (ARRAY, CODE, etc.) - treat as next program name, don&#39;t consume
-</span><span class="">  922: 			}
-</span><span class="">  923: 		}
-</span><span class="">  924: 
-</span><span class="">  925: 		push @reqs, { name =&gt; $name, constraint =&gt; $constraint };
-</span><span class="">  926: 	}
-</span><span class="">  927: 
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">928 → 931 → 1086</span></span>  928: 	my @bad_version;
-</span><span class="">  929: 	my @checked;
-</span><span class="">  930: 
-</span><span class="">  931: 	for my $r (@reqs) {
-</span><span class="">  932: 		my $name = $r-&gt;{name};
-</span><span class="">  933: 		my $want = $r-&gt;{constraint};
-</span><span class="">  934: 
-</span><span class="">  935: 		my $path = $name;
-</span><span class="">  936: 		if ($name !~ m{^/} &amp;&amp; $name !~ m{^[A-Za-z]:[\\/]}) {
-</span><span class="">  937: 			# Not an absolute path, search in PATH
-</span><span class="">  938: 			$path = which($name);
-</span><span class="">  939: 			unless ($path) {
-</span><span class="">  940: 				push @missing, $name;
-</span><span class="">  941: 				next;
-</span><span class="">  942: 			}
-</span><span class="">  943: 		}
-</span><span class="">  944: 
-</span><span class="">  945: 		# Verify it&#39;s executable
-</span><span class="">  946: 		unless (-x $path) {
-</span><span class="">  947: 			push @bad_version, {
-</span><span class="">  948: 				name =&gt; $name,
-</span><span class="">  949: 				reason =&gt; &quot;found at $path but not executable&quot;
-</span><span class="">  950: 			};
-</span><span class="">  951: 			next;
-</span><span class="">  952: 		}
+</span><span class="">  903: 	my @missing;
+</span><span class="">  904: 	while ($i &lt; @args) {
+</span><span class="">  905: 		my $name = $args[$i];
+</span><span class="">  906: 
+</span><span class="">  907: 		# Validate program name
+</span><span class="">  908: 		unless (defined $name) {
+</span><span class="">  909: 			push @missing, &quot;Undefined program name at position $i, skipping&quot;;
+</span><span class="">  910: 			$i++;
+</span><span class="">  911: 			next;
+</span><span class="">  912: 		}
+</span><span class="">  913: 
+</span><span class="">  914: 		if (ref $name) {
+</span><span class="">  915: 			push @missing, &quot;Program name at position $i cannot be a reference, skipping&quot;;
+</span><span class="">  916: 			$i++;
+</span><span class="">  917: 			next;
+</span><span class="">  918: 		}
+</span><span class="">  919: 
+</span><span class="">  920: 		$i++;
+</span><span class="">  921: 
+</span><span class="">  922: 		# Check if next argument is a constraint
+</span><span class="">  923: 		my $constraint = undef;
+</span><span class="">  924: 		if ($i &lt; @args) {
+</span><span class="">  925: 			my $next = $args[$i];
+</span><span class="">  926: 
+</span><span class="">  927: 			if (defined $next) {
+</span><span class="">  928: 				# String constraint: &gt;=1.2.3, &gt;1.0, or bare version 1.2.3
+</span><span class="">  929: 				if (!ref($next)) {
+</span><span class="">  930: 					if ($next =~ /^(?:&gt;=|&lt;=|==|!=|=|&gt;|&lt;)/ || $next =~ /^\d+(?:\.\d+)*$/) {
+</span><span class="">  931: 						$constraint = $next;
+</span><span class="">  932: 						$i++;
+</span><span class="">  933: 					}
+</span><span class="">  934: 					# Otherwise it&#39;s probably the next program name, don&#39;t consume it
+</span><span class="">  935: 				} elsif (ref($next) eq &#39;HASH&#39;) {
+</span><span class="">  936: 					# Hashref constraint: { version =&gt; qr/.../ } or similar
+</span><span class="">  937: 					$constraint = $next;
+</span><span class="">  938: 					$i++;
+</span><span class="">  939: 				}
+</span><span class="">  940: 				# Other refs (ARRAY, CODE, etc.) - treat as next program name, don&#39;t consume
+</span><span class="">  941: 			}
+</span><span class="">  942: 		}
+</span><span class="">  943: 
+</span><span class="">  944: 		push @reqs, { name =&gt; $name, constraint =&gt; $constraint };
+</span><span class="">  945: 	}
+</span><span class="">  946: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">947 → 950 → 1111</span></span>  947: 	my @bad_version;
+</span><span class="">  948: 	my @checked;
+</span><span class="">  949: 
+</span><span class="">  950: 	for my $r (@reqs) {
+</span><span class="">  951: 		my $name = $r-&gt;{name};
+</span><span class="">  952: 		my $want = $r-&gt;{constraint};
 </span><span class="">  953: 
-</span><span class="">  954: 		# No version constraint - just check if it exists
-</span><span class="">  955: 		if (!defined $want) {
-</span><span class="">  956: 			push @checked, { name =&gt; $name, path =&gt; $path, constraint =&gt; undef, version_flag =&gt; undef };
-</span><span class="">  957: 			next;
-</span><span class="">  958: 		}
-</span><span class="">  959: 
-</span><span class="">  960: 		# Extract custom version flags if provided
-</span><span class="">  961: 		my $version_flag = undef;
-</span><span class="">  962: 
-</span><span class="">  963: 		# Handle hashref constraints
-</span><span class="">  964: 		if (ref($want) eq &#39;HASH&#39;) {
-</span><span class="">  965: 			# Currently support { version =&gt; ... } and { version_flag =&gt; ... }
-</span><span class="">  966: 
-</span><span class="">  967: 			# Extract version_flag if present
-</span><span class="">  968: 			$version_flag = $want-&gt;{version_flag} if exists $want-&gt;{version_flag};
-</span><span class="">  969: 
-</span><span class="">  970: 			# The empty string is a valid flag, meaning &quot;run with no flag&quot;
-</span><span class="">  971: 			if(defined $version_flag) {
-</span><span class="">  972: 				$r-&gt;{version_flag} = $version_flag;
-</span><span class="">  973: 			}
-</span><span class="">  974: 
-</span><span class="">  975: 			if(exists($want-&gt;{&#39;timeout&#39;})) {
-</span><span class="">  976: 				$TIMEOUT = $want-&gt;{&#39;timeout&#39;};
-</span><span class="">  977: 			}
+</span><span class="">  954: 		my $path = $name;
+</span><span class="">  955: 		if ($name !~ m{^/} &amp;&amp; $name !~ m{^[A-Za-z]:[\\/]}) {
+</span><span class="">  956: 			# Not an absolute path, search in PATH
+</span><span class="">  957: 			$path = which($name);
+</span><span class="">  958: 			unless ($path) {
+</span><span class="">  959: 				push @missing, $name;
+</span><span class="">  960: 				next;
+</span><span class="">  961: 			}
+</span><span class="">  962: 		}
+</span><span class="">  963: 
+</span><span class="">  964: 		# Verify it&#39;s executable. A folder has the execute bit but is not a program
+</span><span class="">  965: 		unless (-f $path &amp;&amp; -x _) {
+</span><span class="">  966: 			push @bad_version, {
+</span><span class="">  967: 				name =&gt; $name,
+</span><span class="">  968: 				reason =&gt; &quot;found at $path but not executable&quot;
+</span><span class="">  969: 			};
+</span><span class="">  970: 			next;
+</span><span class="">  971: 		}
+</span><span class="">  972: 
+</span><span class="">  973: 		# No version constraint - just check if it exists
+</span><span class="">  974: 		if (!defined $want) {
+</span><span class="">  975: 			push @checked, { name =&gt; $name, path =&gt; $path, constraint =&gt; undef, version_flag =&gt; undef };
+</span><span class="">  976: 			next;
+</span><span class="">  977: 		}
 </span><span class="">  978: 
-</span><span class="">  979: 			if (exists $want-&gt;{version}) {
-</span><span class="">  980: 				my $version_spec = $want-&gt;{version};
-</span><span class="">  981: 				my $found;
-</span><span class="">  982: 				if (exists $want-&gt;{extractor}) {
-</span><span class="">  983: 					my $extractor = $want-&gt;{extractor};
-</span><span class="">  984: 					if (ref($extractor) eq &#39;CODE&#39;) {
-</span><span class="">  985: 						my $out = _capture_version_output($path, $version_flag);
-</span><span class="">  986: 						$found = $extractor-&gt;($out);
-</span><span class="">  987: 					}
-</span><span class="">  988: 				} else {
-</span><span class="">  989: 					my $out = _capture_version_output($path, $version_flag);
-</span><span class="">  990: 					$found = _extract_version($out);
-</span><span class="">  991: 				}
-</span><span class="">  992: 
-</span><span class="">  993: 				unless (defined $found) {
-</span><span class="">  994: 					push @bad_version, {
-</span><span class="">  995: 						name =&gt; $name,
-</span><span class="">  996: 						reason =&gt; &#39;no version detected for hashref constraint&#39;
-</span><span class="">  997: 					};
-</span><span class="">  998: 					next;
-</span><span class="">  999: 				}
-</span><span class=""> 1000: 
-</span><span class=""> 1001: 				# Regex constraint
-</span><span class=""> 1002: 				if (ref($version_spec) eq &#39;Regexp&#39;) {
-</span><span class=""> 1003: 					unless ($found =~ $version_spec) {
-</span><span class=""> 1004: 						push @bad_version, {
-</span><span class=""> 1005: 							name =&gt; $name,
-</span><span class=""> 1006: 							reason =&gt; &quot;found version $found but doesn&#39;t match pattern $version_spec&quot;
-</span><span class=""> 1007: 						};
-</span><span class=""> 1008: 						next;
-</span><span class=""> 1009: 					}
-</span><span class=""> 1010: 				} elsif (!ref($version_spec)) {
-</span><span class=""> 1011: 					# String constraint within hashref (treat like normal string constraint)
-</span><span class=""> 1012: 					my ($op, $ver) = _parse_constraint($version_spec);
-</span><span class=""> 1013: 					unless (defined $op) {
-</span><span class=""> 1014: 						push @bad_version, {
-</span><span class=""> 1015: 							name =&gt; $name,
-</span><span class=""> 1016: 							reason =&gt; &quot;invalid constraint in hashref &#39;$version_spec&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
-</span><span class=""> 1017: 						};
-</span><span class=""> 1018: 						next;
-</span><span class=""> 1019: 					}
-</span><span class=""> 1020: 					unless (_version_satisfies($found, $op, $ver)) {
-</span><span class=""> 1021: 						push @bad_version, {
-</span><span class=""> 1022: 							name =&gt; $name,
-</span><span class=""> 1023: 							reason =&gt; &quot;found $found but need $op$ver&quot;
-</span><span class=""> 1024: 						};
-</span><span class=""> 1025: 						next;
-</span><span class=""> 1026: 					}
-</span><span class=""> 1027: 				} else {
-</span><span class=""> 1028: 					# Unsupported type in hashref
-</span><span class=""> 1029: 					push @bad_version, {
-</span><span class=""> 1030: 						name =&gt; $name,
-</span><span class=""> 1031: 						reason =&gt; &quot;unsupported version spec type in hashref: &quot; . ref($version_spec)
-</span><span class=""> 1032: 					};
-</span><span class=""> 1033: 					next;
-</span><span class=""> 1034: 				}
-</span><span class=""> 1035: 			} else {
-</span><span class=""> 1036: 				# Hashref without &#39;version&#39; key
-</span><span class=""> 1037: 				push @bad_version, {
-</span><span class=""> 1038: 					name =&gt; $name,
-</span><span class=""> 1039: 					reason =&gt; &quot;hashref constraint must contain &#39;version&#39; key&quot;
-</span><span class=""> 1040: 				};
-</span><span class=""> 1041: 				next;
-</span><span class=""> 1042: 			}
-</span><span class=""> 1043: 		} elsif (!ref($want)) {
-</span><span class=""> 1044: 			# Handle string constraints
-</span><span class=""> 1045: 			my ($op, $ver) = _parse_constraint($want);
-</span><span class=""> 1046: 			unless (defined $op) {
-</span><span class=""> 1047: 				push @bad_version, {
-</span><span class=""> 1048: 					name =&gt; $name,
-</span><span class=""> 1049: 					reason =&gt; &quot;invalid constraint &#39;$want&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
-</span><span class=""> 1050: 				};
-</span><span class=""> 1051: 				next;
-</span><span class=""> 1052: 			}
-</span><span class=""> 1053: 
-</span><span class=""> 1054: 			my $out = _capture_version_output($path);
-</span><span class=""> 1055: 			my $found = _extract_version($out);
-</span><span class=""> 1056: 
-</span><span class=""> 1057: 			unless (defined $found) {
+</span><span class="">  979: 		# Extract custom version flags if provided
+</span><span class="">  980: 		my $version_flag = undef;
+</span><span class="">  981: 
+</span><span class="">  982: 		# Handle hashref constraints
+</span><span class="">  983: 		if (ref($want) eq &#39;HASH&#39;) {
+</span><span class="">  984: 			# Currently support { version =&gt; ... } and { version_flag =&gt; ... }
+</span><span class="">  985: 
+</span><span class="">  986: 			# Extract version_flag if present
+</span><span class="">  987: 			$version_flag = $want-&gt;{version_flag} if exists $want-&gt;{version_flag};
+</span><span class="">  988: 
+</span><span class="">  989: 			# The empty string is a valid flag, meaning &quot;run with no flag&quot;
+</span><span class="">  990: 			if(defined $version_flag) {
+</span><span class="">  991: 				$r-&gt;{version_flag} = $version_flag;
+</span><span class="">  992: 			}
+</span><span class="">  993: 
+</span><span class="">  994: 			# A timeout applies to this check only: &quot;local&quot; restores the
+</span><span class="">  995: 			# previous value when this block is left
+</span><span class="">  996: 			local $TIMEOUT = exists($want-&gt;{&#39;timeout&#39;}) ? $want-&gt;{&#39;timeout&#39;} : $TIMEOUT;
+</span><span class="">  997: 
+</span><span class="">  998: 			if (exists $want-&gt;{version}) {
+</span><span class="">  999: 				my $version_spec = $want-&gt;{version};
+</span><span class=""> 1000: 				my $found;
+</span><span class=""> 1001: 				if (exists $want-&gt;{extractor}) {
+</span><span class=""> 1002: 					my $extractor = $want-&gt;{extractor};
+</span><span class=""> 1003: 					if (ref($extractor) eq &#39;CODE&#39;) {
+</span><span class=""> 1004: 						my $out = _capture_version_output($path, $version_flag);
+</span><span class=""> 1005: 						$found = $extractor-&gt;($out);
+</span><span class=""> 1006: 					}
+</span><span class=""> 1007: 				} else {
+</span><span class=""> 1008: 					my $out = _capture_version_output($path, $version_flag);
+</span><span class=""> 1009: 					$found = _extract_version($out);
+</span><span class=""> 1010: 				}
+</span><span class=""> 1011: 
+</span><span class=""> 1012: 				unless (defined $found) {
+</span><span class=""> 1013: 					push @bad_version, {
+</span><span class=""> 1014: 						name =&gt; $name,
+</span><span class=""> 1015: 						reason =&gt; &#39;no version detected for hashref constraint&#39;
+</span><span class=""> 1016: 					};
+</span><span class=""> 1017: 					next;
+</span><span class=""> 1018: 				}
+</span><span class=""> 1019: 
+</span><span class=""> 1020: 				$r-&gt;{version} = $found;
+</span><span class=""> 1021: 
+</span><span class=""> 1022: 				# Regex constraint
+</span><span class=""> 1023: 				if (ref($version_spec) eq &#39;Regexp&#39;) {
+</span><span class=""> 1024: 					unless ($found =~ $version_spec) {
+</span><span class=""> 1025: 						push @bad_version, {
+</span><span class=""> 1026: 							name =&gt; $name,
+</span><span class=""> 1027: 							reason =&gt; &quot;found version $found but doesn&#39;t match pattern $version_spec&quot;
+</span><span class=""> 1028: 						};
+</span><span class=""> 1029: 						next;
+</span><span class=""> 1030: 					}
+</span><span class=""> 1031: 				} elsif (!ref($version_spec)) {
+</span><span class=""> 1032: 					# String constraint within hashref (treat like normal string constraint)
+</span><span class=""> 1033: 					my ($op, $ver) = _parse_constraint($version_spec);
+</span><span class=""> 1034: 					unless (defined $op) {
+</span><span class=""> 1035: 						push @bad_version, {
+</span><span class=""> 1036: 							name =&gt; $name,
+</span><span class=""> 1037: 							reason =&gt; &quot;invalid constraint in hashref &#39;$version_spec&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
+</span><span class=""> 1038: 						};
+</span><span class=""> 1039: 						next;
+</span><span class=""> 1040: 					}
+</span><span class=""> 1041: 					unless (_version_satisfies($found, $op, $ver)) {
+</span><span class=""> 1042: 						push @bad_version, {
+</span><span class=""> 1043: 							name =&gt; $name,
+</span><span class=""> 1044: 							reason =&gt; &quot;found $found but need $op$ver&quot;
+</span><span class=""> 1045: 						};
+</span><span class=""> 1046: 						next;
+</span><span class=""> 1047: 					}
+</span><span class=""> 1048: 				} else {
+</span><span class=""> 1049: 					# Unsupported type in hashref
+</span><span class=""> 1050: 					push @bad_version, {
+</span><span class=""> 1051: 						name =&gt; $name,
+</span><span class=""> 1052: 						reason =&gt; &quot;unsupported version spec type in hashref: &quot; . ref($version_spec)
+</span><span class=""> 1053: 					};
+</span><span class=""> 1054: 					next;
+</span><span class=""> 1055: 				}
+</span><span class=""> 1056: 			} else {
+</span><span class=""> 1057: 				# Hashref without &#39;version&#39; key
 </span><span class=""> 1058: 				push @bad_version, {
 </span><span class=""> 1059: 					name =&gt; $name,
-</span><span class=""> 1060: 					reason =&gt; &#39;no version detected&#39;
-</span><span class=""> 1061: 					};
+</span><span class=""> 1060: 					reason =&gt; &quot;hashref constraint must contain &#39;version&#39; key&quot;
+</span><span class=""> 1061: 				};
 </span><span class=""> 1062: 				next;
 </span><span class=""> 1063: 			}
-</span><span class=""> 1064: 
-</span><span class=""> 1065: 			unless (_version_satisfies($found, $op, $ver)) {
-</span><span class=""> 1066: 				push @bad_version, {
-</span><span class=""> 1067: 					name =&gt; $name,
-</span><span class=""> 1068: 					reason =&gt; &quot;found $found but need $op$ver&quot;
-</span><span class=""> 1069: 				};
-</span><span class=""> 1070: 				next;
-</span><span class=""> 1071: 			}
-</span><span class=""> 1072: 		} else {
-</span><span class=""> 1073: 			# Unsupported constraint type
-</span><span class=""> 1074: 			push @bad_version, {
-</span><span class=""> 1075: 				name =&gt; $name,
-</span><span class=""> 1076: 				reason =&gt; &quot;unsupported constraint type: &quot; . ref($want)
-</span><span class=""> 1077: 			};
-</span><span class=""> 1078: 			next;
-</span><span class=""> 1079: 		}
-</span><span class=""> 1080: 
-</span><span class=""> 1081: 		# If we got here, the program passed all checks
-</span><span class=""> 1082: 		$r-&gt;{path} = $path;
-</span><span class=""> 1083: 		push @checked, $r;
-</span><span class=""> 1084: 	}
-</span><span class=""> 1085: 
-</span><span class=""> 1086: 	return {
-</span><span class=""> 1087: 		missing =&gt; \@missing,
-</span><span class=""> 1088: 		bad_version =&gt; \@bad_version,
-</span><span class=""> 1089: 		checked =&gt; \@checked
-</span><span class=""> 1090: 	};
-</span><span class=""> 1091: }
-</span><span class=""> 1092: 
-</span><span class=""> 1093: =head2 import
-</span><span class=""> 1094: 
-</span><span class=""> 1095: Perl calls this method for you when it reads C&lt;use Test::Which ...&gt;.
-</span><span class=""> 1096: You do not normally call it yourself.
-</span><span class=""> 1097: 
-</span><span class=""> 1098: It does two things. First, it gives your file the C&lt;which_ok&gt; function.
-</span><span class=""> 1099: Second, if the line names any programs, it checks them at once, before the
-</span><span class=""> 1100: rest of your file is compiled. The arguments are the same as for C&lt;which_ok&gt;.
-</span><span class=""> 1101: 
-</span><span class=""> 1102: If a check fails, the whole test file is skipped and the script stops.
-</span><span class=""> 1103: If all checks pass, nothing is counted as a test. It returns nothing useful.
-</span><span class=""> 1104: 
-</span><span class=""> 1105: B&lt;Example:&gt;
-</span><span class=""> 1106: 
-</span><span class=""> 1107:   use Test::Which &#39;git&#39;, &#39;perl&#39; =&gt; &#39;&gt;=5.10.0&#39;;
-</span><span class=""> 1108: 
-</span><span class=""> 1109: =head3 API SPECIFICATION
+</span><span class=""> 1064: 		} else {
+</span><span class=""> 1065: 			# Handle string constraints: the argument loop above only keeps
+</span><span class=""> 1066: 			# a plain string or a hashref
+</span><span class=""> 1067: 			my ($op, $ver) = _parse_constraint($want);
+</span><span class=""> 1068: 			unless (defined $op) {
+</span><span class=""> 1069: 				push @bad_version, {
+</span><span class=""> 1070: 					name =&gt; $name,
+</span><span class=""> 1071: 					reason =&gt; &quot;invalid constraint &#39;$want&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
+</span><span class=""> 1072: 				};
+</span><span class=""> 1073: 				next;
+</span><span class=""> 1074: 			}
+</span><span class=""> 1075: 
+</span><span class=""> 1076: 			my $out = _capture_version_output($path);
+</span><span class=""> 1077: 			my $found = _extract_version($out);
+</span><span class=""> 1078: 
+</span><span class=""> 1079: 			unless (defined $found) {
+</span><span class=""> 1080: 				push @bad_version, {
+</span><span class=""> 1081: 					name =&gt; $name,
+</span><span class=""> 1082: 					reason =&gt; &#39;no version detected&#39;
+</span><span class=""> 1083: 					};
+</span><span class=""> 1084: 				next;
+</span><span class=""> 1085: 			}
+</span><span class=""> 1086: 
+</span><span class=""> 1087: 			unless (_version_satisfies($found, $op, $ver)) {
+</span><span class=""> 1088: 				push @bad_version, {
+</span><span class=""> 1089: 					name =&gt; $name,
+</span><span class=""> 1090: 					reason =&gt; &quot;found $found but need $op$ver&quot;
+</span><span class=""> 1091: 				};
+</span><span class=""> 1092: 				next;
+</span><span class=""> 1093: 			}
+</span><span class=""> 1094: 			$r-&gt;{version} = $found;
+</span><span class=""> 1095: 		}
+</span><span class=""> 1096: 		# Unreachable: a constraint is never any other kind of reference
+</span><span class=""> 1097: 		# else {
+</span><span class=""> 1098: 		# 	# Unsupported constraint type
+</span><span class=""> 1099: 		# 	push @bad_version, {
+</span><span class=""> 1100: 		# 		name =&gt; $name,
+</span><span class=""> 1101: 		# 		reason =&gt; &quot;unsupported constraint type: &quot; . ref($want)
+</span><span class=""> 1102: 		# 	};
+</span><span class=""> 1103: 		# 	next;
+</span><span class=""> 1104: 		# }
+</span><span class=""> 1105: 
+</span><span class=""> 1106: 		# If we got here, the program passed all checks
+</span><span class=""> 1107: 		$r-&gt;{path} = $path;
+</span><span class=""> 1108: 		push @checked, $r;
+</span><span class=""> 1109: 	}
 </span><span class=""> 1110: 
-</span><span class=""> 1111: =head4 Input
-</span><span class=""> 1112: 
-</span><span class=""> 1113:   {
-</span><span class=""> 1114:       class    =&gt; { type =&gt; &#39;string&#39;, min =&gt; 1, position =&gt; 0 },
-</span><span class=""> 1115:       programs =&gt; { type =&gt; &#39;arrayref&#39;, optional =&gt; 1, position =&gt; 1 },
-</span><span class=""> 1116:   }
+</span><span class=""> 1111: 	return {
+</span><span class=""> 1112: 		missing =&gt; \@missing,
+</span><span class=""> 1113: 		bad_version =&gt; \@bad_version,
+</span><span class=""> 1114: 		checked =&gt; \@checked
+</span><span class=""> 1115: 	};
+</span><span class=""> 1116: }
 </span><span class=""> 1117: 
-</span><span class=""> 1118: C&lt;programs&gt; stands for the rest of the list, in the same form as for
-</span><span class=""> 1119: C&lt;which_ok&gt;.
-</span><span class=""> 1120: 
-</span><span class=""> 1121: =head4 Output
+</span><span class=""> 1118: =head2 import
+</span><span class=""> 1119: 
+</span><span class=""> 1120: Perl calls this method for you when it reads C&lt;use Test::Which ...&gt;.
+</span><span class=""> 1121: You do not normally call it yourself.
 </span><span class=""> 1122: 
-</span><span class=""> 1123:   { type =&gt; &#39;void&#39; }
-</span><span class=""> 1124: 
-</span><span class=""> 1125: =cut
+</span><span class=""> 1123: It does two things. First, it gives your file the C&lt;which_ok&gt; function.
+</span><span class=""> 1124: Second, if the line names any programs, it checks them at once, before the
+</span><span class=""> 1125: rest of your file is compiled. The arguments are the same as for C&lt;which_ok&gt;.
 </span><span class=""> 1126: 
-</span><span class=""> 1127: # import: allow compile-time checks like `use Test::Which &#39;prog&#39; =&gt; &#39;&gt;=1.2&#39;;`
-</span><span class=""> 1128: sub import {
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">1129 → 1141 → 1150</span></span> 1129: 	my $class = shift;
-</span><span class=""> 1130: 	$class-&gt;export_to_level(1, $class, @EXPORT_OK);
+</span><span class=""> 1127: If a check fails, the whole test file is skipped and the script stops.
+</span><span class=""> 1128: If all checks pass, nothing is counted as a test. It returns nothing useful.
+</span><span class=""> 1129: 
+</span><span class=""> 1130: B&lt;Example:&gt;
 </span><span class=""> 1131: 
-</span><span class=""> 1132: 	# Only run requirement checks if any args remain
-</span><span class=""> 1133: 	my @reqs = grep { $_ ne &#39;which_ok&#39; } @_;
-</span><span class=""> 1134: 
-</span><span class=""> 1135: 	return unless @reqs;
-</span><span class=""> 1136: 
-</span><span class=""> 1137: 	my $res = _check_requirements(@reqs);
-</span><span class=""> 1138: 	my @missing = @{ $res-&gt;{missing} };
-</span><span class=""> 1139: 	my @bad = @{ $res-&gt;{bad_version} };
-</span><span class=""> 1140: 
-</span><span class=""> 1141: 	if (@missing || @bad) {
-</span><span class=""> 1142: 		my @msgs;
-</span><span class=""> 1143: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
-</span><span class=""> 1144: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
-</span><span class=""> 1145: 		my $msg = join(&#39;; &#39;, @msgs);
-</span><span class=""> 1146: 		$TEST-&gt;plan(skip_all =&gt; &quot;Test::Which requirements not met: $msg&quot;);
-</span><span class=""> 1147: 	}
-</span><span class=""> 1148: 
-</span><span class=""> 1149: 	# Print versions if TEST_VERBOSE is set
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot-uncovered">●</span><span class="lcsaj-tip-text">[NOT COVERED] 1150 → 1150 → 0</span></span> 1150: 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
-</span><span class=""> 1151: 		for my $r (@{ $res-&gt;{checked} }) {
-</span><span class=""> 1152: 			my $name = $r-&gt;{name};
-</span><span class=""> 1153: 			my $out = _capture_version_output($r-&gt;{path}, $r-&gt;{&#39;version_flag&#39;});
-</span><span class=""> 1154: 			my $version = _extract_version($out);
-</span><span class=""> 1155: 
-</span><span class=""> 1156: 			if (defined $version) {
-</span><span class=""> 1157: 				print STDERR &quot;# $name: version $version\n&quot;;
-</span><span class=""> 1158: 			} else {
-</span><span class=""> 1159: 				print STDERR &quot;# $name: found but version unknown\n&quot;;
-</span><span class=""> 1160: 			}
-</span><span class=""> 1161: 		}
-</span><span class=""> 1162: 	}
-</span><span class=""> 1163: }
-</span><span class=""> 1164: 
-</span><span class=""> 1165: 1;
+</span><span class=""> 1132:   use Test::Which &#39;git&#39;, &#39;perl&#39; =&gt; &#39;&gt;=5.10.0&#39;;
+</span><span class=""> 1133: 
+</span><span class=""> 1134: =head3 API SPECIFICATION
+</span><span class=""> 1135: 
+</span><span class=""> 1136: =head4 Input
+</span><span class=""> 1137: 
+</span><span class=""> 1138:   {
+</span><span class=""> 1139:       class    =&gt; { type =&gt; &#39;string&#39;, min =&gt; 1, position =&gt; 0 },
+</span><span class=""> 1140:       programs =&gt; { type =&gt; &#39;arrayref&#39;, optional =&gt; 1, position =&gt; 1 },
+</span><span class=""> 1141:   }
+</span><span class=""> 1142: 
+</span><span class=""> 1143: C&lt;programs&gt; stands for the rest of the list, in the same form as for
+</span><span class=""> 1144: C&lt;which_ok&gt;.
+</span><span class=""> 1145: 
+</span><span class=""> 1146: =head4 Output
+</span><span class=""> 1147: 
+</span><span class=""> 1148:   { type =&gt; &#39;void&#39; }
+</span><span class=""> 1149: 
+</span><span class=""> 1150: =cut
+</span><span class=""> 1151: 
+</span><span class=""> 1152: # import: allow compile-time checks like `use Test::Which &#39;prog&#39; =&gt; &#39;&gt;=1.2&#39;;`
+</span><span class=""> 1153: sub import {
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">1154 → 1167 → 1176</span></span> 1154: 	my $class = shift;
+</span><span class=""> 1155: 	$class-&gt;export_to_level(1, $class, @EXPORT_OK);
+</span><span class=""> 1156: 
+</span><span class=""> 1157: 	# Only run requirement checks if any args remain. The function name and
+</span><span class=""> 1158: 	# the export tag are not programs
+</span><span class=""> 1159: 	my @reqs = grep { $_ ne &#39;which_ok&#39; &amp;&amp; $_ ne &#39;:all&#39; } @_;
+</span><span class=""> 1160: 
+</span><span class=""> 1161: 	return unless @reqs;
+</span><span class=""> 1162: 
+</span><span class=""> 1163: 	my $res = _check_requirements(@reqs);
+</span><span class=""> 1164: 	my @missing = @{ $res-&gt;{missing} };
+</span><span class=""> 1165: 	my @bad = @{ $res-&gt;{bad_version} };
 </span><span class=""> 1166: 
-</span><span class=""> 1167: __END__
-</span><span class=""> 1168: 
-</span><span class=""> 1169: =head1 SUPPORT
-</span><span class=""> 1170: 
-</span><span class=""> 1171: This module is provided as-is without any warranty.
-</span><span class=""> 1172: 
-</span><span class=""> 1173: =head1 SEE ALSO
+</span><span class=""> 1167: 	if (@missing || @bad) {
+</span><span class=""> 1168: 		my @msgs;
+</span><span class=""> 1169: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
+</span><span class=""> 1170: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
+</span><span class=""> 1171: 		my $msg = join(&#39;; &#39;, @msgs);
+</span><span class=""> 1172: 		$TEST-&gt;plan(skip_all =&gt; &quot;Test::Which requirements not met: $msg&quot;);
+</span><span class=""> 1173: 	}
 </span><span class=""> 1174: 
-</span><span class=""> 1175: =over 4
-</span><span class=""> 1176: 
-</span><span class=""> 1177: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Test-Which/coverage/&gt;
-</span><span class=""> 1178: 
-</span><span class=""> 1179: =item * L&lt;Test::Needs&gt; - Similar module for checking Perl module availability
+</span><span class=""> 1175: 	# Print versions if TEST_VERBOSE is set
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">1176 → 1176 → 0</span></span> 1176: 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
+</span><span class=""> 1177: 		for my $r (@{ $res-&gt;{checked} }) {
+</span><span class=""> 1178: 			my $name = $r-&gt;{name};
+</span><span class=""> 1179: 			my $version = _reported_version($r);
 </span><span class=""> 1180: 
-</span><span class=""> 1181: =item * L&lt;File::Which&gt; - Used internally to locate programs
-</span><span class=""> 1182: 
-</span><span class=""> 1183: =item * L&lt;version&gt; - Used for version comparison
-</span><span class=""> 1184: 
-</span><span class=""> 1185: =item * L&lt;Test::Builder&gt; - Used for test integration
-</span><span class=""> 1186: 
-</span><span class=""> 1187: =back
-</span><span class=""> 1188: 
-</span><span class=""> 1189: =head1 LIMITATIONS
-</span><span class=""> 1190: 
-</span><span class=""> 1191: =over 4
-</span><span class=""> 1192: 
-</span><span class=""> 1193: =item * Version detection is heuristic-based and may fail for programs with
-</span><span class=""> 1194: unusual output formats.
-</span><span class=""> 1195: Use custom C&lt;version_flag&gt; or C&lt;extractor&gt; for such cases,
-</span><span class=""> 1196: though even those may break.
+</span><span class=""> 1181: 			if (defined $version) {
+</span><span class=""> 1182: 				print STDERR &quot;# $name: version $version\n&quot;;
+</span><span class=""> 1183: 			} else {
+</span><span class=""> 1184: 				print STDERR &quot;# $name: found but version unknown\n&quot;;
+</span><span class=""> 1185: 			}
+</span><span class=""> 1186: 		}
+</span><span class=""> 1187: 	}
+</span><span class=""> 1188: }
+</span><span class=""> 1189: 
+</span><span class=""> 1190: 1;
+</span><span class=""> 1191: 
+</span><span class=""> 1192: __END__
+</span><span class=""> 1193: 
+</span><span class=""> 1194: =head1 SUPPORT
+</span><span class=""> 1195: 
+</span><span class=""> 1196: This module is provided as-is without any warranty.
 </span><span class=""> 1197: 
-</span><span class=""> 1198: =item * Each program run has a time limit (5 seconds by default). The limit
-</span><span class=""> 1199: uses C&lt;alarm&gt;, which may not work on all systems, such as Windows. A program
-</span><span class=""> 1200: that is stopped this way may continue to run in the background.
+</span><span class=""> 1198: =head1 SEE ALSO
+</span><span class=""> 1199: 
+</span><span class=""> 1200: =over 4
 </span><span class=""> 1201: 
-</span><span class=""> 1202: =item * Cache persists for process lifetime - updated programs won&#39;t be re-detected
-</span><span class=""> 1203: without restarting the test process.
-</span><span class=""> 1204: 
-</span><span class=""> 1205: =item * Requires programs to be in PATH or specified with absolute paths.
-</span><span class=""> 1206: 
-</span><span class=""> 1207: =back
-</span><span class=""> 1208: 
-</span><span class=""> 1209: =head1 AUTHOR
-</span><span class=""> 1210: 
-</span><span class=""> 1211: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
-</span><span class=""> 1212: 
-</span><span class=""> 1213: =encoding utf8
-</span><span class=""> 1214: 
-</span><span class=""> 1215: =head1 FORMAL SPECIFICATION
-</span><span class=""> 1216: 
-</span><span class=""> 1217: This section uses the Z notation. You do not need it to use the module.
-</span><span class=""> 1218: 
-</span><span class=""> 1219: Shared definitions:
-</span><span class=""> 1220: 
-</span><span class=""> 1221:   [NAME, VERSION, TEXT]
+</span><span class=""> 1202: =item * L&lt;Test Dashboard|https://nigelhorne.github.io/Test-Which/coverage/&gt;
+</span><span class=""> 1203: 
+</span><span class=""> 1204: =item * L&lt;Test::Needs&gt; - Similar module for checking Perl module availability
+</span><span class=""> 1205: 
+</span><span class=""> 1206: =item * L&lt;File::Which&gt; - Used internally to locate programs
+</span><span class=""> 1207: 
+</span><span class=""> 1208: =item * L&lt;version&gt; - Used for version comparison
+</span><span class=""> 1209: 
+</span><span class=""> 1210: =item * L&lt;Test::Builder&gt; - Used for test integration
+</span><span class=""> 1211: 
+</span><span class=""> 1212: =back
+</span><span class=""> 1213: 
+</span><span class=""> 1214: =head1 LIMITATIONS
+</span><span class=""> 1215: 
+</span><span class=""> 1216: =over 4
+</span><span class=""> 1217: 
+</span><span class=""> 1218: =item * Version detection is heuristic-based and may fail for programs with
+</span><span class=""> 1219: unusual output formats.
+</span><span class=""> 1220: Use custom C&lt;version_flag&gt; or C&lt;extractor&gt; for such cases,
+</span><span class=""> 1221: though even those may break.
 </span><span class=""> 1222: 
-</span><span class=""> 1223:   Result ::= pass | missing | bad
-</span><span class=""> 1224: 
-</span><span class=""> 1225:   State
-</span><span class=""> 1226:     cache   : PATH &Atilde;&#151; FLAGS &acirc;&#135;&cedil; TEXT &acirc;&#136;&ordf; {none}
-</span><span class=""> 1227:     timeout : &acirc;&#132;&#149;
-</span><span class=""> 1228:     log     : seq {ok, skip, skip_all}
+</span><span class=""> 1223: =item * Each program run has a time limit (5 seconds by default). The limit
+</span><span class=""> 1224: uses C&lt;alarm&gt;, which may not work on all systems, such as Windows. A program
+</span><span class=""> 1225: that is stopped this way may continue to run in the background.
+</span><span class=""> 1226: 
+</span><span class=""> 1227: =item * Cache persists for process lifetime - updated programs won&#39;t be re-detected
+</span><span class=""> 1228: without restarting the test process.
 </span><span class=""> 1229: 
-</span><span class=""> 1230:   Init
-</span><span class=""> 1231:     State
-</span><span class=""> 1232:     cache = &acirc;&#136;&#133; &acirc;&#136;&sect; timeout = 5 &acirc;&#136;&sect; log = &acirc;&#159;&uml;&acirc;&#159;&copy;
+</span><span class=""> 1230: =item * Requires programs to be in PATH or specified with absolute paths.
+</span><span class=""> 1231: 
+</span><span class=""> 1232: =back
 </span><span class=""> 1233: 
-</span><span class=""> 1234:   check : NAME &Atilde;&#151; CONSTRAINT &acirc;&#134;&#146; Result
-</span><span class=""> 1235:   check(n, c) = missing   &acirc;&#135;&#148; n is relative &acirc;&#136;&sect; n &acirc;&#136;&#137; dom PATH
-</span><span class=""> 1236:   check(n, c) = pass      &acirc;&#135;&#148; executable(n) &acirc;&#136;&sect; (c = none &acirc;&#136;&uml; satisfies(found(n, c), c))
-</span><span class=""> 1237:   check(n, c) = bad       otherwise
-</span><span class=""> 1238: 
-</span><span class=""> 1239: =head2 which_ok
-</span><span class=""> 1240: 
-</span><span class=""> 1241:   WhichOk
-</span><span class=""> 1242:     &Icirc;&#148;State
-</span><span class=""> 1243:     reqs? : seq (NAME &Atilde;&#151; CONSTRAINT)
-</span><span class=""> 1244:     r!    : &eth;&#157;&#148;&sup1;
+</span><span class=""> 1234: =head1 AUTHOR
+</span><span class=""> 1235: 
+</span><span class=""> 1236: Nigel Horne, C&lt;&lt; &lt;njh at nigelhorne.com&gt; &gt;&gt;
+</span><span class=""> 1237: 
+</span><span class=""> 1238: =encoding utf8
+</span><span class=""> 1239: 
+</span><span class=""> 1240: =head1 FORMAL SPECIFICATION
+</span><span class=""> 1241: 
+</span><span class=""> 1242: This section uses the Z notation. You do not need it to use the module.
+</span><span class=""> 1243: 
+</span><span class=""> 1244: Shared definitions:
 </span><span class=""> 1245: 
-</span><span class=""> 1246:     r! &acirc;&#135;&#148; (&acirc;&#136;&#128; q : ran reqs? &acirc;&#128;&cent; check(q) = pass)
-</span><span class=""> 1247:     r! &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;ok&acirc;&#159;&copy;
-</span><span class=""> 1248:     &Acirc;&not; r! &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;skip&acirc;&#159;&copy;
-</span><span class=""> 1249:     cache &acirc;&#138;&#134; cache&#39;
-</span><span class=""> 1250: 
-</span><span class=""> 1251: =head2 import
-</span><span class=""> 1252: 
-</span><span class=""> 1253:   Import
-</span><span class=""> 1254:     &Icirc;&#148;State
-</span><span class=""> 1255:     reqs? : seq (NAME &Atilde;&#151; CONSTRAINT)
-</span><span class=""> 1256: 
-</span><span class=""> 1257:     reqs? = &acirc;&#159;&uml;&acirc;&#159;&copy; &acirc;&#135;&#146; &Icirc;&cedil;State&#39; = &Icirc;&cedil;State
-</span><span class=""> 1258:     (&acirc;&#136;&#128; q : ran reqs? &acirc;&#128;&cent; check(q) = pass) &acirc;&#135;&#146; log&#39; = log
-</span><span class=""> 1259:     (&acirc;&#136;&#131; q : ran reqs? &acirc;&#128;&cent; check(q) &acirc;&#137;&nbsp; pass) &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;skip_all&acirc;&#159;&copy;
-</span><span class=""> 1260:     cache &acirc;&#138;&#134; cache&#39;
-</span><span class=""> 1261: 
-</span><span class=""> 1262: =head1 STATE DIAGRAM
+</span><span class=""> 1246:   [NAME, VERSION, TEXT]
+</span><span class=""> 1247: 
+</span><span class=""> 1248:   Result ::= pass | missing | bad
+</span><span class=""> 1249: 
+</span><span class=""> 1250:   State
+</span><span class=""> 1251:     cache   : PATH &Atilde;&#151; FLAGS &acirc;&#135;&cedil; TEXT &acirc;&#136;&ordf; {none}
+</span><span class=""> 1252:     timeout : &acirc;&#132;&#149;
+</span><span class=""> 1253:     log     : seq {ok, skip, skip_all}
+</span><span class=""> 1254: 
+</span><span class=""> 1255:   Init
+</span><span class=""> 1256:     State
+</span><span class=""> 1257:     cache = &acirc;&#136;&#133; &acirc;&#136;&sect; timeout = 5 &acirc;&#136;&sect; log = &acirc;&#159;&uml;&acirc;&#159;&copy;
+</span><span class=""> 1258: 
+</span><span class=""> 1259:   check : NAME &Atilde;&#151; CONSTRAINT &acirc;&#134;&#146; Result
+</span><span class=""> 1260:   check(n, c) = missing   &acirc;&#135;&#148; n is relative &acirc;&#136;&sect; n &acirc;&#136;&#137; dom PATH
+</span><span class=""> 1261:   check(n, c) = pass      &acirc;&#135;&#148; executable(n) &acirc;&#136;&sect; (c = none &acirc;&#136;&uml; satisfies(found(n, c), c))
+</span><span class=""> 1262:   check(n, c) = bad       otherwise
 </span><span class=""> 1263: 
-</span><span class=""> 1264: The life of one test file:
+</span><span class=""> 1264: =head2 which_ok
 </span><span class=""> 1265: 
-</span><span class=""> 1266:                   +---------------------+
-</span><span class=""> 1267:                   |       START         |
-</span><span class=""> 1268:                   | cache empty,        |
-</span><span class=""> 1269:                   | timeout = 5         |
-</span><span class=""> 1270:                   +---------------------+
-</span><span class=""> 1271:                              |
-</span><span class=""> 1272:                              | use Test::Which ...
-</span><span class=""> 1273:                              | (which_ok is exported)
-</span><span class=""> 1274:                              v
-</span><span class=""> 1275:                   +---------------------+  a check fails    +---------------+
-</span><span class=""> 1276:                   |  COMPILE CHECK      |------------------&gt;| FILE SKIPPED  |
-</span><span class=""> 1277:                   | (only if programs   |  plan skip_all    | (script ends) |
-</span><span class=""> 1278:                   |  are named)         |                   +---------------+
-</span><span class=""> 1279:                   +---------------------+
-</span><span class=""> 1280:                              |
-</span><span class=""> 1281:                              | all pass, or no programs named
-</span><span class=""> 1282:                              v
-</span><span class=""> 1283:                   +---------------------+
-</span><span class=""> 1284:            +-----&gt;|       READY         |&lt;-----+
-</span><span class=""> 1285:            |      +---------------------+      |
-</span><span class=""> 1286:            |                 |                 |
-</span><span class=""> 1287:            |                 | which_ok(...)   |
-</span><span class=""> 1288:            |                 v                 |
-</span><span class=""> 1289:            |      +---------------------+      |
-</span><span class=""> 1290:            |      |      CHECKING       |      |
-</span><span class=""> 1291:            |      | find, run, compare  |      |
-</span><span class=""> 1292:            |      +---------------------+      |
-</span><span class=""> 1293:            |          |            |           |
-</span><span class=""> 1294:            | all pass |            | any fail  |
-</span><span class=""> 1295:            | log ok,  |            | log skip, |
-</span><span class=""> 1296:            | return 1 |            | return 0  |
-</span><span class=""> 1297:            +----------+            +-----------+
-</span><span class=""> 1298: 
-</span><span class=""> 1299: Side effects of CHECKING (and of COMPILE CHECK):
-</span><span class=""> 1300: 
-</span><span class=""> 1301: =over 4
-</span><span class=""> 1302: 
-</span><span class=""> 1303: =item * A program that has not been run with these flags is run, and its
-</span><span class=""> 1304: output (or &quot;no output&quot;) is stored in the cache.
-</span><span class=""> 1305: 
-</span><span class=""> 1306: =item * A C&lt;timeout&gt; key replaces the timeout for the rest of the process.
-</span><span class=""> 1307: 
-</span><span class=""> 1308: =item * With verbose output on, versions are printed after all checks pass.
-</span><span class=""> 1309: 
-</span><span class=""> 1310: =back
-</span><span class=""> 1311: 
-</span><span class=""> 1312: The cache is never emptied while the process runs.
-</span><span class=""> 1313: 
-</span><span class=""> 1314: =head1 LICENCE AND COPYRIGHT
-</span><span class=""> 1315: 
-</span><span class=""> 1316: Copyright 2025-2026 Nigel Horne.
-</span><span class=""> 1317: 
-</span><span class=""> 1318: Usage is subject to the GPL2 licence terms.
-</span><span class=""> 1319: If you use it,
-</span><span class=""> 1320: please let me know.
-</span><span class=""> 1321: 
-</span><span class=""> 1322: =cut
+</span><span class=""> 1266:   WhichOk
+</span><span class=""> 1267:     &Icirc;&#148;State
+</span><span class=""> 1268:     reqs? : seq (NAME &Atilde;&#151; CONSTRAINT)
+</span><span class=""> 1269:     r!    : &eth;&#157;&#148;&sup1;
+</span><span class=""> 1270: 
+</span><span class=""> 1271:     r! &acirc;&#135;&#148; (&acirc;&#136;&#128; q : ran reqs? &acirc;&#128;&cent; check(q) = pass)
+</span><span class=""> 1272:     timeout&#39; = timeout
+</span><span class=""> 1273:     r! &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;ok&acirc;&#159;&copy;
+</span><span class=""> 1274:     &Acirc;&not; r! &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;skip&acirc;&#159;&copy;
+</span><span class=""> 1275:     cache &acirc;&#138;&#134; cache&#39;
+</span><span class=""> 1276: 
+</span><span class=""> 1277: =head2 import
+</span><span class=""> 1278: 
+</span><span class=""> 1279:   Import
+</span><span class=""> 1280:     &Icirc;&#148;State
+</span><span class=""> 1281:     reqs? : seq (NAME &Atilde;&#151; CONSTRAINT)
+</span><span class=""> 1282: 
+</span><span class=""> 1283:     timeout&#39; = timeout
+</span><span class=""> 1284:     reqs? = &acirc;&#159;&uml;&acirc;&#159;&copy; &acirc;&#135;&#146; &Icirc;&cedil;State&#39; = &Icirc;&cedil;State
+</span><span class=""> 1285:     (&acirc;&#136;&#128; q : ran reqs? &acirc;&#128;&cent; check(q) = pass) &acirc;&#135;&#146; log&#39; = log
+</span><span class=""> 1286:     (&acirc;&#136;&#131; q : ran reqs? &acirc;&#128;&cent; check(q) &acirc;&#137;&nbsp; pass) &acirc;&#135;&#146; log&#39; = log &acirc;&#129;&#128; &acirc;&#159;&uml;skip_all&acirc;&#159;&copy;
+</span><span class=""> 1287:     cache &acirc;&#138;&#134; cache&#39;
+</span><span class=""> 1288: 
+</span><span class=""> 1289: =head1 STATE DIAGRAM
+</span><span class=""> 1290: 
+</span><span class=""> 1291: The life of one test file:
+</span><span class=""> 1292: 
+</span><span class=""> 1293:                   +---------------------+
+</span><span class=""> 1294:                   |       START         |
+</span><span class=""> 1295:                   | cache empty,        |
+</span><span class=""> 1296:                   | timeout = 5         |
+</span><span class=""> 1297:                   +---------------------+
+</span><span class=""> 1298:                              |
+</span><span class=""> 1299:                              | use Test::Which ...
+</span><span class=""> 1300:                              | (which_ok is exported)
+</span><span class=""> 1301:                              v
+</span><span class=""> 1302:                   +---------------------+  a check fails    +---------------+
+</span><span class=""> 1303:                   |  COMPILE CHECK      |------------------&gt;| FILE SKIPPED  |
+</span><span class=""> 1304:                   | (only if programs   |  plan skip_all    | (script ends) |
+</span><span class=""> 1305:                   |  are named)         |                   +---------------+
+</span><span class=""> 1306:                   +---------------------+
+</span><span class=""> 1307:                              |
+</span><span class=""> 1308:                              | all pass, or no programs named
+</span><span class=""> 1309:                              v
+</span><span class=""> 1310:                   +---------------------+
+</span><span class=""> 1311:            +-----&gt;|       READY         |&lt;-----+
+</span><span class=""> 1312:            |      +---------------------+      |
+</span><span class=""> 1313:            |                 |                 |
+</span><span class=""> 1314:            |                 | which_ok(...)   |
+</span><span class=""> 1315:            |                 v                 |
+</span><span class=""> 1316:            |      +---------------------+      |
+</span><span class=""> 1317:            |      |      CHECKING       |      |
+</span><span class=""> 1318:            |      | find, run, compare  |      |
+</span><span class=""> 1319:            |      +---------------------+      |
+</span><span class=""> 1320:            |          |            |           |
+</span><span class=""> 1321:            | all pass |            | any fail  |
+</span><span class=""> 1322:            | log ok,  |            | log skip, |
+</span><span class=""> 1323:            | return 1 |            | return 0  |
+</span><span class=""> 1324:            +----------+            +-----------+
+</span><span class=""> 1325: 
+</span><span class=""> 1326: Side effects of CHECKING (and of COMPILE CHECK):
+</span><span class=""> 1327: 
+</span><span class=""> 1328: =over 4
+</span><span class=""> 1329: 
+</span><span class=""> 1330: =item * A program that has not been run with these flags is run, and its
+</span><span class=""> 1331: output (or &quot;no output&quot;) is stored in the cache, unless the time limit
+</span><span class=""> 1332: stopped it.
+</span><span class=""> 1333: 
+</span><span class=""> 1334: =item * A C&lt;timeout&gt; key sets the time limit for that one check.
+</span><span class=""> 1335: 
+</span><span class=""> 1336: =item * With verbose output on, versions are printed after all checks pass.
+</span><span class=""> 1337: 
+</span><span class=""> 1338: =back
+</span><span class=""> 1339: 
+</span><span class=""> 1340: The cache is never emptied while the process runs.
+</span><span class=""> 1341: 
+</span><span class=""> 1342: =head1 LICENCE AND COPYRIGHT
+</span><span class=""> 1343: 
+</span><span class=""> 1344: Copyright 2025-2026 Nigel Horne.
+</span><span class=""> 1345: 
+</span><span class=""> 1346: Usage is subject to the GPL2 licence terms.
+</span><span class=""> 1347: If you use it,
+</span><span class=""> 1348: please let me know.
+</span><span class=""> 1349: 
+</span><span class=""> 1350: =cut
 </span></pre>
 
 <script>
