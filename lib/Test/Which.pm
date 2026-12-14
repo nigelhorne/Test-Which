@@ -183,13 +183,12 @@ C<use Test::More tests =E<gt> N>.
 =head2 Constraints must be written in an exact form
 
 A string is read as a constraint only if it starts with C<E<gt>=>, C<E<lt>=>,
-C<==>, C<!=>, C<E<gt>> or C<E<lt>>, or if it is only digits and dots.
+C<==>, C<=>, C<!=>, C<E<gt>> or C<E<lt>>, or if it is only digits and dots.
 Any other string is read as the name of the next program. These are all
 reported as missing programs:
 
   which_ok 'git' => ' >=2.0';   # space at the start
   which_ok 'git' => 'v2.0';     # letter "v"
-  which_ok 'git' => '=2.0';     # single "="
 
 Versions with letters, such as C<'E<gt>=1.0-beta'>, cannot be compared.
 The check fails with a warning.
@@ -223,24 +222,21 @@ Any output is searched for a number, even an error message such as
 C<error 7: unknown option>. That number can then pass your check. If a
 program rejects the usual flags, set C<version_flag> or C<extractor>.
 
-=head2 A version check also runs programs with verbose output
+=head2 Verbose output also runs programs
 
 When verbose output is on (see L</VERBOSE OUTPUT>), programs are also run
-if they have no constraint. The version shown comes from the built-in search,
-not from your C<extractor>.
+if they have no constraint. For the others, the version shown is the one
+that the check found, including one from your C<extractor>.
 
-=head2 timeout changes a global setting
+=head2 The time limit uses alarm
 
-A C<timeout> in one hashref sets C<$Test::Which::TIMEOUT>. All later checks
-in the same process use the new value. The module also uses C<alarm>, so an
-C<alarm> that your own code started is cancelled.
+An C<alarm> that your own code started is cancelled.
 
 =head2 The import list contains programs
 
-In C<use Test::Which ...>, every item except C<which_ok> is treated as a
-program name or a constraint. Do not write C<use Test::Which ':all'>:
-it looks for a program called C<:all> and skips the whole file.
-C<which_ok> is exported even if you do not ask for it.
+In C<use Test::Which ...>, every item except C<which_ok> and C<:all> is
+treated as a program name or a constraint. C<which_ok> is exported even if
+you do not ask for it.
 
 Put the C<use Test::Which> line before any test plan or test. If a plan
 already exists when a check fails, Perl stops with an error.
@@ -456,6 +452,8 @@ Version detection results are cached to avoid repeated program execution.
 Each unique combination of program path and version flags creates a separate
 cache entry.
 
+A run that is stopped by the time limit is not cached.
+
 Cache benefits:
 - Faster repeated checks in test suites
 - Reduced system load
@@ -558,7 +556,8 @@ B<Arguments:> a list. Each program name may be followed by one constraint:
 =item * C<extractor> (optional): a code reference. If it is not a code
 reference, no version is found.
 
-=item * C<timeout> (optional): seconds to wait for the program
+=item * C<timeout> (optional): seconds to wait for the program, for this
+check only. The default is C<$Test::Which::TIMEOUT>, which is 5.
 
 =back
 
@@ -620,8 +619,7 @@ sub which_ok {
 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
 		for my $r (@{ $res->{checked} }) {
 			my $name = $r->{name};
-			my $out = _capture_version_output($r->{path}, $r->{'version_flag'});
-			my $version = _extract_version($out);
+			my $version = _reported_version($r);
 
 			if (defined $version) {
 				$TEST->diag("$name: version $version");
@@ -676,6 +674,7 @@ sub _capture_version_output {
 
 	my $is_win = ($^O eq 'MSWin32') ? 1 : 0;
 	my $is_bat = ($path =~ /\.(bat|cmd)$/i) ? 1 : 0;
+	my $timed_out = 0;
 
 	FLAG:
 	for my $flag (@flags) {
@@ -700,14 +699,20 @@ sub _capture_version_output {
 
 		# Try IPC::Run3 (preferred) in argv-mode
 		if (eval { require IPC::Run3; 1 }) {
+			# Each run has its own anonymous temporary files. A program that was
+			# stopped by the time limit may still be running, and would write into
+			# files that IPC::Run3 reused for the next run
 			eval {
+				open(my $out_fh, '+>', undef) or die "Cannot create a temporary file: $!";
+				open(my $err_fh, '+>', undef) or die "Cannot create a temporary file: $!";
 				local $SIG{ALRM} = sub { die 'TIMEOUT' };
 				alarm $timeout;
-				IPC::Run3::run3(\@cmd, \undef, \$stdout, \$stderr);
+				IPC::Run3::run3(\@cmd, \undef, $out_fh, $err_fh);
 				alarm 0;
+				($stdout, $stderr) = map { seek($_, 0, 0); local $/; scalar <$_> } $out_fh, $err_fh;
 			};
 			if ($@) {
-				next FLAG if $@ =~ /TIMEOUT/;
+				$timed_out = 1 if $@ =~ /TIMEOUT/;
 				next FLAG;
 			}
 			$ok = ($stdout ne '' || $stderr ne '');
@@ -748,7 +753,10 @@ sub _capture_version_output {
 				$stdout = qx{$shell_cmd};
 				alarm 0;
 			};
-			next FLAG if $@;
+			if ($@) {
+				$timed_out = 1 if $@ =~ /TIMEOUT/;
+				next FLAG;
+			}
 			$ok = ($stdout ne '');
 		}
 
@@ -765,9 +773,19 @@ sub _capture_version_output {
 		return $output;
 	}
 
-	# Nothing worked — cache failure
-	$VERSION_CACHE{$cache_key} = undef;
+	# Nothing worked — cache failure. A run that was stopped by the time limit
+	# is not cached, as a later check may allow it longer
+	$VERSION_CACHE{$cache_key} = undef unless $timed_out;
 	return undef;
+}
+
+# The version to show in verbose output: the one that the check found, which
+# may come from an extractor. A program with no constraint has not been run yet
+sub _reported_version {
+	my ($r) = @_;
+
+	return $r->{version} if exists $r->{version};
+	return _extract_version(_capture_version_output($r->{path}, $r->{version_flag}));
 }
 
 # Extract the first version-like token from output
@@ -848,7 +866,8 @@ sub _version_satisfies {
 	elsif ($op eq '<')  { $result = $vf <  $vr }
 	elsif ($op eq '==') { $result = $vf == $vr }
 	elsif ($op eq '!=') { $result = $vf != $vr }
-	else { $result = $vf == $vr }
+	# Unreachable: _parse_constraint only returns the six operators above
+	# else { $result = $vf == $vr }
 
 	return $result ? 1 : 0;
 }
@@ -859,8 +878,8 @@ sub _parse_constraint {
 
 	return unless defined $spec;
 
-	if ($spec =~ /^\s*(>=|<=|==|!=|>|<)\s*([0-9][\w\.\-]*)\s*$/) {
-		return ($1, $2);
+	if ($spec =~ /^\s*(>=|<=|==|!=|=|>|<)\s*([0-9][\w\.\-]*)\s*$/) {
+		return ($1 eq '=' ? '==' : $1, $2);
 	}
 	# allow bare version (implies ==)
 	if ($spec =~ /^\s*(\d+(?:\.\d+)*)\s*$/) {
@@ -908,7 +927,7 @@ sub _check_requirements {
 			if (defined $next) {
 				# String constraint: >=1.2.3, >1.0, or bare version 1.2.3
 				if (!ref($next)) {
-					if ($next =~ /^(?:>=|<=|==|!=|>|<)/ || $next =~ /^\d+(?:\.\d+)*$/) {
+					if ($next =~ /^(?:>=|<=|==|!=|=|>|<)/ || $next =~ /^\d+(?:\.\d+)*$/) {
 						$constraint = $next;
 						$i++;
 					}
@@ -942,8 +961,8 @@ sub _check_requirements {
 			}
 		}
 
-		# Verify it's executable
-		unless (-x $path) {
+		# Verify it's executable. A folder has the execute bit but is not a program
+		unless (-f $path && -x _) {
 			push @bad_version, {
 				name => $name,
 				reason => "found at $path but not executable"
@@ -972,9 +991,9 @@ sub _check_requirements {
 				$r->{version_flag} = $version_flag;
 			}
 
-			if(exists($want->{'timeout'})) {
-				$TIMEOUT = $want->{'timeout'};
-			}
+			# A timeout applies to this check only: "local" restores the
+			# previous value when this block is left
+			local $TIMEOUT = exists($want->{'timeout'}) ? $want->{'timeout'} : $TIMEOUT;
 
 			if (exists $want->{version}) {
 				my $version_spec = $want->{version};
@@ -997,6 +1016,8 @@ sub _check_requirements {
 					};
 					next;
 				}
+
+				$r->{version} = $found;
 
 				# Regex constraint
 				if (ref($version_spec) eq 'Regexp') {
@@ -1040,8 +1061,9 @@ sub _check_requirements {
 				};
 				next;
 			}
-		} elsif (!ref($want)) {
-			# Handle string constraints
+		} else {
+			# Handle string constraints: the argument loop above only keeps
+			# a plain string or a hashref
 			my ($op, $ver) = _parse_constraint($want);
 			unless (defined $op) {
 				push @bad_version, {
@@ -1069,14 +1091,17 @@ sub _check_requirements {
 				};
 				next;
 			}
-		} else {
-			# Unsupported constraint type
-			push @bad_version, {
-				name => $name,
-				reason => "unsupported constraint type: " . ref($want)
-			};
-			next;
+			$r->{version} = $found;
 		}
+		# Unreachable: a constraint is never any other kind of reference
+		# else {
+		# 	# Unsupported constraint type
+		# 	push @bad_version, {
+		# 		name => $name,
+		# 		reason => "unsupported constraint type: " . ref($want)
+		# 	};
+		# 	next;
+		# }
 
 		# If we got here, the program passed all checks
 		$r->{path} = $path;
@@ -1129,8 +1154,9 @@ sub import {
 	my $class = shift;
 	$class->export_to_level(1, $class, @EXPORT_OK);
 
-	# Only run requirement checks if any args remain
-	my @reqs = grep { $_ ne 'which_ok' } @_;
+	# Only run requirement checks if any args remain. The function name and
+	# the export tag are not programs
+	my @reqs = grep { $_ ne 'which_ok' && $_ ne ':all' } @_;
 
 	return unless @reqs;
 
@@ -1150,8 +1176,7 @@ sub import {
 	if ($ENV{TEST_WHICH_VERBOSE} || $ENV{TEST_VERBOSE} || $ENV{HARNESS_IS_VERBOSE}) {
 		for my $r (@{ $res->{checked} }) {
 			my $name = $r->{name};
-			my $out = _capture_version_output($r->{path}, $r->{'version_flag'});
-			my $version = _extract_version($out);
+			my $version = _reported_version($r);
 
 			if (defined $version) {
 				print STDERR "# $name: version $version\n";
@@ -1244,6 +1269,7 @@ Shared definitions:
     r!    : 𝔹
 
     r! ⇔ (∀ q : ran reqs? • check(q) = pass)
+    timeout' = timeout
     r! ⇒ log' = log ⁀ ⟨ok⟩
     ¬ r! ⇒ log' = log ⁀ ⟨skip⟩
     cache ⊆ cache'
@@ -1254,6 +1280,7 @@ Shared definitions:
     ΔState
     reqs? : seq (NAME × CONSTRAINT)
 
+    timeout' = timeout
     reqs? = ⟨⟩ ⇒ θState' = θState
     (∀ q : ran reqs? • check(q) = pass) ⇒ log' = log
     (∃ q : ran reqs? • check(q) ≠ pass) ⇒ log' = log ⁀ ⟨skip_all⟩
@@ -1301,9 +1328,10 @@ Side effects of CHECKING (and of COMPILE CHECK):
 =over 4
 
 =item * A program that has not been run with these flags is run, and its
-output (or "no output") is stored in the cache.
+output (or "no output") is stored in the cache, unless the time limit
+stopped it.
 
-=item * A C<timeout> key replaces the timeout for the rest of the process.
+=item * A C<timeout> key sets the time limit for that one check.
 
 =item * With verbose output on, versions are printed after all checks pass.
 

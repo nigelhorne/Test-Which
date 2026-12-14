@@ -159,46 +159,16 @@ the last argument, so the result of `which_ok` is never tested.
 It records one passing test. Count it if you use
 `use Test::More tests => N`.
 
-### A "V" Before the Version Gives a Wrong Result
-
-**Known problem:** when a program prints `v18.0.0` and the word "version"
-is not directly before it, the first number is lost and `0.0` is read.
-This happens with `node`. Perl 5.40.0 is read as `40.0`. Checks can then
-fail, or pass for the wrong reason, including the `node` and `perl`
-examples in this document. Use an `extractor`:
-
-```perl
-which_ok 'node', {
-    version   => '>=18.0.0',
-    extractor => sub {
-        my $output = shift;
-        return unless defined $output;
-        return $output =~ /\bv(\d+\.\d+\.\d+)/ ? $1 : undef;
-    },
-};
-```
-
-Set `TEST_WHICH_VERBOSE=1` to see what the built-in search reads.
-
-### Write Versions With Three Parts
-
-**Known problem:** when both versions have exactly two parts, they are
-compared like decimal numbers. Version 1.10 is then treated as older than
-1.9, so `'>=1.9'` rejects 1.10. This differs from the intent described
-in ["VERSION COMPARISON"](#version-comparison).
-To avoid it, write three parts in your constraint: `'>=1.9.0'`.
-
 ### Constraints Must Be Written in an Exact Form
 
 A string is read as a constraint only if it starts with `>=`, `<=`,
-`==`, `!=`, `>` or `<`, or if it is only digits and dots.
+`==`, `=`, `!=`, `>` or `<`, or if it is only digits and dots.
 Any other string is read as the name of the next program. These are all
 reported as missing programs:
 
 ```perl
 which_ok 'git' => ' >=2.0';   # space at the start
 which_ok 'git' => 'v2.0';     # letter "v"
-which_ok 'git' => '=2.0';     # single "="
 ```
 
 Versions with letters, such as `'>=1.0-beta'`, cannot be compared.
@@ -237,24 +207,21 @@ Any output is searched for a number, even an error message such as
 `error 7: unknown option`. That number can then pass your check. If a
 program rejects the usual flags, set `version_flag` or `extractor`.
 
-### A Version Check Also Runs Programs With Verbose Output
+### Verbose Output Also Runs Programs
 
 When verbose output is on (see ["VERBOSE OUTPUT"](#verbose-output)), programs are also run
-if they have no constraint. The version shown comes from the built-in search,
-not from your `extractor`.
+if they have no constraint. For the others, the version shown is the one
+that the check found, including one from your `extractor`.
 
-### Timeout Changes a Global Setting
+### The Time Limit Uses Alarm
 
-A `timeout` in one hashref sets `$Test::Which::TIMEOUT`. All later checks
-in the same process use the new value. The module also uses `alarm`, so an
-`alarm` that your own code started is cancelled.
+An `alarm` that your own code started is cancelled.
 
 ### The Import List Contains Programs
 
-In `use Test::Which ...`, every item except `which_ok` is treated as a
-program name or a constraint. Do not write `use Test::Which ':all'`:
-it looks for a program called `:all` and skips the whole file.
-`which_ok` is exported even if you do not ask for it.
+In `use Test::Which ...`, every item except `which_ok` and `:all` is
+treated as a program name or a constraint. `which_ok` is exported even if
+you do not ask for it.
 
 Put the `use Test::Which` line before any test plan or test. If a plan
 already exists when a check fails, Perl stops with an error.
@@ -318,8 +285,6 @@ which_ok 'node' => '==18.0.0';
 # Version range
 which_ok 'python' => '>=3.8', 'python' => '<4.0';
 ```
-
-See ["Write versions with three parts"](#write-versions-with-three-parts) before you copy a two-part version.
 
 ### Hashref Syntax
 
@@ -482,6 +447,8 @@ Version detection results are cached to avoid repeated program execution.
 Each unique combination of program path and version flags creates a separate
 cache entry.
 
+A run that is stopped by the time limit is not cached.
+
 Cache benefits:
 \- Faster repeated checks in test suites
 \- Reduced system load
@@ -570,7 +537,8 @@ Returns true if all requirements are met, false otherwise.
     - `version_flag` (optional): a string, or an arrayref of strings tried in order
     - `extractor` (optional): a code reference. If it is not a code
     reference, no version is found.
-    - `timeout` (optional): seconds to wait for the program
+    - `timeout` (optional): seconds to wait for the program, for this
+    check only. The default is `$Test::Which::TIMEOUT`, which is 5.
 
 **Example:**
 
@@ -715,6 +683,7 @@ WhichOk
   r!    : 𝔹
 
   r! ⇔ (∀ q : ran reqs? • check(q) = pass)
+  timeout' = timeout
   r! ⇒ log' = log ⁀ ⟨ok⟩
   ¬ r! ⇒ log' = log ⁀ ⟨skip⟩
   cache ⊆ cache'
@@ -727,6 +696,7 @@ Import
   ΔState
   reqs? : seq (NAME × CONSTRAINT)
 
+  timeout' = timeout
   reqs? = ⟨⟩ ⇒ θState' = θState
   (∀ q : ran reqs? • check(q) = pass) ⇒ log' = log
   (∃ q : ran reqs? • check(q) ≠ pass) ⇒ log' = log ⁀ ⟨skip_all⟩
@@ -775,8 +745,9 @@ The life of one test file:
 Side effects of CHECKING (and of COMPILE CHECK):
 
 - A program that has not been run with these flags is run, and its
-output (or "no output") is stored in the cache.
-- A `timeout` key replaces the timeout for the rest of the process.
+output (or "no output") is stored in the cache, unless the time limit
+stopped it.
+- A `timeout` key sets the time limit for that one check.
 - With verbose output on, versions are printed after all checks pass.
 
 The cache is never emptied while the process runs.

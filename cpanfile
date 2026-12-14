@@ -12,6 +12,8 @@ on 'test' => sub {
 };
 
 on 'develop' => sub {
+	requires 'Readonly';
+	requires 'Test::Returns';
 	requires 'Devel::Cover';
 	requires 'Perl::Critic';
 	requires 'Test::Pod';
