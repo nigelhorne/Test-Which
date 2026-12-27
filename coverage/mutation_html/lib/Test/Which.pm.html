@@ -291,8 +291,7 @@ a.intra-dot:hover { color: #7700bb; }
 <button class="toggle" onclick="toggleTheme()">🌙 Toggle Theme</button>
 <h1>lib/Test/Which.pm</h1>
 <div class="nav"><a href="../../../index.html">Index</a>
-</div><p><em>6 mutant(s) did not compile and were not run.</em></p>
-<div class='summary'>
+</div><div class='summary'>
 <strong>Structural Coverage (Approximate)</strong><p>
 TER1 (Statement): 100.00%<br>
 TER2 (Branch): 96.15%<br>
@@ -1007,41 +1006,41 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  665: 	my @missing = @{ $res-&gt;{missing} };
 </span><span class="">  666: 	my @bad = @{ $res-&gt;{bad_version} };
 </span><span class="">  667: 
-</span><span class="">  668: 	if (@missing || @bad) {
-</span><span class="">  669: 		my @msgs;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  670: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  671: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  668: 	if (@missing || @bad) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  669: 		my @msgs;
+</span><span class="">  670: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
+</span><span class="">  671: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
 </span><span class="">  672: 		my $msg = join(&#39;; &#39;, @msgs);
 </span><span class="">  673: 		$TEST-&gt;skip($msg);
-</span><span class="">  674: 		return 0;
-</span><span class="">  675: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  676: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  677: 	_report_versions($res-&gt;{checked});
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  674: 		return 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  675: 	}
+</span><span class="">  676: 
+</span><span class="">  677: 	_report_versions($res-&gt;{checked});
 </span><span class="">  678: 
 </span><span class="">  679: 	# Actually run a passing test
 </span><span class="">  680: 	$TEST-&gt;ok(1, &#39;Required programs available: &#39; . join(&#39;, &#39;, map { $_-&gt;{name} } @{ $res-&gt;{checked} }));
-</span><span class="">  681: 	return 1;
-</span><span class="">  682: }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  683: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  684: # Helper: run a program with one of the version flags and capture output
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  681: 	return 1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  682: }
+</span><span class="">  683: 
+</span><span class="">  684: # Helper: run a program with one of the version flags and capture output
 </span><span class="">  685: sub _capture_version_output {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">686 → 692 → 698</span></span>  686: 	my ($path, $custom_flags) = @_;
 </span><span class="">  687: 
-</span><span class="">  688: 	return undef unless defined $path;
-</span><span class="">  689: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  690: 	# Refuse a bad type before the cache is used, so that it can neither read
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  691: 	# nor spoil the entry for the default flags
-</span><span class="">  692: 	if (defined $custom_flags &amp;&amp; ref($custom_flags) &amp;&amp; ref($custom_flags) ne &#39;ARRAY&#39;) {
-</span><span class="">  693: 		warn &quot;Invalid version_flag type: &quot;, ref($custom_flags);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  688: 	return undef unless defined $path;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  689: 
+</span><span class="">  690: 	# Refuse a bad type before the cache is used, so that it can neither read
+</span><span class="">  691: 	# nor spoil the entry for the default flags
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  692: 	if (defined $custom_flags &amp;&amp; ref($custom_flags) &amp;&amp; ref($custom_flags) ne &#39;ARRAY&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  693: 		warn &quot;Invalid version_flag type: &quot;, ref($custom_flags);
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  694: 		return undef;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  695: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  696: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  697: 	# Determine flags to try
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  695: 	}
+</span><span class="">  696: 
+</span><span class="">  697: 	# Determine flags to try
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">698 → 699 → 712</span></span>  698: 	my @flags;
-</span><span class="">  699: 	if (!defined $custom_flags) {
-</span><span class="">  700: 		@flags = qw(--version -version -v -V);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  701: 		push @flags, qw(/? -?) if $^O eq &#39;MSWin32&#39;;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  702: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  699: 	if (!defined $custom_flags) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  700: 		@flags = qw(--version -version -v -V);
+</span><span class="">  701: 		push @flags, qw(/? -?) if $^O eq &#39;MSWin32&#39;;
+</span><span class="">  702: 	}
 </span><span class="">  703: 	elsif (ref($custom_flags) eq &#39;ARRAY&#39;) {
 </span><span class="">  704: 		@flags = @$custom_flags;
 </span><span class="">  705: 	}
@@ -1052,13 +1051,13 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  710: 	# NUL cannot be part of an argument, so different lists of flags cannot
 </span><span class="">  711: 	# share a key. &#39;custom&#39; keeps an empty list apart from the default flags
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">712 → 713 → 716</span></span>  712: 	my $cache_key = $path;
-</span><span class="">  713: 	if (defined $custom_flags) {
-</span><span class="">  714: 		$cache_key = join(&quot;\0&quot;, $path, &#39;custom&#39;, map { defined $_ ? $_ : &#39;&#39; } @flags);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  715: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">716 → 725 → 835</span></span>  716: 	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
-</span><span class="">  717: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  718: 	# timeout (default to 5 seconds if not set)
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  719: 	my $timeout = defined $TIMEOUT ? $TIMEOUT : 5;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  713: 	if (defined $custom_flags) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  714: 		$cache_key = join(&quot;\0&quot;, $path, &#39;custom&#39;, map { defined $_ ? $_ : &#39;&#39; } @flags);
+</span><span class="">  715: 	}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">716 → 725 → 835</span></span>  716: 	return $VERSION_CACHE{$cache_key} if exists $VERSION_CACHE{$cache_key};
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  717: 
+</span><span class="">  718: 	# timeout (default to 5 seconds if not set)
+</span><span class="">  719: 	my $timeout = defined $TIMEOUT ? $TIMEOUT : 5;
 </span><span class="">  720: 
 </span><span class="">  721: 	my $is_win = ($^O eq &#39;MSWin32&#39;) ? 1 : 0;
 </span><span class="">  722: 	my $is_bat = ($path =~ /\.(bat|cmd)$/i) ? 1 : 0;
@@ -1068,17 +1067,17 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  726: 	for my $flag (@flags) {
 </span><span class="">  727: 
 </span><span class="">  728: 		# On Windows the command can pass through cmd.exe
-</span><span class="">  729: 		if ($is_win &amp;&amp; defined $flag &amp;&amp; $flag =~ $WINDOWS_UNSAFE) {
-</span><span class="">  730: 			warn &quot;Unsafe version_flag ignored: $flag\n&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  731: 			next FLAG;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  732: 		}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  729: 		if ($is_win &amp;&amp; defined $flag &amp;&amp; $flag =~ $WINDOWS_UNSAFE) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  730: 			warn &quot;Unsafe version_flag ignored: $flag\n&quot;;
+</span><span class="">  731: 			next FLAG;
+</span><span class="">  732: 		}
 </span><span class="">  733: 
 </span><span class="">  734: 		# Build command / args
 </span><span class="">  735: 		my @cmd;
-</span><span class="">  736: 		if ($is_win &amp;&amp; $is_bat) {
-</span><span class="">  737: 			# For .bat/.cmd on Windows, call cmd.exe /c &quot;prog [flag]&quot;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  738: 			# Build a single command string for cmd.exe /c; quote path if it contains spaces
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  739: 			my $path_part = ($path =~ /[\s&amp;()^|&lt;&gt;]/) ? qq{&quot;$path&quot;} : $path;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  736: 		if ($is_win &amp;&amp; $is_bat) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  737: 			# For .bat/.cmd on Windows, call cmd.exe /c &quot;prog [flag]&quot;
+</span><span class="">  738: 			# Build a single command string for cmd.exe /c; quote path if it contains spaces
+</span><span class="">  739: 			my $path_part = ($path =~ /[\s&amp;()^|&lt;&gt;]/) ? qq{&quot;$path&quot;} : $path;
 </span><span class="">  740: 			my $cmdstr = $path_part;
 </span><span class="">  741: 			$cmdstr .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
 </span><span class="">  742: 			@cmd = (&#39;cmd.exe&#39;, &#39;/c&#39;, $cmdstr);
@@ -1092,10 +1091,10 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  750: 		my $ok = 0;
 </span><span class="">  751: 
 </span><span class="">  752: 		# Try IPC::Run3 (preferred) in argv-mode
-</span><span class="">  753: 		if (eval { require IPC::Run3; 1 }) {
-</span><span class="">  754: 			# Each run has its own anonymous temporary files. A program that was
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  755: 			# stopped by the time limit may still be running, and would write into
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  756: 			# files that IPC::Run3 reused for the next run
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  753: 		if (eval { require IPC::Run3; 1 }) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  754: 			# Each run has its own anonymous temporary files. A program that was
+</span><span class="">  755: 			# stopped by the time limit may still be running, and would write into
+</span><span class="">  756: 			# files that IPC::Run3 reused for the next run
 </span><span class="">  757: 			eval {
 </span><span class="">  758: 				open(my $out_fh, &#39;+&gt;&#39;, undef) or die &quot;Cannot create a temporary file: $!&quot;;
 </span><span class="">  759: 				open(my $err_fh, &#39;+&gt;&#39;, undef) or die &quot;Cannot create a temporary file: $!&quot;;
@@ -1105,10 +1104,10 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  763: 				alarm 0;
 </span><span class="">  764: 				($stdout, $stderr) = map { seek($_, 0, 0); local $/; scalar &lt;$_&gt; } $out_fh, $err_fh;
 </span><span class="">  765: 			};
-</span><span class="">  766: 			if ($@) {
-</span><span class="">  767: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  768: 				next FLAG;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  769: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  766: 			if ($@) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  767: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
+</span><span class="">  768: 				next FLAG;
+</span><span class="">  769: 			}
 </span><span class="">  770: 			$ok = ($stdout ne &#39;&#39; || $stderr ne &#39;&#39;);
 </span><span class="">  771: 
 </span><span class="">  772: 			# Only Windows gets a second try through the shell. Elsewhere a
@@ -1118,12 +1117,12 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  776: 
 </span><span class="">  777: 		# Fallback to shell qx{} if IPC::Run3 is not available, or on Windows
 </span><span class="">  778: 		# if it gave no output
-</span><span class="">  779: 		if (!$ok) {
-</span><span class="">  780: 			my $shell_cmd;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  779: 		if (!$ok) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  780: 			my $shell_cmd;
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  781: 			if ($is_win &amp;&amp; $is_bat) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  782: 				# Use cmd.exe /c &quot;prog [flag]&quot; and capture stderr
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  783: 				my $path_part = ($path =~ /[\s&amp;()^|&lt;&gt;]/) ? qq{&quot;$path&quot;} : $path;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  784: 				my $inner = $path_part;
+</span><span class="">  783: 				my $path_part = ($path =~ /[\s&amp;()^|&lt;&gt;]/) ? qq{&quot;$path&quot;} : $path;
+</span><span class="">  784: 				my $inner = $path_part;
 </span><span class="">  785: 				$inner .= &quot; $flag&quot; if defined $flag &amp;&amp; length $flag;
 </span><span class="">  786: 				$shell_cmd = qq{cmd.exe /c &quot;$inner&quot; 2&gt;&amp;1};
 </span><span class="">  787: 			}
@@ -1136,10 +1135,10 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  794: 				# Unix: single-quote the path; if flag present pass it unquoted (shell will split)
 </span><span class="">  795: 				my $escaped = $path;
 </span><span class="">  796: 				$escaped =~ s/&#39;/&#39;\\&#39;&#39;/g;
-</span><span class="">  797: 				if (defined $flag &amp;&amp; length $flag) {
-</span><span class="">  798: 					# If flag contains spaces, shell will treat it as one word if quoted; use simple approach
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  799: 					my $f = $flag;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  800: 					$f =~ s/&#39;/&#39;\\&#39;&#39;/g;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  797: 				if (defined $flag &amp;&amp; length $flag) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  798: 					# If flag contains spaces, shell will treat it as one word if quoted; use simple approach
+</span><span class="">  799: 					my $f = $flag;
+</span><span class="">  800: 					$f =~ s/&#39;/&#39;\\&#39;&#39;/g;
 </span><span class="">  801: 					$shell_cmd = qq{&#39;$escaped&#39; &#39;$f&#39; 2&gt;&amp;1};
 </span><span class="">  802: 				} else {
 </span><span class="">  803: 					$shell_cmd = qq{&#39;$escaped&#39; 2&gt;&amp;1};
@@ -1152,10 +1151,10 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  810: 				$stdout = qx{$shell_cmd};
 </span><span class="">  811: 				alarm 0;
 </span><span class="">  812: 			};
-</span><span class="">  813: 			if ($@) {
-</span><span class="">  814: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  815: 				next FLAG;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  816: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  813: 			if ($@) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  814: 				$timed_out = 1 if $@ =~ /TIMEOUT/;
+</span><span class="">  815: 				next FLAG;
+</span><span class="">  816: 			}
 </span><span class="">  817: 			$ok = ($stdout ne &#39;&#39;);
 </span><span class="">  818: 		}
 </span><span class="">  819: 
@@ -1169,25 +1168,25 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  827: 
 </span><span class="">  828: 		# Cache and return
 </span><span class="">  829: 		$VERSION_CACHE{$cache_key} = $output;
-</span><span class="">  830: 		return $output;
-</span><span class="">  831: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  832: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  833: 	# Nothing worked &acirc;&#128;&#148; cache failure. A run that was stopped by the time limit
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  830: 		return $output;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  831: 	}
+</span><span class="">  832: 
+</span><span class="">  833: 	# Nothing worked &acirc;&#128;&#148; cache failure. A run that was stopped by the time limit
 </span><span class="">  834: 	# is not cached, as a later check may allow it longer
 </span><span class="">  835: 	$VERSION_CACHE{$cache_key} = undef unless $timed_out;
-</span><span class="">  836: 	return undef;
-</span><span class="">  837: }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  838: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  839: # The version to show in verbose output: the one that the check found, which
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  836: 	return undef;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  837: }
+</span><span class="">  838: 
+</span><span class="">  839: # The version to show in verbose output: the one that the check found, which
 </span><span class="">  840: # may come from an extractor. A program with no constraint has not been run yet
 </span><span class="">  841: sub _reported_version {
 </span><span class="">  842: 	my ($r) = @_;
 </span><span class="">  843: 
-</span><span class="">  844: 	return $r-&gt;{version} if exists $r-&gt;{version};
-</span><span class="">  845: 	return _extract_version(_capture_version_output($r-&gt;{path}, $r-&gt;{version_flag}));
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  846: }
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  847: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  848: # Show the versions that were found, if any verbose variable is set
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  844: 	return $r-&gt;{version} if exists $r-&gt;{version};
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  845: 	return _extract_version(_capture_version_output($r-&gt;{path}, $r-&gt;{version_flag}));
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  846: }
+</span><span class="">  847: 
+</span><span class="">  848: # Show the versions that were found, if any verbose variable is set
 </span><span class="">  849: sub _report_versions {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">850 → 854 → 0</span></span>  850: 	my ($checked) = @_;
 </span><span class="">  851: 
@@ -1196,10 +1195,10 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  854: 	for my $r (@{$checked}) {
 </span><span class="">  855: 		my $version = _reported_version($r);
 </span><span class="">  856: 
-</span><span class="">  857: 		if (defined $version) {
-</span><span class="">  858: 			$TEST-&gt;diag(&quot;$r-&gt;{name}: version $version&quot;);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  859: 		} else {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  860: 			$TEST-&gt;diag(&quot;$r-&gt;{name}: found but version unknown&quot;);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  857: 		if (defined $version) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  858: 			$TEST-&gt;diag(&quot;$r-&gt;{name}: version $version&quot;);
+</span><span class="">  859: 		} else {
+</span><span class="">  860: 			$TEST-&gt;diag(&quot;$r-&gt;{name}: found but version unknown&quot;);
 </span><span class="">  861: 		}
 </span><span class="">  862: 	}
 </span><span class="">  863: }
@@ -1208,51 +1207,49 @@ Approximate LCSAJ segments: 183<br>
 </span><span class="">  866: sub _extract_version {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">867 → 873 → 878</span></span>  867: 	my $output = $_[0];
 </span><span class="">  868: 
-</span><span class="">  869: 	return undef unless defined $output;
-</span><span class="">  870: 
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  871: 	# Look for version near the word &quot;version&quot;
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  872: 	# Handles: &quot;ffmpeg version 4.2.7&quot;, &quot;Version: 2.1.0&quot;, &quot;ImageMagick 7.1.0-4&quot;
-</span><span class="">  873: 	if ($output =~ /version[:\s]+v?(\d+(?:\.\d+)+)/i) {
-</span><span class="">  874: 		return $1;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  875: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  876: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  877: 	# Look at first line (common pattern)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  869: 	return undef unless defined $output;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  870: 
+</span><span class="">  871: 	# Look for version near the word &quot;version&quot;
+</span><span class="">  872: 	# Handles: &quot;ffmpeg version 4.2.7&quot;, &quot;Version: 2.1.0&quot;, &quot;ImageMagick 7.1.0-4&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  873: 	if ($output =~ /version[:\s]+v?(\d+(?:\.\d+)+)/i) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  874: 		return $1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  875: 	}
+</span><span class="">  876: 
+</span><span class="">  877: 	# Look at first line (common pattern)
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">878 → 880 → 885</span></span>  878: 	my ($first_line) = split /\n/, $output;
 </span><span class="">  879: 	# A leading &quot;v&quot; (as in &quot;v18.0.0&quot;) is allowed, else the first number is lost
-</span><span class="">  880: 	if ($first_line =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
-</span><span class="">  881: 		return $1;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  882: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  883: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  884: 	# Any dotted version number
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">885 → 885 → 890</span></span>  885: 	if ($output =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
-</span><span class="">  886: 		return $1;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  887: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  888: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  889: 	# Single number near &quot;version&quot;
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">890 → 890 → 895</span></span>  890: 	if ($output =~ /version[:\s]+v?(\d+)\b/i) {
-</span><span class="">  891: 		return $1;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  892: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  893: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  894: 	# Just a standalone number (least reliable)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">895 → 895 → 899</span></span>  895: 	if ($output =~ /\b[vV]?(\d+)\b/) {
-</span><span class="">  896: 		return $1;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  897: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  898: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  899: 	return undef;
-</span><span class="">  900: }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  901: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  902: # Compare two versions given an operator
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  880: 	if ($first_line =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  881: 		return $1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  882: 	}
+</span><span class="">  883: 
+</span><span class="">  884: 	# Any dotted version number
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">885 → 885 → 890</span></span>  885: 	if ($output =~ /\b[vV]?(\d+\.\d+(?:\.\d+)*)\b/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  886: 		return $1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  887: 	}
+</span><span class="">  888: 
+</span><span class="">  889: 	# Single number near &quot;version&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">890 → 890 → 895</span></span>  890: 	if ($output =~ /version[:\s]+v?(\d+)\b/i) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  891: 		return $1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  892: 	}
+</span><span class="">  893: 
+</span><span class="">  894: 	# Just a standalone number (least reliable)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">895 → 895 → 899</span></span>  895: 	if ($output =~ /\b[vV]?(\d+)\b/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  896: 		return $1;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  897: 	}
+</span><span class="">  898: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  899: 	return undef;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  900: }
+</span><span class="">  901: 
+</span><span class="">  902: # Compare two versions given an operator
 </span><span class="">  903: sub _version_satisfies {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">904 → 924 → 929</span></span>  904: 	my ($found, $op, $required) = @_;
 </span><span class="">  905: 
-</span><span class="">  906: 	return 0 unless defined $found;
-</span><span class="">  907: 
-</span><span class="survived-2 tooltip" data-tooltip="Return value mutation survived. Add tests asserting exact return values. Boolean logic mutation survived. Add tests covering both true and false paths.">  908: 	# Normalize version strings to have same number of components
+</span><span class="survived-2 tooltip" data-tooltip="Boolean logic mutation survived. Add tests covering both true and false paths. Return value mutation survived. Add tests asserting exact return values.">  906: 	return 0 unless defined $found;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 2, Killed: 0, Survived: 2)</summary>
 					<ul>
-				<li><b>BOOL_NEGATE_908_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>BOOL_NEGATE_906_2: Negate boolean return expression</b><br>MEDIUM: Add tests asserting both true and false outcomes
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -1260,7 +1257,7 @@ Approximate LCSAJ segments: 183<br>
 ok( !func(INPUT), &#39;Verify boolean branch behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>RETURN_UNDEF_908_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
+							</li><li><b>RETURN_UNDEF_906_2: Replace return expression with undef</b><br>LOW: Mutation survived, but impact may be minor
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -1269,19 +1266,19 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="">  909: 	my @found_parts = split /\./, $found;
+<span class="">  907: 
+</span><span class="">  908: 	# Normalize version strings to have same number of components
+</span><span class="">  909: 	my @found_parts = split /\./, $found;
 </span><span class="">  910: 	my @req_parts = split /\./, $required;
 </span><span class="">  911: 
 </span><span class="">  912: 	# Pad to same length, and to at least three parts: version.pm treats
 </span><span class="">  913: 	# a two-part string as a decimal, so that 1.10 would be less than 1.9
-</span><span class="">  914: 	my $max_len = @found_parts &gt; @req_parts ? @found_parts : @req_parts;
-</span><span class="">  915: 	$max_len = 3 if $max_len &lt; 3;
-</span><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  916: 	push @found_parts, (0) x ($max_len - @found_parts);
+</span><span class="survived-3 tooltip" data-tooltip="Boundary mutation survived. Add tests around edge values (e.g. min, max, off-by-one).">  914: 	my $max_len = @found_parts &gt; @req_parts ? @found_parts : @req_parts;
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 3, Killed: 0, Survived: 3)</summary>
 					<ul>
-				<li><b>NUM_BOUNDARY_916_29_&lt;: Numeric boundary flip &gt; to &lt;</b><br>HIGH: Likely missing edge-case test (boundary value)
+				<li><b>NUM_BOUNDARY_914_29_&lt;: Numeric boundary flip &gt; to &lt;</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -1289,7 +1286,7 @@ is( func(INPUT), EXPECTED, &#39;Verify correct return value&#39; );
 is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>NUM_BOUNDARY_916_29_&gt;=: Numeric boundary flip &gt; to &gt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
+							</li><li><b>NUM_BOUNDARY_914_29_&gt;=: Numeric boundary flip &gt; to &gt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -1297,7 +1294,7 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
-							</li><li><b>NUM_BOUNDARY_916_29_&lt;=: Numeric boundary flip &gt; to &lt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
+							</li><li><b>NUM_BOUNDARY_914_29_&lt;=: Numeric boundary flip &gt; to &lt;=</b><br>HIGH: Likely missing edge-case test (boundary value)
 
 								<div class="suggested-test">
 								<div class="suggest-label">🧪 Suggested Test</div>
@@ -1306,50 +1303,52 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </pre>
 								</div>
 							</li></ul></details>
-<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  917: 	push @req_parts, (0) x ($max_len - @req_parts);
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  918: 
+<span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  915: 	$max_len = 3 if $max_len &lt; 3;
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  916: 	push @found_parts, (0) x ($max_len - @found_parts);
+</span><span class="">  917: 	push @req_parts, (0) x ($max_len - @req_parts);
+</span><span class="">  918: 
 </span><span class="">  919: 	my $found_normalized = join(&#39;.&#39;, @found_parts);
 </span><span class="">  920: 	my $req_normalized = join(&#39;.&#39;, @req_parts);
 </span><span class="">  921: 
 </span><span class="">  922: 	# Parse with version.pm
 </span><span class="">  923: 	my $vf = eval { version-&gt;parse($found_normalized) };
-</span><span class="">  924: 	if ($@) {
-</span><span class="">  925: 		warn &quot;Failed to parse found version &#39;$found&#39;: $@&quot;;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  924: 	if ($@) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  925: 		warn &quot;Failed to parse found version &#39;$found&#39;: $@&quot;;
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  926: 		return 0;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  927: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  928: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">929 → 930 → 936</span></span>  929: 	my $vr = eval { version-&gt;parse($req_normalized) };
-</span><span class="">  930: 	if ($@) {
-</span><span class="">  931: 		warn &quot;Failed to parse required version &#39;$required&#39;: $@&quot;;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  927: 	}
+</span><span class="">  928: 
+</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">929 → 930 → 936</span></span>  929: 	my $vr = eval { version-&gt;parse($req_normalized) };
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  930: 	if ($@) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  931: 		warn &quot;Failed to parse required version &#39;$required&#39;: $@&quot;;
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  932: 		return 0;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  933: 	}
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  934: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  935: 	# Return explicit 1 or 0
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  933: 	}
+</span><span class="">  934: 
+</span><span class="">  935: 	# Return explicit 1 or 0
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">936 → 937 → 944</span></span>  936: 	my $result;
-</span><span class="">  937: 	if ($op eq &#39;&gt;=&#39;) { $result = $vf &gt;= $vr }
-</span><span class="">  938: 	elsif ($op eq &#39;&gt;&#39;)  { $result = $vf &gt;  $vr }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  939: 	elsif ($op eq &#39;&lt;=&#39;) { $result = $vf &lt;= $vr }
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  940: 	elsif ($op eq &#39;&lt;&#39;)  { $result = $vf &lt;  $vr }
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  937: 	if ($op eq &#39;&gt;=&#39;) { $result = $vf &gt;= $vr }
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  938: 	elsif ($op eq &#39;&gt;&#39;)  { $result = $vf &gt;  $vr }
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  939: 	elsif ($op eq &#39;&lt;=&#39;) { $result = $vf &lt;= $vr }
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  940: 	elsif ($op eq &#39;&lt;&#39;)  { $result = $vf &lt;  $vr }
 </span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  941: 	elsif ($op eq &#39;==&#39;) { $result = $vf == $vr }
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  942: 	elsif ($op eq &#39;!=&#39;) { $result = $vf != $vr }
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  943: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  944: 	return $result ? 1 : 0;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  945: }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  946: 
-</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  947: # Parse a constraint like &quot;&gt;=1.2.3&quot; into (op, ver)
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  942: 	elsif ($op eq &#39;!=&#39;) { $result = $vf != $vr }
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  943: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  944: 	return $result ? 1 : 0;
+</span><p> <b> Mutants (Total: 2, Killed: 2, Survived: 0)</b><p><span class="">  945: }
+</span><span class="">  946: 
+</span><span class="">  947: # Parse a constraint like &quot;&gt;=1.2.3&quot; into (op, ver)
 </span><span class="">  948: sub _parse_constraint {
 </span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">949 → 953 → 957</span></span>  949: 	my $spec = $_[0];
 </span><span class="">  950: 
 </span><span class="">  951: 	return unless defined $spec;
 </span><span class="">  952: 
-</span><span class="">  953: 	if ($spec =~ /^\s*(&gt;=|&lt;=|==|!=|=|&gt;|&lt;)\s*([0-9][\w\.\-]*)\s*$/) {
-</span><span class="">  954: 		return ($1 eq &#39;=&#39; ? &#39;==&#39; : $1, $2);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  955: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  956: 	# allow bare version (implies ==)
-</span><span class=""><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">957 → 957 → 963</span></span>  957: 	if ($spec =~ /^\s*(\d+(?:\.\d+)*)\s*$/) {
-</span><span class="">  958: 		return (&#39;==&#39;, $1);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  959: 	}
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  960: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  953: 	if ($spec =~ /^\s*(&gt;=|&lt;=|==|!=|=|&gt;|&lt;)\s*([0-9][\w\.\-]*)\s*$/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  954: 		return ($1 eq &#39;=&#39; ? &#39;==&#39; : $1, $2);
+</span><span class="">  955: 	}
+</span><span class="">  956: 	# allow bare version (implies ==)
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."><span class="lcsaj-tip"><span class="lcsaj-dot">●</span><span class="lcsaj-tip-text">957 → 957 → 963</span></span>  957: 	if ($spec =~ /^\s*(\d+(?:\.\d+)*)\s*$/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  958: 		return (&#39;==&#39;, $1);
+</span><span class="">  959: 	}
+</span><span class="">  960: 
 </span><span class="">  961: 	# If we get here, it&#39;s invalid
 </span><span class="">  962: 	# Return empty list, but caller should provide an helpful error
 </span><span class="">  963: 	return;
@@ -1365,36 +1364,36 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class="">  973: 	my $i = 0;
 </span><span class="">  974: 
 </span><span class="">  975: 	my @missing;
-</span><span class="">  976: 	while ($i &lt; @args) {
-</span><span class="">  977: 		my $name = $args[$i];
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  978: 
-</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  979: 		# Validate program name
-</span><span class="">  980: 		unless (defined $name) {
-</span><span class="">  981: 			push @missing, &quot;Undefined program name at position $i, skipping&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  982: 			$i++;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  983: 			next;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  976: 	while ($i &lt; @args) {
+</span><p> <b> Mutants (Total: 3, Killed: 3, Survived: 0)</b><p><span class="">  977: 		my $name = $args[$i];
+</span><span class="">  978: 
+</span><span class="">  979: 		# Validate program name
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  980: 		unless (defined $name) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  981: 			push @missing, &quot;Undefined program name at position $i, skipping&quot;;
+</span><span class="">  982: 			$i++;
+</span><span class="">  983: 			next;
 </span><span class="">  984: 		}
 </span><span class="">  985: 
-</span><span class="">  986: 		if (ref $name) {
-</span><span class="">  987: 			push @missing, &quot;Program name at position $i cannot be a reference, skipping&quot;;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  988: 			$i++;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  989: 			next;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  986: 		if (ref $name) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="">  987: 			push @missing, &quot;Program name at position $i cannot be a reference, skipping&quot;;
+</span><span class="">  988: 			$i++;
+</span><span class="">  989: 			next;
 </span><span class="">  990: 		}
 </span><span class="">  991: 
 </span><span class="">  992: 		$i++;
 </span><span class="">  993: 
 </span><span class="">  994: 		# Check if next argument is a constraint
 </span><span class="">  995: 		my $constraint = undef;
-</span><span class="">  996: 		if ($i &lt; @args) {
-</span><span class="">  997: 			my $next = $args[$i];
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  998: 
-</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  999: 			if (defined $next) {
-</span><span class=""> 1000: 				# String constraint: &gt;=1.2.3, &gt;1.0, or bare version 1.2.3
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  996: 		if ($i &lt; @args) {
+</span><p> <b> Mutants (Total: 4, Killed: 4, Survived: 0)</b><p><span class="">  997: 			my $next = $args[$i];
+</span><span class="">  998: 
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic.">  999: 			if (defined $next) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1000: 				# String constraint: &gt;=1.2.3, &gt;1.0, or bare version 1.2.3
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1001: 				if (!ref($next)) {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1002: 					if ($next =~ /^(?:&gt;=|&lt;=|==|!=|=|&gt;|&lt;)/ || $next =~ /^\d+(?:\.\d+)*$/) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1003: 						$constraint = $next;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1004: 						$i++;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1005: 					}
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1002: 					if ($next =~ /^(?:&gt;=|&lt;=|==|!=|=|&gt;|&lt;)/ || $next =~ /^\d+(?:\.\d+)*$/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1003: 						$constraint = $next;
+</span><span class=""> 1004: 						$i++;
+</span><span class=""> 1005: 					}
 </span><span class=""> 1006: 					# Otherwise it&#39;s probably the next program name, don&#39;t consume it
 </span><span class=""> 1007: 				} elsif (ref($next) eq &#39;HASH&#39;) {
 </span><span class=""> 1008: 					# Hashref constraint: { version =&gt; qr/.../ } or similar
@@ -1416,56 +1415,56 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1024: 		my $want = $r-&gt;{constraint};
 </span><span class=""> 1025: 
 </span><span class=""> 1026: 		my $path = $name;
-</span><span class=""> 1027: 		if ($name !~ m{^/} &amp;&amp; $name !~ m{^[A-Za-z]:[\\/]}) {
-</span><span class=""> 1028: 			# Not an absolute path, search in PATH
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1029: 			$path = which($name);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1030: 			unless ($path) {
-</span><span class=""> 1031: 				push @missing, $name;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1032: 				next;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1033: 			}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1027: 		if ($name !~ m{^/} &amp;&amp; $name !~ m{^[A-Za-z]:[\\/]}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1028: 			# Not an absolute path, search in PATH
+</span><span class=""> 1029: 			$path = which($name);
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1030: 			unless ($path) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1031: 				push @missing, $name;
+</span><span class=""> 1032: 				next;
+</span><span class=""> 1033: 			}
 </span><span class=""> 1034: 		}
 </span><span class=""> 1035: 
 </span><span class=""> 1036: 		# Verify it&#39;s executable. A folder has the execute bit but is not a program
-</span><span class=""> 1037: 		unless (-f $path &amp;&amp; -x _) {
-</span><span class=""> 1038: 			push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1039: 				name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1040: 				reason =&gt; &quot;found at $path but not executable&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1037: 		unless (-f $path &amp;&amp; -x _) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1038: 			push @bad_version, {
+</span><span class=""> 1039: 				name =&gt; $name,
+</span><span class=""> 1040: 				reason =&gt; &quot;found at $path but not executable&quot;
 </span><span class=""> 1041: 			};
 </span><span class=""> 1042: 			next;
 </span><span class=""> 1043: 		}
 </span><span class=""> 1044: 
 </span><span class=""> 1045: 		# No version constraint - just check if it exists
-</span><span class=""> 1046: 		if (!defined $want) {
-</span><span class=""> 1047: 			push @checked, { name =&gt; $name, path =&gt; $path, constraint =&gt; undef, version_flag =&gt; undef };
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1048: 			next;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1049: 		}
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1046: 		if (!defined $want) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1047: 			push @checked, { name =&gt; $name, path =&gt; $path, constraint =&gt; undef, version_flag =&gt; undef };
+</span><span class=""> 1048: 			next;
+</span><span class=""> 1049: 		}
 </span><span class=""> 1050: 
 </span><span class=""> 1051: 		# Extract custom version flags if provided
 </span><span class=""> 1052: 		my $version_flag = undef;
 </span><span class=""> 1053: 
 </span><span class=""> 1054: 		# Handle hashref constraints
-</span><span class=""> 1055: 		if (ref($want) eq &#39;HASH&#39;) {
-</span><span class=""> 1056: 			# Currently support { version =&gt; ... } and { version_flag =&gt; ... }
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1057: 
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1058: 			# Extract version_flag if present
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1055: 		if (ref($want) eq &#39;HASH&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1056: 			# Currently support { version =&gt; ... } and { version_flag =&gt; ... }
+</span><span class=""> 1057: 
+</span><span class=""> 1058: 			# Extract version_flag if present
 </span><span class=""> 1059: 			$version_flag = $want-&gt;{version_flag} if exists $want-&gt;{version_flag};
 </span><span class=""> 1060: 
 </span><span class=""> 1061: 			# The empty string is a valid flag, meaning &quot;run with no flag&quot;
-</span><span class=""> 1062: 			if(defined $version_flag) {
-</span><span class=""> 1063: 				$r-&gt;{version_flag} = $version_flag;
-</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 1064: 			}
+</span><span class="survived-1 tooltip" data-tooltip="Mutation survived. Add targeted tests to validate this branch."> 1062: 			if(defined $version_flag) {
 </span>
 					<details class="mutant-details">
 					<summary>Mutants (Total: 1, Killed: 0, Survived: 1)</summary>
 					<ul>
-				<li><b>COND_INV_1064_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
+				<li><b>COND_INV_1062_4: Invert condition if to unless</b><br>MEDIUM: Add tests asserting both true and false outcomes
 </li></ul></details>
-<span class=""> 1065: 
+<span class=""> 1063: 				$r-&gt;{version_flag} = $version_flag;
+</span><span class=""> 1064: 			}
+</span><span class=""> 1065: 
 </span><span class=""> 1066: 			my $limit = $want-&gt;{&#39;timeout&#39;};
-</span><span class=""> 1067: 			if (defined $limit &amp;&amp; $limit !~ /^[0-9]+\z/) {
-</span><span class=""> 1068: 				push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1069: 					name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1070: 					reason =&gt; &quot;invalid timeout &#39;$limit&#39; (expected a whole number of seconds)&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1067: 			if (defined $limit &amp;&amp; $limit !~ /^[0-9]+\z/) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1068: 				push @bad_version, {
+</span><span class=""> 1069: 					name =&gt; $name,
+</span><span class=""> 1070: 					reason =&gt; &quot;invalid timeout &#39;$limit&#39; (expected a whole number of seconds)&quot;
 </span><span class=""> 1071: 				};
 </span><span class=""> 1072: 				next;
 </span><span class=""> 1073: 			}
@@ -1474,24 +1473,24 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1076: 			# previous value when this block is left
 </span><span class=""> 1077: 			local $TIMEOUT = defined $limit ? $limit : $TIMEOUT;
 </span><span class=""> 1078: 
-</span><span class=""> 1079: 			if (exists $want-&gt;{version}) {
-</span><span class=""> 1080: 				my $version_spec = $want-&gt;{version};
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1081: 				my $found;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1082: 				if (exists $want-&gt;{extractor}) {
-</span><span class=""> 1083: 					my $extractor = $want-&gt;{extractor};
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1079: 			if (exists $want-&gt;{version}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1080: 				my $version_spec = $want-&gt;{version};
+</span><span class=""> 1081: 				my $found;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1082: 				if (exists $want-&gt;{extractor}) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1083: 					my $extractor = $want-&gt;{extractor};
 </span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1084: 					if (ref($extractor) eq &#39;CODE&#39;) {
 </span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1085: 						my $out = _capture_version_output($path, $version_flag);
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1086: 						$found = $extractor-&gt;($out);
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1087: 					}
+</span><span class=""> 1086: 						$found = $extractor-&gt;($out);
+</span><span class=""> 1087: 					}
 </span><span class=""> 1088: 				} else {
 </span><span class=""> 1089: 					my $out = _capture_version_output($path, $version_flag);
 </span><span class=""> 1090: 					$found = _extract_version($out);
 </span><span class=""> 1091: 				}
 </span><span class=""> 1092: 
-</span><span class=""> 1093: 				unless (defined $found) {
-</span><span class=""> 1094: 					push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1095: 						name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1096: 						reason =&gt; &#39;no version detected for hashref constraint&#39;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1093: 				unless (defined $found) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1094: 					push @bad_version, {
+</span><span class=""> 1095: 						name =&gt; $name,
+</span><span class=""> 1096: 						reason =&gt; &#39;no version detected for hashref constraint&#39;
 </span><span class=""> 1097: 					};
 </span><span class=""> 1098: 					next;
 </span><span class=""> 1099: 				}
@@ -1499,28 +1498,28 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1101: 				$r-&gt;{version} = $found;
 </span><span class=""> 1102: 
 </span><span class=""> 1103: 				# Regex constraint
-</span><span class=""> 1104: 				if (ref($version_spec) eq &#39;Regexp&#39;) {
-</span><span class=""> 1105: 					unless ($found =~ $version_spec) {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1106: 						push @bad_version, {
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1107: 							name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1108: 							reason =&gt; &quot;found version $found but doesn&#39;t match pattern $version_spec&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1104: 				if (ref($version_spec) eq &#39;Regexp&#39;) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1105: 					unless ($found =~ $version_spec) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1106: 						push @bad_version, {
+</span><span class=""> 1107: 							name =&gt; $name,
+</span><span class=""> 1108: 							reason =&gt; &quot;found version $found but doesn&#39;t match pattern $version_spec&quot;
 </span><span class=""> 1109: 						};
 </span><span class=""> 1110: 						next;
 </span><span class=""> 1111: 					}
 </span><span class=""> 1112: 				} elsif (!ref($version_spec)) {
 </span><span class=""> 1113: 					# String constraint within hashref (treat like normal string constraint)
 </span><span class=""> 1114: 					my ($op, $ver) = _parse_constraint($version_spec);
-</span><span class=""> 1115: 					unless (defined $op) {
-</span><span class=""> 1116: 						push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1117: 							name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1118: 							reason =&gt; &quot;invalid constraint in hashref &#39;$version_spec&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1115: 					unless (defined $op) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1116: 						push @bad_version, {
+</span><span class=""> 1117: 							name =&gt; $name,
+</span><span class=""> 1118: 							reason =&gt; &quot;invalid constraint in hashref &#39;$version_spec&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
 </span><span class=""> 1119: 						};
 </span><span class=""> 1120: 						next;
 </span><span class=""> 1121: 					}
-</span><span class=""> 1122: 					unless (_version_satisfies($found, $op, $ver)) {
-</span><span class=""> 1123: 						push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1124: 							name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1125: 							reason =&gt; &quot;found $found but need $op$ver&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1122: 					unless (_version_satisfies($found, $op, $ver)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1123: 						push @bad_version, {
+</span><span class=""> 1124: 							name =&gt; $name,
+</span><span class=""> 1125: 							reason =&gt; &quot;found $found but need $op$ver&quot;
 </span><span class=""> 1126: 						};
 </span><span class=""> 1127: 						next;
 </span><span class=""> 1128: 					}
@@ -1544,10 +1543,10 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1146: 			# Handle string constraints: the argument loop above only keeps
 </span><span class=""> 1147: 			# a plain string or a hashref
 </span><span class=""> 1148: 			my ($op, $ver) = _parse_constraint($want);
-</span><span class=""> 1149: 			unless (defined $op) {
-</span><span class=""> 1150: 				push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1151: 					name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1152: 					reason =&gt; &quot;invalid constraint &#39;$want&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1149: 			unless (defined $op) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1150: 				push @bad_version, {
+</span><span class=""> 1151: 					name =&gt; $name,
+</span><span class=""> 1152: 					reason =&gt; &quot;invalid constraint &#39;$want&#39; (expected format: &#39;&gt;=1.2.3&#39;, &#39;&gt;2.0&#39;, &#39;==1.5&#39;, or &#39;1.5&#39;)&quot;
 </span><span class=""> 1153: 				};
 </span><span class=""> 1154: 				next;
 </span><span class=""> 1155: 			}
@@ -1555,18 +1554,18 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1157: 			my $out = _capture_version_output($path);
 </span><span class=""> 1158: 			my $found = _extract_version($out);
 </span><span class=""> 1159: 
-</span><span class=""> 1160: 			unless (defined $found) {
-</span><span class=""> 1161: 				push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1162: 					name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1163: 					reason =&gt; &#39;no version detected&#39;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1160: 			unless (defined $found) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1161: 				push @bad_version, {
+</span><span class=""> 1162: 					name =&gt; $name,
+</span><span class=""> 1163: 					reason =&gt; &#39;no version detected&#39;
 </span><span class=""> 1164: 					};
 </span><span class=""> 1165: 				next;
 </span><span class=""> 1166: 			}
 </span><span class=""> 1167: 
-</span><span class=""> 1168: 			unless (_version_satisfies($found, $op, $ver)) {
-</span><span class=""> 1169: 				push @bad_version, {
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1170: 					name =&gt; $name,
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1171: 					reason =&gt; &quot;found $found but need $op$ver&quot;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1168: 			unless (_version_satisfies($found, $op, $ver)) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1169: 				push @bad_version, {
+</span><span class=""> 1170: 					name =&gt; $name,
+</span><span class=""> 1171: 					reason =&gt; &quot;found $found but need $op$ver&quot;
 </span><span class=""> 1172: 				};
 </span><span class=""> 1173: 				next;
 </span><span class=""> 1174: 			}
@@ -1634,10 +1633,10 @@ is( func(VALUE_AT_BOUNDARY), EXPECTED, &#39;Test boundary behaviour&#39; );
 </span><span class=""> 1236: 	my @missing = @{ $res-&gt;{missing} };
 </span><span class=""> 1237: 	my @bad = @{ $res-&gt;{bad_version} };
 </span><span class=""> 1238: 
-</span><span class=""> 1239: 	if (@missing || @bad) {
-</span><span class=""> 1240: 		my @msgs;
-</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1241: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
-</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1242: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
+</span><span class="killed tooltip" data-tooltip="Mutations here were killed. Tests are effectively covering this logic."> 1239: 	if (@missing || @bad) {
+</span><p> <b> Mutants (Total: 1, Killed: 1, Survived: 0)</b><p><span class=""> 1240: 		my @msgs;
+</span><span class=""> 1241: 		push @msgs, map { &quot;Missing required program &#39;$_&#39;&quot; } @missing;
+</span><span class=""> 1242: 		push @msgs, map { &quot;Version issue for $_-&gt;{name}: $_-&gt;{reason}&quot; } @bad;
 </span><span class=""> 1243: 		my $msg = join(&#39;; &#39;, @msgs);
 </span><span class=""> 1244: 		$TEST-&gt;plan(skip_all =&gt; &quot;Test::Which requirements not met: $msg&quot;);
 </span><span class=""> 1245: 	}
